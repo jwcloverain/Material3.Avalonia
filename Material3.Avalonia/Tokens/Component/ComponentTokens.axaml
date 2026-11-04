@@ -4,6 +4,8 @@
         <MergeResourceInclude Source="avares://Material3.Avalonia/Tokens/Component/Badge.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Tokens/Component/Button.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Tokens/Component/IconButton.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Tokens/Component/Fab.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Tokens/Component/ExtendedFab.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Tokens/Component/Card.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Tokens/Component/Divider.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Tokens/Component/TextField.axaml" />
@@ -11,5 +13,7 @@
         <MergeResourceInclude Source="avares://Material3.Avalonia/Tokens/Component/Menus.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Tokens/Component/Checkbox.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Tokens/Component/ScrollBar.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Tokens/Component/RadioButton.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Tokens/Component/Switch.axaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

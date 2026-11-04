@@ -9,6 +9,7 @@
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/IconButtonFamily.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/IconButton.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/IconToggleButton.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/FloatingActionButton.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/ToggleButton.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/Card.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/DataValidationErrors.axaml" />
@@ -36,5 +37,7 @@
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/ContextMenu.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/MenuFlyoutPresenter.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/CheckBox.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/RadioButton.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/ToggleSwitch.axaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

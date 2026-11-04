@@ -23,7 +23,13 @@
 
             <views:IconButtons HorizontalAlignment="Center" />
 
+            <views:FloatingActionButtons HorizontalAlignment="Stretch" />
+
             <views:CheckBoxes HorizontalAlignment="Stretch" />
+
+            <views:RadioButtons HorizontalAlignment="Stretch" />
+
+            <views:Switches HorizontalAlignment="Stretch" />
 
             <views:Badges HorizontalAlignment="Stretch" />
 
