@@ -16,8 +16,8 @@ public sealed class M3ComboBox : TemplatedControl
 {
     public static readonly StyledProperty<IEnumerable?> ItemsSourceProperty =
         AvaloniaProperty.Register<M3ComboBox, IEnumerable?>(nameof(ItemsSource));
-    public static readonly StyledProperty<DataTemplate?> ItemTemplateProperty =
-        AvaloniaProperty.Register<M3ComboBox, DataTemplate?>(nameof(ItemTemplate));
+    public static readonly StyledProperty<IDataTemplate?> ItemTemplateProperty =
+        AvaloniaProperty.Register<M3ComboBox, IDataTemplate?>(nameof(ItemTemplate));
     public static readonly StyledProperty<object?> SelectedItemProperty =
         AvaloniaProperty.Register<M3ComboBox, object?>(nameof(SelectedItem), coerce: CoerceSelectedItem);
     public static readonly StyledProperty<int> SelectedIndexProperty =
@@ -35,7 +35,7 @@ public sealed class M3ComboBox : TemplatedControl
     private INotifyCollectionChanged? _notifyingItems;
 
     public IEnumerable? ItemsSource { get => GetValue(ItemsSourceProperty); set => SetValue(ItemsSourceProperty, value); }
-    public DataTemplate? ItemTemplate { get => GetValue(ItemTemplateProperty); set => SetValue(ItemTemplateProperty, value); }
+    public IDataTemplate? ItemTemplate { get => GetValue(ItemTemplateProperty); set => SetValue(ItemTemplateProperty, value); }
     public object? SelectedItem { get => GetValue(SelectedItemProperty); set => SetValue(SelectedItemProperty, value); }
     public int SelectedIndex { get => GetValue(SelectedIndexProperty); set => SetValue(SelectedIndexProperty, value); }
     public bool IsDropDownOpen { get => GetValue(IsDropDownOpenProperty); set => SetValue(IsDropDownOpenProperty, value); }
@@ -131,9 +131,8 @@ public sealed class M3ComboBox : TemplatedControl
     {
         if (_selectedItemPresenter is null)
             return;
-        _selectedItemPresenter.Content = SelectedItem;
-        _selectedItemPresenter.ContentTemplate = ItemTemplate;
-        _selectedItemPresenter.FallbackContent = SelectedItem?.ToString() ?? PlaceholderText;
+        _selectedItemPresenter.Content = SelectedItem ?? PlaceholderText;
+        _selectedItemPresenter.ContentTemplate = SelectedItem is null ? null : ItemTemplate;
     }
 
     private Control CreatePopupContent()
@@ -149,8 +148,8 @@ public sealed class M3ComboBox : TemplatedControl
             Child = new ScrollViewer
             {
                 MaxHeight = MaxDropDownHeight,
-                VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
-                HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
+                VerticalScrollBarVisibility = global::Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
+                HorizontalScrollBarVisibility = global::Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
                 Content = stack
             }
         };
@@ -172,8 +171,8 @@ public sealed class M3ComboBox : TemplatedControl
             var button = new Button
             {
                 MinHeight = 48,
-                HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Stretch,
-                Background = Avalonia.Media.Brushes.Transparent,
+                HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch,
+                Background = global::Avalonia.Media.Brushes.Transparent,
                 BorderThickness = new Thickness(0),
                 Content = new ContentPresenter { Content = item, ContentTemplate = ItemTemplate }
             };

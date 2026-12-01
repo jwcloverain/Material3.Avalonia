@@ -83,7 +83,7 @@ public class M3DatePicker : TemplatedControl
     private void SyncButton()
     {
         if (_dateButton is not null)
-            _dateButton.Content = SelectedDate?.ToString(SelectedDateFormat, CultureInfo.CurrentCulture) ?? string.Empty;
+            _dateButton.Content = SelectedDate?.ToString(SelectedDateFormat, CultureInfo.CurrentCulture) ?? "Select date";
     }
 }
 

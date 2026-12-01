@@ -61,6 +61,5 @@
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/Dialog.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/Snackbar.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/NewControls.axaml" />
-        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/PlatformControls.axaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

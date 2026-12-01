@@ -1,9 +1,11 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<Styles xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:primitives="clr-namespace:Avalonia.Controls.Primitives"
-                    xmlns:controls="clr-namespace:Avalonia.Controls"
-                    xmlns:chrome="clr-namespace:Avalonia.Controls.Chrome"
+                    xmlns:primitives="clr-namespace:Avalonia.Controls.Primitives;assembly=Avalonia.Controls"
+                    xmlns:controls="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls"
+                    xmlns:chrome="clr-namespace:Avalonia.Controls.Chrome;assembly=Avalonia.Controls"
                     xmlns:markup="clr-namespace:Material3.Avalonia.Markup">
+    <Styles.Resources>
+        <ResourceDictionary>
     <ControlTheme x:Key="{x:Type primitives:TextSelectionHandle}"
                   TargetType="primitives:TextSelectionHandle">
         <Setter Property="Width" Value="20" />
@@ -18,6 +20,8 @@
             </ControlTemplate>
         </Setter>
     </ControlTheme>
+        </ResourceDictionary>
+    </Styles.Resources>
 
     <Style Selector="chrome|WindowDrawnDecorations">
         <Setter Property="DefaultTitleBarHeight" Value="40" />
@@ -28,4 +32,4 @@
     <Style Selector="controls|ThemeVariantScope TextBlock">
         <Setter Property="Foreground" Value="{markup:Token MdSysOnSurfaceBrush}" />
     </Style>
-</ResourceDictionary>
+</Styles>

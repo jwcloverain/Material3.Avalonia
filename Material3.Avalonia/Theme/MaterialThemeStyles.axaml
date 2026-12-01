@@ -1,14 +1,105 @@
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Material3.Avalonia.Controls;assembly=Material3.Avalonia"
+        xmlns:markup="clr-namespace:Material3.Avalonia.Markup;assembly=Material3.Avalonia">
 
     <StyleInclude Source="avares://Material3.Avalonia/Styles/IconPresenter.axaml" />
     <StyleInclude Source="avares://Material3.Avalonia/Styles/FocusRing.axaml" />
     <StyleInclude Source="avares://Material3.Avalonia/Styles/Typography.axaml" />
     <StyleInclude Source="avares://Material3.Avalonia/Styles/ToolTipBehavior.axaml" />
     <StyleInclude Source="avares://Material3.Avalonia/Styles/MenuBehavior.axaml" />
+    <StyleInclude Source="avares://Material3.Avalonia/Styles/Components/PlatformControls.axaml" />
     <StyleInclude Source="avares://Material3.Avalonia/Styles/Components/TableView.axaml" />
     <StyleInclude Source="avares://Material3.Avalonia/Styles/Components/Carousel.axaml" />
     <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
     <StyleInclude Source="avares://Material3.Avalonia/Styles/Components/DataGrid.axaml" />
+    <Style Selector="controls|M3TreeView Button.m3-tree-item-label.selected">
+        <Setter Property="Background" Value="{markup:Token MdCompTreeItemSelectedContainerBrush}" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompTreeItemSelectedLabelBrush}" />
+    </Style>
+    <Style Selector="controls|M3TreeView Button">
+        <Setter Property="Foreground" Value="{markup:Token MdCompTreeItemLabelBrush}" />
+        <Setter Property="CornerRadius" Value="24" />
+    </Style>
+    <Style Selector="controls|M3Calendar Button.m3-calendar-day">
+        <Setter Property="Width" Value="{StaticResource MdCompCalendarDaySize}" />
+        <Setter Property="Height" Value="{StaticResource MdCompCalendarDaySize}" />
+        <Setter Property="MinWidth" Value="{StaticResource MdCompCalendarDaySize}" />
+        <Setter Property="MinHeight" Value="{StaticResource MdCompCalendarDaySize}" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompCalendarLabelBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="controls|M3Calendar Button.m3-calendar-day.selected-day">
+        <Setter Property="Background" Value="{markup:Token MdCompCalendarSelectedBrush}" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompCalendarSelectedLabelBrush}" />
+    </Style>
+    <Style Selector="controls|M3Calendar Button.m3-calendar-day.today:not(.selected-day)">
+        <Setter Property="BorderBrush" Value="{markup:Token MdCompCalendarTodayBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="controls|M3Calendar Button.m3-calendar-day.outside-month">
+        <Setter Property="Foreground" Value="{markup:Token MdCompCalendarSupportingBrush}" />
+        <Setter Property="Opacity" Value="0.6" />
+    </Style>
+    <Style Selector="controls|M3Calendar Button.m3-calendar-day:pointerover:not(.selected-day):not(:disabled)">
+        <Setter Property="Background" Value="{markup:Token MdCompCalendarHoverBrush}" />
+        <Setter Property="Opacity" Value="0.08" />
+    </Style>
+    <Style Selector="controls|M3TabControl Button">
+        <Setter Property="MinWidth" Value="{StaticResource MdCompTabsMinimumItemWidth}" />
+        <Setter Property="MaxWidth" Value="{StaticResource MdCompTabsMaximumItemWidth}" />
+        <Setter Property="MinHeight" Value="{StaticResource MdCompTabsStripHeight}" />
+        <Setter Property="Padding" Value="24,0" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompTabsInactiveLabelBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0,0,0,2" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="CornerRadius" Value="12,12,0,0" />
+    </Style>
+    <Style Selector="controls|M3TabControl Button.selected">
+        <Setter Property="Foreground" Value="{markup:Token MdCompTabsActiveLabelBrush}" />
+        <Setter Property="BorderBrush" Value="{markup:Token MdCompTabsIndicatorBrush}" />
+    </Style>
+    <Style Selector="controls|M3TabControl Button:pointerover:not(.selected):not(:disabled)">
+        <Setter Property="Background" Value="{markup:Token MdCompTabsHoverBrush}" />
+        <Setter Property="Opacity" Value="0.08" />
+    </Style>
+    <Style Selector="controls|SegmentedButtonGroup controls|SegmentedButton, controls|SegmentedButtonGroup controls|SegmentedListItem">
+        <Setter Property="MinWidth" Value="{StaticResource MdCompSegmentedButtonMinimumWidth}" />
+        <Setter Property="MinHeight" Value="{StaticResource MdCompSegmentedButtonHeight}" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="BorderBrush" Value="{markup:Token MdCompSegmentedButtonOutlineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompListItemLabelBrush}" />
+    </Style>
+    <Style Selector="controls|SegmentedButtonGroup:horizontal controls|SegmentedButton.m3-segment-first, controls|SegmentedButtonGroup:horizontal controls|SegmentedListItem.m3-segment-first">
+        <Setter Property="CornerRadius" Value="20,4,4,20" />
+    </Style>
+    <Style Selector="controls|SegmentedButtonGroup:horizontal controls|SegmentedButton.m3-segment-middle, controls|SegmentedButtonGroup:horizontal controls|SegmentedListItem.m3-segment-middle">
+        <Setter Property="Margin" Value="-1,0,0,0" />
+        <Setter Property="CornerRadius" Value="4" />
+    </Style>
+    <Style Selector="controls|SegmentedButtonGroup:horizontal controls|SegmentedButton.m3-segment-last, controls|SegmentedButtonGroup:horizontal controls|SegmentedListItem.m3-segment-last">
+        <Setter Property="Margin" Value="-1,0,0,0" />
+        <Setter Property="CornerRadius" Value="4,20,20,4" />
+    </Style>
+    <Style Selector="controls|SegmentedButtonGroup:vertical controls|SegmentedButton.m3-segment-first, controls|SegmentedButtonGroup:vertical controls|SegmentedListItem.m3-segment-first">
+        <Setter Property="CornerRadius" Value="20,20,4,4" />
+    </Style>
+    <Style Selector="controls|SegmentedButtonGroup:vertical controls|SegmentedButton.m3-segment-middle, controls|SegmentedButtonGroup:vertical controls|SegmentedListItem.m3-segment-middle">
+        <Setter Property="Margin" Value="0,-1,0,0" />
+        <Setter Property="CornerRadius" Value="4" />
+    </Style>
+    <Style Selector="controls|SegmentedButtonGroup:vertical controls|SegmentedButton.m3-segment-last, controls|SegmentedButtonGroup:vertical controls|SegmentedListItem.m3-segment-last">
+        <Setter Property="Margin" Value="0,-1,0,0" />
+        <Setter Property="CornerRadius" Value="4,4,20,20" />
+    </Style>
+    <Style Selector="controls|SegmentedButtonGroup controls|SegmentedButton:selected, controls|SegmentedButtonGroup controls|SegmentedListItem:selected">
+        <Setter Property="Background" Value="{markup:Token MdCompSegmentedButtonSelectedBrush}" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompSegmentedButtonSelectedLabelBrush}" />
+    </Style>
 
 </Styles>

@@ -20,6 +20,7 @@ public sealed class LoadingIndicator : Control
     static LoadingIndicator()
     {
         AffectsRender<LoadingIndicator>(ForegroundProperty);
+        IsVisibleProperty.Changed.AddClassHandler<LoadingIndicator>((control, _) => control.UpdateAnimation());
     }
 
     public LoadingIndicator()
@@ -29,7 +30,6 @@ public sealed class LoadingIndicator : Control
             _frame = (_frame + 1) % 12;
             InvalidateVisual();
         };
-        IsVisibleChanged += (_, _) => UpdateAnimation();
         AttachedToVisualTree += (_, _) => UpdateAnimation();
         DetachedFromVisualTree += (_, _) => _timer.Stop();
     }
@@ -53,7 +53,7 @@ public sealed class LoadingIndicator : Control
 
     private void UpdateAnimation()
     {
-        if (IsVisible && IsAttachedToVisualTree()) _timer.Start();
+        if (IsVisible && VisualRoot is not null) _timer.Start();
         else _timer.Stop();
     }
 }

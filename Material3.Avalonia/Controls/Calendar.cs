@@ -22,8 +22,8 @@ public sealed class M3Calendar : ContentControl
     private readonly Grid _calendarGrid = new();
     private readonly TextBlock _monthHeading = new()
     {
-        HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-        VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+        HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center,
+        VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center,
         FontWeight = FontWeight.SemiBold
     };
 
@@ -119,8 +119,8 @@ public sealed class M3Calendar : ContentControl
             {
                 Text = culture.DateTimeFormat.GetShortestDayName(day),
                 Foreground = Foreground,
-                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
+                HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center,
+                VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center
             };
             AutomationProperties.SetName(label, culture.DateTimeFormat.GetDayName(day));
             Grid.SetRow(label, 1);
@@ -146,8 +146,8 @@ public sealed class M3Calendar : ContentControl
                 Padding = new Thickness(0),
                 Background = Brushes.Transparent,
                 BorderThickness = new Thickness(0),
-                HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-                VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Center
+                HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Center,
+                VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Center
             };
             AutomationProperties.SetName(button, date.ToString("D", CultureInfo.CurrentCulture));
             button.Classes.Add("m3-calendar-day");

@@ -84,7 +84,7 @@ public class M3TimePicker : TemplatedControl
         SetCurrentValue(SelectedTimeProperty, new TimeSpan(nextHour, (int)minute, 0));
     }
 
-    private void OnPeriodClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e) =>
+    private void OnPeriodClick(object? sender, global::Avalonia.Interactivity.RoutedEventArgs e) =>
         SetCurrentValue(IsPmProperty, !IsPm);
 }
 

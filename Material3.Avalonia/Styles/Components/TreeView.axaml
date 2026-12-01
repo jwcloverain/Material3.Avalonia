@@ -18,13 +18,5 @@
                 </Border>
             </ControlTemplate>
         </Setter>
-        <Style Selector="^ Button.m3-tree-item-label.selected">
-            <Setter Property="Background" Value="{markup:Token MdCompTreeItemSelectedContainerBrush}" />
-            <Setter Property="Foreground" Value="{markup:Token MdCompTreeItemSelectedLabelBrush}" />
-        </Style>
-        <Style Selector="^ Button">
-            <Setter Property="Foreground" Value="{markup:Token MdCompTreeItemLabelBrush}" />
-            <Setter Property="CornerRadius" Value="24" />
-        </Style>
     </ControlTheme>
 </ResourceDictionary>

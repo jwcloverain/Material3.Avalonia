@@ -1,7 +1,9 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<Styles xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
                     xmlns:markup="clr-namespace:Material3.Avalonia.Markup">
+    <Styles.Resources>
+        <ResourceDictionary>
     <ControlTheme x:Key="{x:Type controls:M3Carousel}" TargetType="controls:M3Carousel">
         <Setter Property="Background" Value="{markup:Token MdSysSurfaceBrush}" />
         <Setter Property="Foreground" Value="{markup:Token MdSysOnSurfaceBrush}" />
@@ -31,8 +33,9 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type controls:M3PipsPager}" TargetType="controls:M3PipsPager">
-        <Setter Property="Foreground" Value="{markup:Token MdSysPrimaryBrush}" />
         <Setter Property="IndicatorBrush" Value="{markup:Token MdSysPrimaryBrush}" />
         <Setter Property="MinHeight" Value="48" />
     </ControlTheme>
-</ResourceDictionary>
+        </ResourceDictionary>
+    </Styles.Resources>
+</Styles>

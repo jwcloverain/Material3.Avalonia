@@ -1,7 +1,9 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<Styles xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
                     xmlns:markup="clr-namespace:Material3.Avalonia.Markup">
+    <Styles.Resources>
+        <ResourceDictionary>
     <ControlTheme x:Key="{x:Type controls:M3DataGrid}" TargetType="controls:M3DataGrid">
         <Setter Property="Background" Value="{markup:Token MdCompDataGridContainerBrush}" />
         <Setter Property="Foreground" Value="{markup:Token MdCompDataGridLabelBrush}" />
@@ -19,6 +21,8 @@
             </ControlTemplate>
         </Setter>
     </ControlTheme>
+        </ResourceDictionary>
+    </Styles.Resources>
 
     <Style Selector="Border.m3-grid-header">
         <Setter Property="Background" Value="{markup:Token MdCompDataGridHeaderBrush}" />
@@ -38,4 +42,4 @@
     <Style Selector="Border.m3-grid-cell ContentPresenter">
         <Setter Property="Foreground" Value="{markup:Token MdCompDataGridLabelBrush}" />
     </Style>
-</ResourceDictionary>
+</Styles>

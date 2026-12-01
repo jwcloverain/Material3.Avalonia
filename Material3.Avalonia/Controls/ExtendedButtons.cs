@@ -46,7 +46,7 @@ public sealed class HyperlinkButton : Button
         if (NavigateUri is not { IsAbsoluteUri: true } uri)
             return;
 
-        var launcher = AvaloniaLocator.Current.GetService<ILauncher>();
+        var launcher = TopLevel.GetTopLevel(this)?.Launcher;
         if (launcher is null)
             return;
 

@@ -14,15 +14,15 @@ public class M3TabControl : TemplatedControl
         AvaloniaProperty.Register<M3TabControl, IEnumerable?>(nameof(ItemsSource));
     public static readonly StyledProperty<int> SelectedIndexProperty =
         AvaloniaProperty.Register<M3TabControl, int>(nameof(SelectedIndex), -1);
-    public static readonly StyledProperty<DataTemplate?> ItemTemplateProperty =
-        AvaloniaProperty.Register<M3TabControl, DataTemplate?>(nameof(ItemTemplate));
+    public static readonly StyledProperty<IDataTemplate?> ItemTemplateProperty =
+        AvaloniaProperty.Register<M3TabControl, IDataTemplate?>(nameof(ItemTemplate));
 
     private StackPanel? _tabHost;
     private ContentPresenter? _selectedContent;
 
     public IEnumerable? ItemsSource { get => GetValue(ItemsSourceProperty); set => SetValue(ItemsSourceProperty, value); }
     public int SelectedIndex { get => GetValue(SelectedIndexProperty); set => SetValue(SelectedIndexProperty, value); }
-    public DataTemplate? ItemTemplate { get => GetValue(ItemTemplateProperty); set => SetValue(ItemTemplateProperty, value); }
+    public IDataTemplate? ItemTemplate { get => GetValue(ItemTemplateProperty); set => SetValue(ItemTemplateProperty, value); }
     public event EventHandler<M3TabSelectionChangedEventArgs>? SelectionChanged;
 
     static M3TabControl()
@@ -70,7 +70,7 @@ public class M3TabControl : TemplatedControl
                     Content = tab?.Header ?? item?.ToString(),
                     MinHeight = 48,
                     MinWidth = 90,
-                    Background = Avalonia.Media.Brushes.Transparent,
+                    Background = global::Avalonia.Media.Brushes.Transparent,
                     BorderThickness = new Thickness(0)
                 };
                 button.Classes.Set("selected", index == SelectedIndex);

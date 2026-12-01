@@ -64,7 +64,7 @@
             </ControlTemplate>
         </Setter>
         <Style Selector="^:selected">
-            <Setter Property="Background" Value="{TemplateBinding SelectedBackground}" />
+            <Setter Property="Background" Value="{Binding SelectedBackground, RelativeSource={RelativeSource Self}}" />
             <Setter Property="BorderBrush" Value="Transparent" />
             <Setter Property="Foreground" Value="{markup:Token MdCompChipSelectedLabelBrush}" />
         </Style>

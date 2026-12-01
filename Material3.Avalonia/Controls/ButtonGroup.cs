@@ -32,7 +32,7 @@ public sealed class ButtonGroup : StackPanel
 
     private void UpdateChildClasses()
     {
-        var buttons = Children.OfType<ButtonBase>().ToArray();
+        var buttons = Children.OfType<Control>().Where(child => child is Button or ToggleButton).ToArray();
         for (var index = 0; index < buttons.Length; index++)
         {
             var button = buttons[index];

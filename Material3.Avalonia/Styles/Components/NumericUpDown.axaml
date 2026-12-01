@@ -18,7 +18,7 @@
                         CornerRadius="4">
                     <Grid ColumnDefinitions="*,40">
                         <TextBox x:Name="PART_TextBox"
-                                 Watermark="{TemplateBinding Watermark}"
+                                 PlaceholderText="{TemplateBinding Watermark}"
                                  IsReadOnly="{TemplateBinding IsReadOnly}"
                                  TextAlignment="{TemplateBinding TextAlignment}"
                                  Foreground="{TemplateBinding Foreground}"
@@ -28,7 +28,9 @@
                                  VerticalContentAlignment="Center" />
                         <Grid Grid.Column="1" RowDefinitions="*,*">
                             <Button x:Name="PART_IncreaseButton" Grid.Row="0"
+                                    Classes="text"
                                     MinWidth="40" MinHeight="28"
+                                    Padding="0"
                                     Background="Transparent" BorderThickness="0"
                                     Focusable="False">
                                 <primitives:IconPresenter Value="{symbols:Symbol ArrowDropUp}"
@@ -37,7 +39,9 @@
                                                           IsHitTestVisible="False" />
                             </Button>
                             <Button x:Name="PART_DecreaseButton" Grid.Row="1"
+                                    Classes="text"
                                     MinWidth="40" MinHeight="28"
+                                    Padding="0"
                                     Background="Transparent" BorderThickness="0"
                                     Focusable="False">
                                 <primitives:IconPresenter Value="{symbols:Symbol ArrowDropDown}"
@@ -54,7 +58,7 @@
             <Setter Property="BorderBrush" Value="{markup:Token MdCompNumericUpDownFocusBrush}" />
             <Setter Property="BorderThickness" Value="2" />
         </Style>
-        <Style Selector="^[(IsReadOnly)=True] /template/ Button">
+        <Style Selector="^[IsReadOnly=True] /template/ Button">
             <Setter Property="IsEnabled" Value="False" />
         </Style>
         <Style Selector="^:disabled">

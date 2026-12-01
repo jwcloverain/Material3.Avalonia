@@ -12,7 +12,7 @@ public class M3ColorPicker : TemplatedControl
     private M3ColorSlider? _hueSlider;
     public Color Color { get => GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
 
-    protected override void OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs e)
+    protected override void OnApplyTemplate(global::Avalonia.Controls.Primitives.TemplateAppliedEventArgs e)
     {
         if (_spectrum is not null) _spectrum.ColorChanged -= OnSpectrumColorChanged;
         if (_hueSlider is not null) _hueSlider.ValueChanged -= OnHueChanged;
@@ -64,10 +64,10 @@ public class M3ColorPreviewer : Control
 
     static M3ColorPreviewer() => AffectsRender<M3ColorPreviewer>(ColorProperty);
 
-    protected override void OnRender(Avalonia.Media.DrawingContext context)
+    public override void Render(global::Avalonia.Media.DrawingContext context)
     {
-        base.OnRender(context);
-        context.FillRectangle(new SolidColorBrush(Color), new Rect(Bounds.Size), 12);
+        base.Render(context);
+        context.FillRectangle(new SolidColorBrush(Color), new Rect(Bounds.Size), 12f);
     }
 }
 
@@ -82,9 +82,9 @@ public class M3ColorSpectrum : Control
 
     static M3ColorSpectrum() => AffectsRender<M3ColorSpectrum>(ColorProperty, HueProperty);
 
-    protected override void OnRender(Avalonia.Media.DrawingContext context)
+    public override void Render(global::Avalonia.Media.DrawingContext context)
     {
-        base.OnRender(context);
+        base.Render(context);
         var bounds = new Rect(Bounds.Size);
         context.FillRectangle(new SolidColorBrush(FromHsv(Hue, 1, 1)), bounds, 8);
         context.FillRectangle(new LinearGradientBrush
@@ -140,7 +140,7 @@ public class M3ColorSpectrum : Control
             < 60 => (chroma, x, 0d), < 120 => (x, chroma, 0d), < 180 => (0d, chroma, x),
             < 240 => (0d, x, chroma), < 300 => (x, 0d, chroma), _ => (chroma, 0d, x)
         };
-        return Avalonia.Media.Color.FromRgb((byte)((r + m) * 255), (byte)((g + m) * 255), (byte)((b + m) * 255));
+        return global::Avalonia.Media.Color.FromRgb((byte)((r + m) * 255), (byte)((g + m) * 255), (byte)((b + m) * 255));
     }
 }
 
@@ -153,9 +153,9 @@ public class M3ColorSlider : Control
     static M3ColorSlider() => ValueProperty.Changed.AddClassHandler<M3ColorSlider>((slider, args) =>
         slider.ValueChanged?.Invoke(slider, args.GetNewValue<double>()));
 
-    protected override void OnRender(Avalonia.Media.DrawingContext context)
+    public override void Render(global::Avalonia.Media.DrawingContext context)
     {
-        base.OnRender(context);
+        base.Render(context);
         context.FillRectangle(new LinearGradientBrush
         {
             StartPoint = new RelativePoint(0, 0.5, RelativeUnit.Relative),
@@ -167,7 +167,7 @@ public class M3ColorSlider : Control
                 new GradientStop(Colors.Blue, 4d / 6), new GradientStop(Colors.Magenta, 5d / 6),
                 new GradientStop(Colors.Red, 1)
             ]
-        }, new Rect(Bounds.Size), Bounds.Height / 2);
+        }, new Rect(Bounds.Size), (float)(Bounds.Height / 2));
         var markerX = Math.Clamp(Value / 360, 0, 1) * Bounds.Width;
         context.DrawEllipse(Brushes.White, new Pen(Brushes.White, 2), new Point(markerX, Bounds.Height / 2), 8, 8);
         context.DrawEllipse(null, new Pen(Brushes.Black, 1), new Point(markerX, Bounds.Height / 2), 8, 8);

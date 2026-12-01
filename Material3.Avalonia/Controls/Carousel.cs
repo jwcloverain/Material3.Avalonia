@@ -18,8 +18,8 @@ public sealed class M3Carousel : TemplatedControl
 {
     public static readonly StyledProperty<IEnumerable?> ItemsSourceProperty =
         AvaloniaProperty.Register<M3Carousel, IEnumerable?>(nameof(ItemsSource));
-    public static readonly StyledProperty<DataTemplate?> ItemTemplateProperty =
-        AvaloniaProperty.Register<M3Carousel, DataTemplate?>(nameof(ItemTemplate));
+    public static readonly StyledProperty<IDataTemplate?> ItemTemplateProperty =
+        AvaloniaProperty.Register<M3Carousel, IDataTemplate?>(nameof(ItemTemplate));
     public static readonly StyledProperty<int> SelectedIndexProperty =
         AvaloniaProperty.Register<M3Carousel, int>(nameof(SelectedIndex), -1);
 
@@ -30,7 +30,7 @@ public sealed class M3Carousel : TemplatedControl
     private Point? _pointerPressedAt;
 
     public IEnumerable? ItemsSource { get => GetValue(ItemsSourceProperty); set => SetValue(ItemsSourceProperty, value); }
-    public DataTemplate? ItemTemplate { get => GetValue(ItemTemplateProperty); set => SetValue(ItemTemplateProperty, value); }
+    public IDataTemplate? ItemTemplate { get => GetValue(ItemTemplateProperty); set => SetValue(ItemTemplateProperty, value); }
     public int SelectedIndex { get => GetValue(SelectedIndexProperty); set => SetValue(SelectedIndexProperty, value); }
     public int ItemCount => ItemsSource?.Cast<object?>().Count() ?? 0;
 
@@ -122,7 +122,7 @@ public sealed class M3CarouselPage : ContentControl
     protected override Type StyleKeyOverride => typeof(M3CarouselPage);
 }
 
-public sealed class M3PipsPager : Control
+public sealed class M3PipsPager : global::Avalonia.Controls.Control
 {
     public static readonly StyledProperty<int> PageCountProperty =
         AvaloniaProperty.Register<M3PipsPager, int>(nameof(PageCount));
@@ -143,9 +143,9 @@ public sealed class M3PipsPager : Control
             pager.SelectedIndexChanged?.Invoke(pager, new M3PipsPageChangedEventArgs(args.GetNewValue<int>())));
     }
 
-    protected override void OnRender(DrawingContext context)
+    public override void Render(DrawingContext context)
     {
-        base.OnRender(context);
+        base.Render(context);
         var count = Math.Max(0, PageCount);
         if (count == 0)
             return;
@@ -161,7 +161,7 @@ public sealed class M3PipsPager : Control
                 continue;
             var size = index == SelectedIndex ? diameter : diameter * 0.75;
             context.FillRectangle(brush,
-                new Rect(left + index * (diameter + spacing), top + (diameter - size) / 2, size, size), size / 2);
+                new Rect(left + index * (diameter + spacing), top + (diameter - size) / 2, size, size), (float)(size / 2));
         }
     }
 

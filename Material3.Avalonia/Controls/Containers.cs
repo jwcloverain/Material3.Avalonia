@@ -43,13 +43,10 @@ public sealed class M3GroupBox : ContentControl
 }
 
 /// <summary>A Material grid divider that resizes adjacent row or column definitions.</summary>
-public sealed class M3GridSplitter : Control
+public sealed class M3GridSplitter : TemplatedControl
 {
     public static readonly StyledProperty<Orientation> OrientationProperty =
         AvaloniaProperty.Register<M3GridSplitter, Orientation>(nameof(Orientation), Orientation.Vertical);
-
-    public static readonly StyledProperty<IBrush?> BackgroundProperty =
-        AvaloniaProperty.Register<M3GridSplitter, IBrush?>(nameof(Background));
 
     private Point? _dragStart;
     private double _firstTrackSize;
@@ -63,8 +60,6 @@ public sealed class M3GridSplitter : Control
         get => GetValue(OrientationProperty);
         set => SetValue(OrientationProperty, value);
     }
-
-    public IBrush? Background { get => GetValue(BackgroundProperty); set => SetValue(BackgroundProperty, value); }
 
     static M3GridSplitter()
     {

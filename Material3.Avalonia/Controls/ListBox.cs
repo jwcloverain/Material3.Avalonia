@@ -26,7 +26,6 @@ public class M3ListBox : SelectingItemsControl
     public Thickness BorderThickness { get => GetValue(BorderThicknessProperty); set => SetValue(BorderThicknessProperty, value); }
     public CornerRadius CornerRadius { get => GetValue(CornerRadiusProperty); set => SetValue(CornerRadiusProperty, value); }
     public Thickness Padding { get => GetValue(PaddingProperty); set => SetValue(PaddingProperty, value); }
-    public new SelectionMode SelectionMode { get => base.SelectionMode; set => base.SelectionMode = value; }
 
     static M3ListBox()
     {

@@ -13,31 +13,5 @@
                 </Border>
             </ControlTemplate>
         </Setter>
-        <Style Selector="^ Button.m3-calendar-day">
-            <Setter Property="Width" Value="{StaticResource MdCompCalendarDaySize}" />
-            <Setter Property="Height" Value="{StaticResource MdCompCalendarDaySize}" />
-            <Setter Property="MinWidth" Value="{StaticResource MdCompCalendarDaySize}" />
-            <Setter Property="MinHeight" Value="{StaticResource MdCompCalendarDaySize}" />
-            <Setter Property="CornerRadius" Value="20" />
-            <Setter Property="Foreground" Value="{markup:Token MdCompCalendarLabelBrush}" />
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="BorderThickness" Value="0" />
-        </Style>
-        <Style Selector="^ Button.m3-calendar-day.selected-day">
-            <Setter Property="Background" Value="{markup:Token MdCompCalendarSelectedBrush}" />
-            <Setter Property="Foreground" Value="{markup:Token MdCompCalendarSelectedLabelBrush}" />
-        </Style>
-        <Style Selector="^ Button.m3-calendar-day.today:not(.selected-day)">
-            <Setter Property="BorderBrush" Value="{markup:Token MdCompCalendarTodayBrush}" />
-            <Setter Property="BorderThickness" Value="1" />
-        </Style>
-        <Style Selector="^ Button.m3-calendar-day.outside-month">
-            <Setter Property="Foreground" Value="{markup:Token MdCompCalendarSupportingBrush}" />
-            <Setter Property="Opacity" Value="0.6" />
-        </Style>
-        <Style Selector="^ Button.m3-calendar-day:pointerover:not(.selected-day):not(:disabled)">
-            <Setter Property="Background" Value="{markup:Token MdCompCalendarHoverBrush}" />
-            <Setter Property="Opacity" Value="0.08" />
-        </Style>
     </ControlTheme>
 </ResourceDictionary>

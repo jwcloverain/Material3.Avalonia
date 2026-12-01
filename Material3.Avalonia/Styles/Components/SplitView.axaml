@@ -83,8 +83,7 @@
             <Setter Property="VerticalAlignment" Value="Bottom" />
         </Style>
         <Style Selector="^:top /template/ Border#PART_PaneRoot, ^:bottom /template/ Border#PART_PaneRoot">
-            <Setter Property="Width" Value="Auto" />
-            <Setter Property="Height" Value="{Binding OpenPaneLength, RelativeSource={RelativeSource TemplatedParent}}" />
+            <Setter Property="Height" Value="{Binding $parent[controls:M3SplitView].OpenPaneLength}" />
         </Style>
         <Style Selector="^:disabled">
             <Setter Property="Opacity" Value="0.38" />

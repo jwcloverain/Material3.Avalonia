@@ -48,6 +48,7 @@ public sealed class WavyProgress : Control
         AffectsRender<WavyProgress>(ValueProperty, MinimumProperty, MaximumProperty, IsIndeterminateProperty,
             IndicatorBrushProperty, TrackBrushProperty, StrokeThicknessProperty);
         IsIndeterminateProperty.Changed.AddClassHandler<WavyProgress>((control, _) => control.UpdateAnimation());
+        IsVisibleProperty.Changed.AddClassHandler<WavyProgress>((control, _) => control.UpdateAnimation());
     }
 
     public WavyProgress()
@@ -57,7 +58,6 @@ public sealed class WavyProgress : Control
             _phase += 0.12;
             InvalidateVisual();
         };
-        IsVisibleChanged += (_, _) => UpdateAnimation();
         AttachedToVisualTree += (_, _) => UpdateAnimation();
         DetachedFromVisualTree += (_, _) => _timer.Stop();
     }
@@ -106,7 +106,7 @@ public sealed class WavyProgress : Control
 
     private void UpdateAnimation()
     {
-        if (IsIndeterminate && IsVisible && IsAttachedToVisualTree()) _timer.Start();
+        if (IsIndeterminate && IsVisible && VisualRoot is not null) _timer.Start();
         else _timer.Stop();
     }
 }

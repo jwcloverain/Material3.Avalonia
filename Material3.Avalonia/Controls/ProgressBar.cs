@@ -46,6 +46,7 @@ public sealed class M3LinearProgress : Control
         AffectsRender<M3LinearProgress>(MinimumProperty, MaximumProperty, ValueProperty,
             IsIndeterminateProperty, OrientationProperty, TrackBrushProperty, IndicatorBrushProperty);
         IsIndeterminateProperty.Changed.AddClassHandler<M3LinearProgress>((bar, _) => bar.UpdateAnimation());
+        IsVisibleProperty.Changed.AddClassHandler<M3LinearProgress>((bar, _) => bar.UpdateAnimation());
         OrientationProperty.Changed.AddClassHandler<M3LinearProgress>((bar, args) =>
         {
             bar.Classes.Set("vertical", args.GetNewValue<Orientation>() == Orientation.Vertical);
@@ -64,7 +65,6 @@ public sealed class M3LinearProgress : Control
             _phase = (_phase + 0.012) % 1;
             InvalidateVisual();
         };
-        IsVisibleChanged += (_, _) => UpdateAnimation();
         AttachedToVisualTree += (_, _) => UpdateAnimation();
         DetachedFromVisualTree += (_, _) => _timer.Stop();
     }
@@ -99,7 +99,7 @@ public sealed class M3LinearProgress : Control
 
     private void UpdateAnimation()
     {
-        if (IsIndeterminate && IsVisible && IsAttachedToVisualTree())
+        if (IsIndeterminate && IsVisible && VisualRoot is not null)
             _timer.Start();
         else
             _timer.Stop();

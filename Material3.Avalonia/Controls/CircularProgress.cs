@@ -48,6 +48,7 @@ public sealed class CircularProgress : Control
         AffectsRender<CircularProgress>(ValueProperty, MinimumProperty, MaximumProperty, IsIndeterminateProperty,
             IndicatorBrushProperty, TrackBrushProperty, StrokeThicknessProperty);
         IsIndeterminateProperty.Changed.AddClassHandler<CircularProgress>((control, _) => control.UpdateAnimation());
+        IsVisibleProperty.Changed.AddClassHandler<CircularProgress>((control, _) => control.UpdateAnimation());
     }
 
     public CircularProgress()
@@ -57,7 +58,6 @@ public sealed class CircularProgress : Control
             _rotation = (_rotation + 6) % 360;
             InvalidateVisual();
         };
-        IsVisibleChanged += (_, _) => UpdateAnimation();
         AttachedToVisualTree += (_, _) => UpdateAnimation();
         DetachedFromVisualTree += (_, _) => _timer.Stop();
     }
@@ -103,7 +103,7 @@ public sealed class CircularProgress : Control
 
     private void UpdateAnimation()
     {
-        if (IsIndeterminate && IsVisible && IsAttachedToVisualTree()) _timer.Start();
+        if (IsIndeterminate && IsVisible && VisualRoot is not null) _timer.Start();
         else _timer.Stop();
     }
 }

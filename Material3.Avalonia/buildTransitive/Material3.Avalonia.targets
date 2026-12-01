@@ -3,8 +3,7 @@
         <Material3SymbolFullFrameworkArchitecture Condition="'$(Material3SymbolFullFrameworkArchitecture)' == '' and '$(MSBuildArchitecture)' == 'x86'">x86</Material3SymbolFullFrameworkArchitecture>
         <Material3SymbolFullFrameworkArchitecture Condition="'$(Material3SymbolFullFrameworkArchitecture)' == '' and '$(MSBuildArchitecture)' == 'arm64'">arm64</Material3SymbolFullFrameworkArchitecture>
         <Material3SymbolFullFrameworkArchitecture Condition="'$(Material3SymbolFullFrameworkArchitecture)' == ''">x64</Material3SymbolFullFrameworkArchitecture>
-        <Material3SymbolBuildTaskAssembly Condition="'$(Material3SymbolBuildTaskAssembly)' == '' and '$(MSBuildRuntimeType)' == 'Full'">$(MSBuildThisFileDirectory)..\tools\net472\$(Material3SymbolFullFrameworkArchitecture)\Material3.Avalonia.Build.Tasks.dll</Material3SymbolBuildTaskAssembly>
-        <Material3SymbolBuildTaskAssembly Condition="'$(Material3SymbolBuildTaskAssembly)' == ''">$(MSBuildThisFileDirectory)..\tools\net8.0\Material3.Avalonia.Build.Tasks.dll</Material3SymbolBuildTaskAssembly>
+        <Material3SymbolBuildTaskAssembly Condition="'$(Material3SymbolBuildTaskAssembly)' == ''">$(MSBuildThisFileDirectory)..\tools\net10.0\Material3.Avalonia.Build.Tasks.dll</Material3SymbolBuildTaskAssembly>
         <Material3SymbolCatalogFile Condition="'$(Material3SymbolCatalogFile)' == ''">$(MSBuildThisFileDirectory)..\tools\catalog.tsv</Material3SymbolCatalogFile>
         <Material3SymbolSourceFontDirectory Condition="'$(Material3SymbolSourceFontDirectory)' == ''">$(MSBuildThisFileDirectory)..\tools\fonts</Material3SymbolSourceFontDirectory>
         <Material3SymbolManifestTargetsTemplate Condition="'$(Material3SymbolManifestTargetsTemplate)' == ''">$(MSBuildThisFileDirectory)..\tools\SymbolManifest.targets</Material3SymbolManifestTargetsTemplate>

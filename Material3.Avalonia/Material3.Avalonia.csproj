@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+        <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <LangVersion>latest</LangVersion>
@@ -11,6 +11,9 @@
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <IncludeSymbols>true</IncludeSymbols>
         <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+        <!-- Avalonia's optional build telemetry writes to a user-owned log path. -->
+        <UsedAvaloniaProducts></UsedAvaloniaProducts>
+        <Material3EnableSymbolBuild>false</Material3EnableSymbolBuild>
 
         <PackageId>Material3.Avalonia</PackageId>
         <Authors>klorman</Authors>
@@ -53,30 +56,18 @@
               Pack="true" PackagePath="tools/fonts/" Visible="false" />
         <None Include="../third_party/google/material-symbols/upstream.json"
               Pack="true" PackagePath="third_party/google/material-symbols/" Visible="false" />
-        <None Include="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net8.0/Material3.Avalonia.Build.Tasks.dll"
-              Pack="true" PackagePath="tools/net8.0/" Visible="false" />
-        <None Include="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net8.0/runtimes/**/*"
-              Pack="true" PackagePath="tools/net8.0/%(RecursiveDir)%(Filename)%(Extension)" Visible="false" />
-        <None Include="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net472/Material3.Avalonia.Build.Tasks.dll"
-              Pack="true" PackagePath="tools/net472/x64/" Visible="false" />
-        <None Include="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net472/x64/libHarfBuzzSharp.dll"
-              Pack="true" PackagePath="tools/net472/x64/" Visible="false" />
-        <None Include="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net472/Material3.Avalonia.Build.Tasks.dll"
-              Pack="true" PackagePath="tools/net472/x86/" Visible="false" />
-        <None Include="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net472/x86/libHarfBuzzSharp.dll"
-              Pack="true" PackagePath="tools/net472/x86/" Visible="false" />
-        <None Include="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net472/Material3.Avalonia.Build.Tasks.dll"
-              Pack="true" PackagePath="tools/net472/arm64/" Visible="false" />
-        <None Include="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net472/arm64/libHarfBuzzSharp.dll"
-              Pack="true" PackagePath="tools/net472/arm64/" Visible="false" />
+        <None Include="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net10.0/Material3.Avalonia.Build.Tasks.dll"
+              Pack="true" PackagePath="tools/net10.0/" Visible="false" />
+        <None Include="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net10.0/runtimes/**/*"
+              Pack="true" PackagePath="tools/net10.0/%(RecursiveDir)%(Filename)%(Extension)" Visible="false" />
     </ItemGroup>
 
-    <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
+    <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))">
         <IsAotCompatible>true</IsAotCompatible>
         <IsTrimmable>true</IsTrimmable>
     </PropertyGroup>
 
-    <Target Name="Material3EnsurePackagedFullFrameworkSymbolBuildTasks"
+    <!-- <Target Name="Material3EnsurePackagedFullFrameworkSymbolBuildTasks"
             BeforeTargets="_GetPackageFiles"
             Condition="'$(DesignTimeBuild)' != 'true' and '$(Material3SymbolBuildFromSource)' == 'true' and '$(IsPackable)' == 'true' and '$(IsInnerBuild)' != 'true' and !Exists('../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net472/Material3.Avalonia.Build.Tasks.dll')">
         <MSBuild Projects="$(Material3SymbolBuildTasksProject)"
@@ -87,6 +78,6 @@
                  Targets="Build"
                  Properties="Configuration=$(Configuration);TargetFramework=net472;TargetFrameworkRootPath=$(NuGetPackageRoot)microsoft.netframework.referenceassemblies.net472/1.0.3/build/"
                  RemoveProperties="TargetFrameworks" />
-    </Target>
+    </Target> -->
 
 </Project>

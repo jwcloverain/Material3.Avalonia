@@ -82,13 +82,13 @@ public sealed class WindowNotificationManager : IDisposable
 
         _notifications = new StackPanel
         {
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right,
-            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Bottom,
+            HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right,
+            VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom,
             Margin = new Thickness(24),
             Spacing = 8,
             IsHitTestVisible = true
         };
-        Panel.SetZIndex(_notifications, 1000);
+        _notifications.ZIndex = 1000;
         _overlay.Children.Add(_notifications);
         window.Content = _overlay;
     }

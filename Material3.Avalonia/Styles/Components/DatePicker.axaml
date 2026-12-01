@@ -16,11 +16,14 @@
                         CornerRadius="4"
                         Padding="8,0">
                     <Button x:Name="PART_DateButton"
+                            Classes="text"
                             MinHeight="{TemplateBinding MinHeight}"
                             Background="Transparent"
                             Foreground="{TemplateBinding Foreground}"
                             BorderThickness="0"
+                            HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Left"
+                            Padding="12,0"
                             VerticalContentAlignment="Center">
                         <Button.Flyout>
                             <Flyout Placement="BottomEdgeAlignedLeft">

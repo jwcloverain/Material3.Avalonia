@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <TargetFrameworks>net8.0;net472</TargetFrameworks>
+        <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <LangVersion>latest</LangVersion>
@@ -28,14 +28,15 @@
               CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
     </ItemGroup>
 
-    <PropertyGroup Condition="'$(TargetFramework)' == 'net472'">
+    <!-- net472 is intentionally disabled for the net10-only build. -->
+    <!-- <PropertyGroup Condition="'$(TargetFramework)' == 'net472'">
         <Material3Net472HarfBuzzArchitecture Condition="'$(MSBuildArchitecture)' == 'x86'">x86</Material3Net472HarfBuzzArchitecture>
         <Material3Net472HarfBuzzArchitecture Condition="'$(MSBuildArchitecture)' == 'arm64'">arm64</Material3Net472HarfBuzzArchitecture>
         <Material3Net472HarfBuzzArchitecture Condition="'$(Material3Net472HarfBuzzArchitecture)' == ''">x64</Material3Net472HarfBuzzArchitecture>
         <Material3Net472HarfBuzzSource>$(PkgHarfBuzzSharp_NativeAssets_Win32)/runtimes/win-$(Material3Net472HarfBuzzArchitecture)/native/libHarfBuzzSharp.dll</Material3Net472HarfBuzzSource>
-    </PropertyGroup>
+    </PropertyGroup> -->
 
-    <Target Name="Material3CopyNet472HarfBuzzNative"
+    <!-- <Target Name="Material3CopyNet472HarfBuzzNative"
             AfterTargets="Build"
             Condition="'$(TargetFramework)' == 'net472'">
         <Error Condition="!Exists('$(Material3Net472HarfBuzzSource)')"
@@ -43,5 +44,5 @@
         <Copy SourceFiles="$(Material3Net472HarfBuzzSource)"
               DestinationFolder="$(TargetDir)"
               SkipUnchangedFiles="true" />
-    </Target>
+    </Target> -->
 </Project>

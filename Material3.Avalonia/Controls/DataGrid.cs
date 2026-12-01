@@ -44,8 +44,8 @@ public sealed class M3DataGrid : ContentControl
         _columns.CollectionChanged += OnColumnsChanged;
         Content = new ScrollViewer
         {
-            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
-            VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
+            HorizontalScrollBarVisibility = global::Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
+            VerticalScrollBarVisibility = global::Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
             Content = _table
         };
         Rebuild();
@@ -112,8 +112,8 @@ public sealed class M3DataGrid : ContentControl
         {
             Content = value,
             Padding = new Thickness(16, 8),
-            VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Center,
-            HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+            VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Center,
+            HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch
         };
         var border = new Border
         {

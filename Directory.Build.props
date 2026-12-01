@@ -1,4 +1,9 @@
 <Project>
+    <PropertyGroup>
+        <GlobalUsings>enable</GlobalUsings>
+        <UsedAvaloniaProducts></UsedAvaloniaProducts>
+        <Material3EnableSymbolBuild>false</Material3EnableSymbolBuild>
+    </PropertyGroup>
     <PropertyGroup Condition="'$(IsPackable)'=='true'">
         <PackageLicenseFile>LICENSE</PackageLicenseFile>
         <PackageReadmeFile>README.md</PackageReadmeFile>

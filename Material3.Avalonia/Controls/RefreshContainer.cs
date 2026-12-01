@@ -118,7 +118,7 @@ public sealed class RefreshContainer : ContentControl
 }
 
 /// <summary>Visual state presenter used by <see cref="RefreshContainer"/>.</summary>
-public sealed class RefreshVisualizer : Control
+public sealed class RefreshVisualizer : ContentControl
 {
     public static readonly StyledProperty<double> PullProgressProperty =
         AvaloniaProperty.Register<RefreshVisualizer, double>(nameof(PullProgress));
