@@ -1,0 +1,108 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Media;
+using Avalonia.VisualTree;
+
+namespace Material3.Avalonia.Controls;
+
+public class M3ListBox : SelectingItemsControl
+{
+    public static readonly StyledProperty<IBrush?> BackgroundProperty =
+        AvaloniaProperty.Register<M3ListBox, IBrush?>(nameof(Background));
+    public static readonly StyledProperty<IBrush?> BorderBrushProperty =
+        AvaloniaProperty.Register<M3ListBox, IBrush?>(nameof(BorderBrush));
+    public static readonly StyledProperty<Thickness> BorderThicknessProperty =
+        AvaloniaProperty.Register<M3ListBox, Thickness>(nameof(BorderThickness));
+    public static readonly StyledProperty<CornerRadius> CornerRadiusProperty =
+        AvaloniaProperty.Register<M3ListBox, CornerRadius>(nameof(CornerRadius));
+    public static readonly StyledProperty<Thickness> PaddingProperty =
+        AvaloniaProperty.Register<M3ListBox, Thickness>(nameof(Padding));
+
+    public IBrush? Background { get => GetValue(BackgroundProperty); set => SetValue(BackgroundProperty, value); }
+    public IBrush? BorderBrush { get => GetValue(BorderBrushProperty); set => SetValue(BorderBrushProperty, value); }
+    public Thickness BorderThickness { get => GetValue(BorderThicknessProperty); set => SetValue(BorderThicknessProperty, value); }
+    public CornerRadius CornerRadius { get => GetValue(CornerRadiusProperty); set => SetValue(CornerRadiusProperty, value); }
+    public Thickness Padding { get => GetValue(PaddingProperty); set => SetValue(PaddingProperty, value); }
+    public new SelectionMode SelectionMode { get => base.SelectionMode; set => base.SelectionMode = value; }
+
+    static M3ListBox()
+    {
+        SelectingItemsControl.SelectedIndexProperty.Changed.AddClassHandler<M3ListBox>((list, _) => list.UpdateSelectedContainer());
+        SelectingItemsControl.SelectedItemProperty.Changed.AddClassHandler<M3ListBox>((list, _) => list.UpdateSelectedContainer());
+    }
+
+    public M3ListBox()
+    {
+        AddHandler(InputElement.PointerPressedEvent, OnContainerPointerPressed, RoutingStrategies.Bubble);
+        AddHandler(InputElement.KeyDownEvent, OnListKeyDown, RoutingStrategies.Bubble);
+    }
+
+    protected override Type StyleKeyOverride => typeof(M3ListBox);
+
+    protected override Control CreateContainerForItemOverride(object? item, int index, object? recycleKey) =>
+        item is M3ListBoxItem ? (Control)item : new M3ListBoxItem();
+
+    protected override void PrepareContainerForItemOverride(Control container, object? item, int index)
+    {
+        base.PrepareContainerForItemOverride(container, item, index);
+        if (container is M3ListBoxItem listItem)
+            listItem.Classes.Set("selected", index == SelectedIndex);
+    }
+
+    private void OnContainerPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        var control = e.Source as Control;
+        while (control is not null && control != this)
+        {
+            var index = IndexFromContainer(control);
+            if (index >= 0)
+            {
+                SetCurrentValue(SelectedIndexProperty, index);
+                SetCurrentValue(SelectedItemProperty, Items[index]);
+                if (control is M3ListBoxItem item)
+                    item.Classes.Add("selected");
+                e.Handled = true;
+                return;
+            }
+            control = control.GetVisualParent() as Control;
+        }
+    }
+
+    private void OnListKeyDown(object? sender, KeyEventArgs e)
+    {
+        var count = ItemCount;
+        if (count == 0)
+            return;
+        var nextIndex = e.Key switch
+        {
+            Key.Down or Key.Right => Math.Min(count - 1, Math.Max(0, SelectedIndex + 1)),
+            Key.Up or Key.Left => Math.Max(0, SelectedIndex - 1),
+            Key.Home => 0,
+            Key.End => count - 1,
+            _ => -1
+        };
+        if (nextIndex < 0)
+            return;
+        SetCurrentValue(SelectedIndexProperty, nextIndex);
+        SetCurrentValue(SelectedItemProperty, Items[nextIndex]);
+        ContainerFromIndex(nextIndex)?.Focus();
+        e.Handled = true;
+    }
+
+    private void UpdateSelectedContainer()
+    {
+        for (var index = 0; index < ItemCount; index++)
+        {
+            if (ContainerFromIndex(index) is M3ListBoxItem container)
+                container.Classes.Set("selected", index == SelectedIndex);
+        }
+    }
+}
+
+public class M3ListBoxItem : ListBoxItem
+{
+    protected override Type StyleKeyOverride => typeof(M3ListBoxItem);
+}

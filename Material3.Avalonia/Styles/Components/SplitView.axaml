@@ -1,0 +1,93 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup"
+                    xmlns:primitives="clr-namespace:Material3.Avalonia.Controls.Primitives"
+                    xmlns:symbols="clr-namespace:Material3.Avalonia.Symbols">
+    <ControlTheme x:Key="{x:Type controls:M3SplitView}" TargetType="controls:M3SplitView">
+        <Setter Property="OpenPaneLength" Value="{StaticResource MdCompSideSheetOpenWidth}" />
+        <Setter Property="CompactPaneLength" Value="{StaticResource MdCompSideSheetCompactWidth}" />
+        <Setter Property="Background" Value="{markup:Token MdCompSideSheetContentBrush}" />
+        <Setter Property="PaneBackground" Value="{markup:Token MdCompSideSheetContainerBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid x:Name="PART_SplitView" ClipToBounds="True">
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Background="{TemplateBinding Background}" />
+                    <Button x:Name="PART_Backdrop"
+                            Background="{markup:Token MdCompSideSheetScrimBrush}"
+                            BorderThickness="0"
+                            Padding="0"
+                            MinWidth="0"
+                            MinHeight="0"
+                            Focusable="False"
+                            IsVisible="False" />
+                    <Border x:Name="PART_PaneRoot"
+                            Width="{TemplateBinding OpenPaneLength}"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Stretch"
+                            Background="{TemplateBinding PaneBackground}"
+                            BoxShadow="0 2 8 0 #33000000">
+                        <ContentPresenter Content="{TemplateBinding Pane}"
+                                          ContentTemplate="{TemplateBinding PaneTemplate}" />
+                    </Border>
+                    <ToggleButton x:Name="PART_CompactPaneToggle"
+                                  Width="{StaticResource MdCompSideSheetCompactWidth}"
+                                  MinHeight="48"
+                                  HorizontalAlignment="Left"
+                                  VerticalAlignment="Top"
+                                  Background="Transparent"
+                                  BorderThickness="0"
+                                  IsVisible="False"
+                                  IsChecked="{Binding IsPaneOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                        <primitives:IconPresenter Value="{symbols:Symbol Menu}"
+                                                  Size="24"
+                                                  Foreground="{markup:Token MdSysOnSurfaceVariantBrush}"
+                                                  IsHitTestVisible="False" />
+                    </ToggleButton>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:overlay:open /template/ Button#PART_Backdrop">
+            <Setter Property="IsVisible" Value="True" />
+            <Setter Property="Opacity" Value="{StaticResource MdCompSideSheetScrimOpacity}" />
+            <Setter Property="IsHitTestVisible" Value="True" />
+        </Style>
+        <Style Selector="^:overlay:not(:open) /template/ Border#PART_PaneRoot">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^:compactoverlay:not(:open) /template/ Border#PART_PaneRoot">
+            <Setter Property="Width" Value="{StaticResource MdCompSideSheetCompactWidth}" />
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:inline:not(:open) /template/ Border#PART_PaneRoot, ^:compactinline:not(:open) /template/ Border#PART_PaneRoot">
+            <Setter Property="Width" Value="{StaticResource MdCompSideSheetCompactWidth}" />
+        </Style>
+        <Style Selector="^:inline /template/ Button#PART_Backdrop, ^:compactinline /template/ Button#PART_Backdrop">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^:compactinline /template/ ToggleButton#PART_CompactPaneToggle, ^:compactoverlay /template/ ToggleButton#PART_CompactPaneToggle">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:right /template/ Border#PART_PaneRoot, ^:right /template/ ToggleButton#PART_CompactPaneToggle">
+            <Setter Property="HorizontalAlignment" Value="Right" />
+        </Style>
+        <Style Selector="^:top /template/ Border#PART_PaneRoot">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
+        <Style Selector="^:bottom /template/ Border#PART_PaneRoot">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Bottom" />
+        </Style>
+        <Style Selector="^:top /template/ Border#PART_PaneRoot, ^:bottom /template/ Border#PART_PaneRoot">
+            <Setter Property="Width" Value="Auto" />
+            <Setter Property="Height" Value="{Binding OpenPaneLength, RelativeSource={RelativeSource TemplatedParent}}" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.38" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

@@ -6,6 +6,7 @@
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/Badged.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/ButtonFamily.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/Button.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/ExtendedButtons.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/IconButtonFamily.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/IconButton.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/IconToggleButton.axaml" />
@@ -39,5 +40,27 @@
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/CheckBox.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/RadioButton.axaml" />
         <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/ToggleSwitch.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/Slider.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/DrawerPage.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/ListBox.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/ComboBox.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/TreeView.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/Tabs.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/AutoCompleteBox.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/ProgressBar.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/Calendar.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/DatePicker.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/Chips.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/ButtonGroup.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/NumericUpDown.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/Containers.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/SplitView.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/RangeSlider.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/Refresh.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/SegmentedButtons.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/Dialog.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/Snackbar.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/NewControls.axaml" />
+        <MergeResourceInclude Source="avares://Material3.Avalonia/Styles/Components/PlatformControls.axaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

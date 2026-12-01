@@ -1,0 +1,124 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup"
+                    xmlns:primitives="clr-namespace:Material3.Avalonia.Controls.Primitives"
+                    xmlns:symbols="clr-namespace:Material3.Avalonia.Symbols">
+    <ControlTheme x:Key="{x:Type controls:M3Expander}" TargetType="controls:M3Expander">
+        <Setter Property="Background" Value="{markup:Token MdCompContainerBrush}" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompContainerLabelBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{markup:Token MdCompContainerOutlineBrush}"
+                        BorderThickness="1"
+                        CornerRadius="12">
+                    <Grid RowDefinitions="Auto,*">
+                        <ToggleButton x:Name="PART_Header"
+                                      Grid.Row="0"
+                                      MinHeight="{StaticResource MdCompExpanderHeaderHeight}"
+                                      Padding="16,0"
+                                      Background="Transparent"
+                                      BorderThickness="0"
+                                      IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                      HorizontalContentAlignment="Stretch">
+                            <Grid ColumnDefinitions="*,24">
+                                <ContentPresenter Content="{TemplateBinding Header}"
+                                                  ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                                  Foreground="{TemplateBinding Foreground}"
+                                                  VerticalAlignment="Center"
+                                                  RecognizesAccessKey="True" />
+                                <primitives:IconPresenter Grid.Column="1"
+                                                          Value="{symbols:Symbol ExpandMore}"
+                                                          Size="20"
+                                                          Foreground="{markup:Token MdCompContainerSupportingBrush}"
+                                                          VerticalAlignment="Center"
+                                                          IsHitTestVisible="False" />
+                            </Grid>
+                        </ToggleButton>
+                        <ContentPresenter x:Name="PART_ContentPresenter"
+                                          Grid.Row="1"
+                                          Margin="16,0,16,16"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          IsVisible="{TemplateBinding IsExpanded}" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover:not(:disabled) /template/ ToggleButton#PART_Header">
+            <Setter Property="Opacity" Value="0.9" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.38" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:M3GroupBox}" TargetType="controls:M3GroupBox">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompContainerLabelBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid RowDefinitions="Auto,*">
+                    <ContentPresenter x:Name="PART_HeaderPresenter"
+                                      Grid.Row="0"
+                                      Margin="12,0,12,8"
+                                      Content="{TemplateBinding Header}"
+                                      ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                      Foreground="{TemplateBinding Foreground}"
+                                      RecognizesAccessKey="True" />
+                    <Border Grid.Row="1"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{markup:Token MdCompContainerOutlineBrush}"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="16">
+                        <ContentPresenter x:Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </Border>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:M3GridSplitter}" TargetType="controls:M3GridSplitter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Background="{TemplateBinding Background}">
+                    <Border x:Name="PART_SplitterVisual"
+                            Width="{StaticResource MdCompGridSplitterVisualSize}"
+                            Height="{StaticResource MdCompGridSplitterHitArea}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Background="{markup:Token MdCompContainerOutlineBrush}"
+                            CornerRadius="2" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:vertical">
+            <Setter Property="Width" Value="{StaticResource MdCompGridSplitterHitArea}" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Style Selector="^ /template/ Border#PART_SplitterVisual">
+                <Setter Property="Width" Value="{StaticResource MdCompGridSplitterVisualSize}" />
+                <Setter Property="Height" Value="{StaticResource MdCompGridSplitterHitArea}" />
+            </Style>
+        </Style>
+        <Style Selector="^:horizontal">
+            <Setter Property="Height" Value="{StaticResource MdCompGridSplitterHitArea}" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Style Selector="^ /template/ Border#PART_SplitterVisual">
+                <Setter Property="Width" Value="{StaticResource MdCompGridSplitterHitArea}" />
+                <Setter Property="Height" Value="{StaticResource MdCompGridSplitterVisualSize}" />
+            </Style>
+        </Style>
+        <Style Selector="^:pointerover /template/ Border#PART_SplitterVisual, ^:pressed /template/ Border#PART_SplitterVisual">
+            <Setter Property="Background" Value="{markup:Token MdSysPrimaryBrush}" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.38" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

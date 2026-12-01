@@ -1,0 +1,38 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup">
+    <ControlTheme x:Key="{x:Type controls:M3Carousel}" TargetType="controls:M3Carousel">
+        <Setter Property="Background" Value="{markup:Token MdSysSurfaceBrush}" />
+        <Setter Property="Foreground" Value="{markup:Token MdSysOnSurfaceBrush}" />
+        <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid RowDefinitions="*,48" ClipToBounds="True">
+                    <Grid Grid.Row="0" ColumnDefinitions="48,*,48">
+                        <Button x:Name="PART_Previous" Grid.Column="0" Content="‹"
+                                Background="Transparent" BorderThickness="0" />
+                        <ContentPresenter x:Name="PART_Content" Grid.Column="1"
+                                          HorizontalContentAlignment="Stretch"
+                                          VerticalContentAlignment="Stretch" />
+                        <Button x:Name="PART_Next" Grid.Column="2" Content="›"
+                                Background="Transparent" BorderThickness="0" />
+                    </Grid>
+                    <controls:M3PipsPager x:Name="PART_PipsPager" Grid.Row="1" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:M3CarouselPage}" TargetType="controls:M3CarouselPage">
+        <Setter Property="Background" Value="{markup:Token MdSysSurfaceBrush}" />
+        <Setter Property="Foreground" Value="{markup:Token MdSysOnSurfaceBrush}" />
+        <Setter Property="ClipToBounds" Value="True" />
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:M3PipsPager}" TargetType="controls:M3PipsPager">
+        <Setter Property="Foreground" Value="{markup:Token MdSysPrimaryBrush}" />
+        <Setter Property="IndicatorBrush" Value="{markup:Token MdSysPrimaryBrush}" />
+        <Setter Property="MinHeight" Value="48" />
+    </ControlTheme>
+</ResourceDictionary>

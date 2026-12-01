@@ -1,0 +1,71 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup">
+    <ControlTheme x:Key="{x:Type controls:SegmentedButtonGroup}"
+                  TargetType="controls:SegmentedButtonGroup"
+                  BasedOn="{StaticResource {x:Type controls:M3ListBox}}">
+        <Setter Property="SelectionMode" Value="Single" />
+        <Setter Property="ItemsPanel">
+            <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" />
+            </ItemsPanelTemplate>
+        </Setter>
+        <Style Selector="^:vertical">
+            <Setter Property="ItemsPanel">
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Vertical" />
+                </ItemsPanelTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="^ controls|SegmentedButton, ^ controls|SegmentedListItem">
+            <Setter Property="MinWidth" Value="{StaticResource MdCompSegmentedButtonMinimumWidth}" />
+            <Setter Property="MinHeight" Value="{StaticResource MdCompSegmentedButtonHeight}" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="BorderBrush" Value="{markup:Token MdCompSegmentedButtonOutlineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{markup:Token MdCompListItemLabelBrush}" />
+        </Style>
+        <Style Selector="^:horizontal controls|SegmentedButton.m3-segment-first,
+                        ^:horizontal controls|SegmentedListItem.m3-segment-first">
+            <Setter Property="CornerRadius" Value="20,4,4,20" />
+        </Style>
+        <Style Selector="^:horizontal controls|SegmentedButton.m3-segment-middle,
+                        ^:horizontal controls|SegmentedListItem.m3-segment-middle">
+            <Setter Property="Margin" Value="-1,0,0,0" />
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
+        <Style Selector="^:horizontal controls|SegmentedButton.m3-segment-last,
+                        ^:horizontal controls|SegmentedListItem.m3-segment-last">
+            <Setter Property="Margin" Value="-1,0,0,0" />
+            <Setter Property="CornerRadius" Value="4,20,20,4" />
+        </Style>
+        <Style Selector="^:vertical controls|SegmentedButton.m3-segment-first,
+                        ^:vertical controls|SegmentedListItem.m3-segment-first">
+            <Setter Property="CornerRadius" Value="20,20,4,4" />
+        </Style>
+        <Style Selector="^:vertical controls|SegmentedButton.m3-segment-middle,
+                        ^:vertical controls|SegmentedListItem.m3-segment-middle">
+            <Setter Property="Margin" Value="0,-1,0,0" />
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
+        <Style Selector="^:vertical controls|SegmentedButton.m3-segment-last,
+                        ^:vertical controls|SegmentedListItem.m3-segment-last">
+            <Setter Property="Margin" Value="0,-1,0,0" />
+            <Setter Property="CornerRadius" Value="4,4,20,20" />
+        </Style>
+        <Style Selector="^ controls|SegmentedButton:selected, ^ controls|SegmentedListItem:selected">
+            <Setter Property="Background" Value="{markup:Token MdCompSegmentedButtonSelectedBrush}" />
+            <Setter Property="Foreground" Value="{markup:Token MdCompSegmentedButtonSelectedLabelBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:SegmentedButton}"
+                  TargetType="controls:SegmentedButton"
+                  BasedOn="{StaticResource {x:Type ListBoxItem}}" />
+
+    <ControlTheme x:Key="{x:Type controls:SegmentedListItem}"
+                  TargetType="controls:SegmentedListItem"
+                  BasedOn="{StaticResource {x:Type ListBoxItem}}" />
+</ResourceDictionary>

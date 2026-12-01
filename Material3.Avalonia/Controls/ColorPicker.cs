@@ -1,0 +1,198 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Media;
+
+namespace Material3.Avalonia.Controls;
+
+public class M3ColorPicker : TemplatedControl
+{
+    public static readonly StyledProperty<Color> ColorProperty = AvaloniaProperty.Register<M3ColorPicker, Color>(nameof(Color), Colors.Blue);
+    private M3ColorSpectrum? _spectrum;
+    private M3ColorSlider? _hueSlider;
+    public Color Color { get => GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
+
+    protected override void OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs e)
+    {
+        if (_spectrum is not null) _spectrum.ColorChanged -= OnSpectrumColorChanged;
+        if (_hueSlider is not null) _hueSlider.ValueChanged -= OnHueChanged;
+        base.OnApplyTemplate(e);
+        _spectrum = e.NameScope.Find<M3ColorSpectrum>("PART_Spectrum");
+        _hueSlider = e.NameScope.Find<M3ColorSlider>("PART_Hue");
+        if (_spectrum is not null) _spectrum.ColorChanged += OnSpectrumColorChanged;
+        if (_hueSlider is not null) _hueSlider.ValueChanged += OnHueChanged;
+        UpdateControls();
+    }
+
+    private void OnSpectrumColorChanged(object? sender, Color color) => SetCurrentValue(ColorProperty, color);
+    private void OnHueChanged(object? sender, double hue)
+    {
+        if (_spectrum is not null) _spectrum.Hue = hue;
+        UpdateControls();
+    }
+
+    private void UpdateControls()
+    {
+        if (_spectrum is not null) _spectrum.SetCurrentValue(M3ColorSpectrum.ColorProperty, Color);
+        if (_hueSlider is not null) _hueSlider.SetCurrentValue(M3ColorSlider.ValueProperty, HueFromColor(Color));
+    }
+
+    private static double HueFromColor(Color color)
+    {
+        var r = color.R / 255d;
+        var g = color.G / 255d;
+        var b = color.B / 255d;
+        var maximum = Math.Max(r, Math.Max(g, b));
+        var minimum = Math.Min(r, Math.Min(g, b));
+        var delta = maximum - minimum;
+        if (delta == 0) return 0;
+        if (maximum == r) return 60 * (((g - b) / delta % 6 + 6) % 6);
+        if (maximum == g) return 60 * ((b - r) / delta + 2);
+        return 60 * ((r - g) / delta + 4);
+    }
+}
+
+public class M3ColorView : M3ColorPicker
+{
+    protected override Type StyleKeyOverride => typeof(M3ColorPicker);
+}
+
+public class M3ColorPreviewer : Control
+{
+    public static readonly StyledProperty<Color> ColorProperty = AvaloniaProperty.Register<M3ColorPreviewer, Color>(nameof(Color), Colors.Blue);
+    public Color Color { get => GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
+
+    static M3ColorPreviewer() => AffectsRender<M3ColorPreviewer>(ColorProperty);
+
+    protected override void OnRender(Avalonia.Media.DrawingContext context)
+    {
+        base.OnRender(context);
+        context.FillRectangle(new SolidColorBrush(Color), new Rect(Bounds.Size), 12);
+    }
+}
+
+public class M3ColorSpectrum : Control
+{
+    public static readonly StyledProperty<Color> ColorProperty = AvaloniaProperty.Register<M3ColorSpectrum, Color>(nameof(Color), Colors.Blue);
+    public static readonly StyledProperty<double> HueProperty = AvaloniaProperty.Register<M3ColorSpectrum, double>(nameof(Hue));
+    public Color Color { get => GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
+    public double Hue { get => GetValue(HueProperty); set => SetValue(HueProperty, value); }
+    public event EventHandler<Color>? ColorChanged;
+    private bool _pointerDown;
+
+    static M3ColorSpectrum() => AffectsRender<M3ColorSpectrum>(ColorProperty, HueProperty);
+
+    protected override void OnRender(Avalonia.Media.DrawingContext context)
+    {
+        base.OnRender(context);
+        var bounds = new Rect(Bounds.Size);
+        context.FillRectangle(new SolidColorBrush(FromHsv(Hue, 1, 1)), bounds, 8);
+        context.FillRectangle(new LinearGradientBrush
+        {
+            StartPoint = new RelativePoint(0, 0.5, RelativeUnit.Relative),
+            EndPoint = new RelativePoint(1, 0.5, RelativeUnit.Relative),
+            GradientStops = [new GradientStop(Colors.White, 0), new GradientStop(Colors.Transparent, 1)]
+        }, bounds, 8);
+        context.FillRectangle(new LinearGradientBrush
+        {
+            StartPoint = new RelativePoint(0.5, 0, RelativeUnit.Relative),
+            EndPoint = new RelativePoint(0.5, 1, RelativeUnit.Relative),
+            GradientStops = [new GradientStop(Colors.Transparent, 0), new GradientStop(Colors.Black, 1)]
+        }, bounds, 8);
+    }
+
+    protected override void OnPointerPressed(PointerPressedEventArgs e)
+    {
+        base.OnPointerPressed(e);
+        _pointerDown = e.GetCurrentPoint(this).Properties.IsLeftButtonPressed;
+        if (_pointerDown) { e.Pointer.Capture(this); UpdateColor(e.GetPosition(this)); }
+    }
+
+    protected override void OnPointerMoved(PointerEventArgs e)
+    {
+        base.OnPointerMoved(e);
+        if (_pointerDown) UpdateColor(e.GetPosition(this));
+    }
+
+    protected override void OnPointerReleased(PointerReleasedEventArgs e)
+    {
+        base.OnPointerReleased(e);
+        _pointerDown = false;
+        e.Pointer.Capture(null);
+    }
+
+    private void UpdateColor(Point point)
+    {
+        var saturation = Math.Clamp(point.X / Math.Max(1, Bounds.Width), 0, 1);
+        var value = 1 - Math.Clamp(point.Y / Math.Max(1, Bounds.Height), 0, 1);
+        var color = FromHsv(Hue, saturation, value);
+        SetCurrentValue(ColorProperty, color);
+        ColorChanged?.Invoke(this, color);
+    }
+
+    private static Color FromHsv(double hue, double saturation, double value)
+    {
+        var chroma = value * saturation;
+        var x = chroma * (1 - Math.Abs((hue / 60 % 2) - 1));
+        var m = value - chroma;
+        var (r, g, b) = hue switch
+        {
+            < 60 => (chroma, x, 0d), < 120 => (x, chroma, 0d), < 180 => (0d, chroma, x),
+            < 240 => (0d, x, chroma), < 300 => (x, 0d, chroma), _ => (chroma, 0d, x)
+        };
+        return Avalonia.Media.Color.FromRgb((byte)((r + m) * 255), (byte)((g + m) * 255), (byte)((b + m) * 255));
+    }
+}
+
+public class M3ColorSlider : Control
+{
+    public static readonly StyledProperty<double> ValueProperty = AvaloniaProperty.Register<M3ColorSlider, double>(nameof(Value));
+    public double Value { get => GetValue(ValueProperty); set => SetValue(ValueProperty, value); }
+    public event EventHandler<double>? ValueChanged;
+
+    static M3ColorSlider() => ValueProperty.Changed.AddClassHandler<M3ColorSlider>((slider, args) =>
+        slider.ValueChanged?.Invoke(slider, args.GetNewValue<double>()));
+
+    protected override void OnRender(Avalonia.Media.DrawingContext context)
+    {
+        base.OnRender(context);
+        context.FillRectangle(new LinearGradientBrush
+        {
+            StartPoint = new RelativePoint(0, 0.5, RelativeUnit.Relative),
+            EndPoint = new RelativePoint(1, 0.5, RelativeUnit.Relative),
+            GradientStops =
+            [
+                new GradientStop(Colors.Red, 0), new GradientStop(Colors.Yellow, 1d / 6),
+                new GradientStop(Colors.Lime, 2d / 6), new GradientStop(Colors.Cyan, 3d / 6),
+                new GradientStop(Colors.Blue, 4d / 6), new GradientStop(Colors.Magenta, 5d / 6),
+                new GradientStop(Colors.Red, 1)
+            ]
+        }, new Rect(Bounds.Size), Bounds.Height / 2);
+        var markerX = Math.Clamp(Value / 360, 0, 1) * Bounds.Width;
+        context.DrawEllipse(Brushes.White, new Pen(Brushes.White, 2), new Point(markerX, Bounds.Height / 2), 8, 8);
+        context.DrawEllipse(null, new Pen(Brushes.Black, 1), new Point(markerX, Bounds.Height / 2), 8, 8);
+    }
+
+    protected override void OnPointerPressed(PointerPressedEventArgs e)
+    {
+        base.OnPointerPressed(e);
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+        e.Pointer.Capture(this);
+        UpdateValue(e.GetPosition(this));
+    }
+
+    protected override void OnPointerMoved(PointerEventArgs e)
+    {
+        base.OnPointerMoved(e);
+        if (e.Pointer.Captured == this) UpdateValue(e.GetPosition(this));
+    }
+
+    private void UpdateValue(Point point) => SetCurrentValue(ValueProperty,
+        Math.Clamp(point.X / Math.Max(1, Bounds.Width), 0, 1) * 360);
+}
+
+public class ColorPicker : M3ColorPicker { }
+public class ColorView : M3ColorView { }
+public class ColorSpectrum : M3ColorSpectrum { }
+public class ColorSlider : M3ColorSlider { }
+public class ColorPreviewer : M3ColorPreviewer { }

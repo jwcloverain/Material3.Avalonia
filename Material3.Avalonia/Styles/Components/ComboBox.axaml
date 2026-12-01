@@ -1,0 +1,57 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup"
+                    xmlns:primitives="clr-namespace:Material3.Avalonia.Controls.Primitives">
+    <ControlTheme x:Key="{x:Type controls:M3ComboBox}" TargetType="controls:M3ComboBox">
+        <Setter Property="MinWidth" Value="{StaticResource MdCompExposedDropdownMenuMinimumWidth}" />
+        <Setter Property="MinHeight" Value="{StaticResource MdCompExposedDropdownMenuContainerHeight}" />
+        <Setter Property="MaxDropDownHeight" Value="{StaticResource MdCompExposedDropdownMenuMaximumHeight}" />
+        <Setter Property="Background" Value="{markup:Token MdCompExposedDropdownMenuContainerBrush}" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompExposedDropdownMenuLabelBrush}" />
+        <Setter Property="BorderBrush" Value="{markup:Token MdCompExposedDropdownMenuOutlineBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource MdCompExposedDropdownMenuOutlineWidth}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid>
+                    <Border x:Name="PART_Container"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="4">
+                        <Grid ColumnDefinitions="*,48">
+                            <ContentPresenter x:Name="PART_SelectedItem"
+                                              Grid.Column="0"
+                                              Margin="16,0,0,0"
+                                              Foreground="{TemplateBinding Foreground}"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
+                            <Button x:Name="PART_ToggleButton"
+                                    Grid.Column="1"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalContentAlignment="Center">
+                                <primitives:IconPresenter Value="{markup:Token MdImplMenuChevronIcon}"
+                                                          Size="20"
+                                                          Foreground="{TemplateBinding Foreground}"
+                                                          IsHitTestVisible="False" />
+                            </Button>
+                        </Grid>
+                    </Border>
+                    <Popup x:Name="PART_Popup"
+                           PlacementTarget="{Binding $parent[controls:M3ComboBox]}"
+                           Placement="Bottom"
+                           IsLightDismissEnabled="True" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:focus /template/ Border#PART_Container">
+            <Setter Property="BorderBrush" Value="{markup:Token MdCompExposedDropdownMenuFocusOutlineBrush}" />
+            <Setter Property="BorderThickness" Value="{StaticResource MdCompExposedDropdownMenuFocusOutlineWidth}" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.38" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,64 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup"
+                    xmlns:primitives="clr-namespace:Material3.Avalonia.Controls.Primitives"
+                    xmlns:symbols="clr-namespace:Material3.Avalonia.Symbols">
+    <ControlTheme x:Key="{x:Type controls:M3NumericUpDown}" TargetType="controls:M3NumericUpDown">
+        <Setter Property="MinHeight" Value="{StaticResource MdCompNumericUpDownHeight}" />
+        <Setter Property="Background" Value="{markup:Token MdCompNumericUpDownContainerBrush}" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompNumericUpDownTextBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_Container"
+                        MinHeight="{TemplateBinding MinHeight}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{markup:Token MdCompNumericUpDownOutlineBrush}"
+                        BorderThickness="1"
+                        CornerRadius="4">
+                    <Grid ColumnDefinitions="*,40">
+                        <TextBox x:Name="PART_TextBox"
+                                 Watermark="{TemplateBinding Watermark}"
+                                 IsReadOnly="{TemplateBinding IsReadOnly}"
+                                 TextAlignment="{TemplateBinding TextAlignment}"
+                                 Foreground="{TemplateBinding Foreground}"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 Padding="12,0"
+                                 VerticalContentAlignment="Center" />
+                        <Grid Grid.Column="1" RowDefinitions="*,*">
+                            <Button x:Name="PART_IncreaseButton" Grid.Row="0"
+                                    MinWidth="40" MinHeight="28"
+                                    Background="Transparent" BorderThickness="0"
+                                    Focusable="False">
+                                <primitives:IconPresenter Value="{symbols:Symbol ArrowDropUp}"
+                                                          Size="20"
+                                                          Foreground="{markup:Token MdCompNumericUpDownIconBrush}"
+                                                          IsHitTestVisible="False" />
+                            </Button>
+                            <Button x:Name="PART_DecreaseButton" Grid.Row="1"
+                                    MinWidth="40" MinHeight="28"
+                                    Background="Transparent" BorderThickness="0"
+                                    Focusable="False">
+                                <primitives:IconPresenter Value="{symbols:Symbol ArrowDropDown}"
+                                                          Size="20"
+                                                          Foreground="{markup:Token MdCompNumericUpDownIconBrush}"
+                                                          IsHitTestVisible="False" />
+                            </Button>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:focus-within /template/ Border#PART_Container">
+            <Setter Property="BorderBrush" Value="{markup:Token MdCompNumericUpDownFocusBrush}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+        <Style Selector="^[(IsReadOnly)=True] /template/ Button">
+            <Setter Property="IsEnabled" Value="False" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.38" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup">
+    <ControlTheme x:Key="{x:Type controls:M3DrawerPage}" TargetType="controls:M3DrawerPage">
+        <Setter Property="DrawerLength" Value="{StaticResource MdCompDrawerWidth}" />
+        <Setter Property="CompactDrawerLength" Value="{StaticResource MdCompDrawerRailWidth}" />
+        <Setter Property="Background" Value="{markup:Token MdCompDrawerContentBrush}" />
+        <Setter Property="DrawerBackground" Value="{markup:Token MdCompDrawerContainerBrush}" />
+        <Setter Property="BackdropBrush" Value="{markup:Token MdCompDrawerScrimBrush}" />
+        <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid>
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Background="{TemplateBinding Background}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    <Border Name="PART_Backdrop"
+                            Background="{TemplateBinding BackdropBrush}"
+                            IsHitTestVisible="False" />
+                    <ContentPresenter Name="PART_DrawerPresenter"
+                                      Width="{TemplateBinding DrawerLength}"
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Stretch">
+                        <Border Background="{TemplateBinding DrawerBackground}"
+                                CornerRadius="0,16,16,0"
+                                BoxShadow="0 1 3 0 #33000000">
+                            <Grid RowDefinitions="Auto,*,Auto">
+                                <Grid Grid.Row="0" ColumnDefinitions="Auto,*">
+                                    <Button Name="PART_CompactPaneToggle"
+                                            MinWidth="48"
+                                            MinHeight="48"
+                                            Background="Transparent"
+                                            Content="{TemplateBinding DrawerIcon}"
+                                            ContentTemplate="{TemplateBinding DrawerIconTemplate}"
+                                            HorizontalContentAlignment="Center"
+                                            VerticalContentAlignment="Center" />
+                                    <ContentPresenter Name="PART_DrawerHeader"
+                                                      Grid.Column="1"
+                                                      Content="{TemplateBinding DrawerHeader}"
+                                                      ContentTemplate="{TemplateBinding DrawerHeaderTemplate}"
+                                                      Background="{TemplateBinding DrawerHeaderBackground}"
+                                                      Foreground="{TemplateBinding DrawerHeaderForeground}"
+                                                      VerticalAlignment="Center" />
+                                </Grid>
+                                <ContentPresenter Grid.Row="1"
+                                                  Content="{TemplateBinding Drawer}"
+                                                  ContentTemplate="{TemplateBinding DrawerTemplate}" />
+                                <ContentPresenter Name="PART_DrawerFooter"
+                                                  Grid.Row="2"
+                                                  Content="{TemplateBinding DrawerFooter}"
+                                                  ContentTemplate="{TemplateBinding DrawerFooterTemplate}"
+                                                  Background="{TemplateBinding DrawerFooterBackground}"
+                                                  Foreground="{TemplateBinding DrawerFooterForeground}" />
+                            </Grid>
+                        </Border>
+                    </ContentPresenter>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.38" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

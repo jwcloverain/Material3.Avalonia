@@ -1,0 +1,33 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls">
+    <ControlTheme x:Key="{x:Type controls:ButtonGroup}" TargetType="controls:ButtonGroup">
+        <Setter Property="Spacing" Value="0" />
+        <Style Selector="^:horizontal > Button.m3-button-group-middle, ^:horizontal > Button.m3-button-group-last,
+                        ^:horizontal > ToggleButton.m3-button-group-middle, ^:horizontal > ToggleButton.m3-button-group-last">
+            <Setter Property="Margin" Value="-1,0,0,0" />
+        </Style>
+        <Style Selector="^:vertical > Button.m3-button-group-middle, ^:vertical > Button.m3-button-group-last,
+                        ^:vertical > ToggleButton.m3-button-group-middle, ^:vertical > ToggleButton.m3-button-group-last">
+            <Setter Property="Margin" Value="0,-1,0,0" />
+        </Style>
+        <Style Selector="^:horizontal > Button.m3-button-group-first, ^:horizontal > ToggleButton.m3-button-group-first">
+            <Setter Property="CornerRadius" Value="20,4,4,20" />
+        </Style>
+        <Style Selector="^:horizontal > Button.m3-button-group-middle, ^:horizontal > ToggleButton.m3-button-group-middle">
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
+        <Style Selector="^:horizontal > Button.m3-button-group-last, ^:horizontal > ToggleButton.m3-button-group-last">
+            <Setter Property="CornerRadius" Value="4,20,20,4" />
+        </Style>
+        <Style Selector="^:vertical > Button.m3-button-group-first, ^:vertical > ToggleButton.m3-button-group-first">
+            <Setter Property="CornerRadius" Value="20,20,4,4" />
+        </Style>
+        <Style Selector="^:vertical > Button.m3-button-group-middle, ^:vertical > ToggleButton.m3-button-group-middle">
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
+        <Style Selector="^:vertical > Button.m3-button-group-last, ^:vertical > ToggleButton.m3-button-group-last">
+            <Setter Property="CornerRadius" Value="4,4,20,20" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

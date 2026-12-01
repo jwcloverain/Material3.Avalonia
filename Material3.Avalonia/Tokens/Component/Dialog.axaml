@@ -1,0 +1,12 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:tokens="clr-namespace:Material3.Avalonia.Tokens">
+    <x:Double x:Key="MdCompDialogMinimumWidth">280</x:Double>
+    <x:Double x:Key="MdCompDialogMaximumWidth">560</x:Double>
+    <x:Double x:Key="MdCompDialogMinimumHeight">120</x:Double>
+    <tokens:TokenAlias x:Key="MdCompDialogContainerBrush" ResourceKey="MdSysSurfaceContainerHighBrush" />
+    <tokens:TokenAlias x:Key="MdCompDialogLabelBrush" ResourceKey="MdSysOnSurfaceBrush" />
+    <tokens:TokenAlias x:Key="MdCompDialogSupportingBrush" ResourceKey="MdSysOnSurfaceVariantBrush" />
+    <tokens:TokenAlias x:Key="MdCompDialogOutlineBrush" ResourceKey="MdSysOutlineVariantBrush" />
+    <tokens:TokenAlias x:Key="MdCompDialogScrimBrush" ResourceKey="MdSysScrimBrush" />
+</ResourceDictionary>

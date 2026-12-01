@@ -1,0 +1,41 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup">
+    <ControlTheme x:Key="{x:Type controls:M3DataGrid}" TargetType="controls:M3DataGrid">
+        <Setter Property="Background" Value="{markup:Token MdCompDataGridContainerBrush}" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompDataGridLabelBrush}" />
+        <Setter Property="BorderBrush" Value="{markup:Token MdCompDataGridOutlineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="4">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <Style Selector="Border.m3-grid-header">
+        <Setter Property="Background" Value="{markup:Token MdCompDataGridHeaderBrush}" />
+        <Setter Property="BorderBrush" Value="{markup:Token MdCompDataGridOutlineBrush}" />
+    </Style>
+    <Style Selector="Border.m3-grid-cell">
+        <Setter Property="Background" Value="{markup:Token MdCompDataGridContainerBrush}" />
+        <Setter Property="BorderBrush" Value="{markup:Token MdCompDataGridOutlineBrush}" />
+    </Style>
+    <Style Selector="Border.m3-grid-row.selected">
+        <Setter Property="Background" Value="{markup:Token MdCompDataGridSelectionBrush}" />
+    </Style>
+    <Style Selector="Border.m3-grid-header ContentPresenter">
+        <Setter Property="Foreground" Value="{markup:Token MdCompDataGridHeaderLabelBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Border.m3-grid-cell ContentPresenter">
+        <Setter Property="Foreground" Value="{markup:Token MdCompDataGridLabelBrush}" />
+    </Style>
+</ResourceDictionary>

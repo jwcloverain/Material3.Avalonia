@@ -1,0 +1,42 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup">
+    <ControlTheme x:Key="{x:Type controls:M3DatePicker}" TargetType="controls:M3DatePicker">
+        <Setter Property="MinHeight" Value="{StaticResource MdCompDatePickerHeight}" />
+        <Setter Property="Background" Value="{markup:Token MdCompDatePickerContainerBrush}" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompDatePickerLabelBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_Container"
+                        MinHeight="{TemplateBinding MinHeight}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{markup:Token MdCompDatePickerOutlineBrush}"
+                        BorderThickness="1"
+                        CornerRadius="4"
+                        Padding="8,0">
+                    <Button x:Name="PART_DateButton"
+                            MinHeight="{TemplateBinding MinHeight}"
+                            Background="Transparent"
+                            Foreground="{TemplateBinding Foreground}"
+                            BorderThickness="0"
+                            HorizontalContentAlignment="Left"
+                            VerticalContentAlignment="Center">
+                        <Button.Flyout>
+                            <Flyout Placement="BottomEdgeAlignedLeft">
+                                <controls:M3Calendar x:Name="PART_Calendar" />
+                            </Flyout>
+                        </Button.Flyout>
+                    </Button>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:focus-within /template/ Border#PART_Container">
+            <Setter Property="BorderBrush" Value="{markup:Token MdCompDatePickerFocusBrush}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.38" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

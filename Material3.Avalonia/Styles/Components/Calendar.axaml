@@ -1,0 +1,43 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup">
+    <ControlTheme x:Key="{x:Type controls:M3Calendar}" TargetType="controls:M3Calendar">
+        <Setter Property="Width" Value="{StaticResource MdCompCalendarSurfaceWidth}" />
+        <Setter Property="Background" Value="{markup:Token MdCompCalendarContainerBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" CornerRadius="16" Padding="8">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^ Button.m3-calendar-day">
+            <Setter Property="Width" Value="{StaticResource MdCompCalendarDaySize}" />
+            <Setter Property="Height" Value="{StaticResource MdCompCalendarDaySize}" />
+            <Setter Property="MinWidth" Value="{StaticResource MdCompCalendarDaySize}" />
+            <Setter Property="MinHeight" Value="{StaticResource MdCompCalendarDaySize}" />
+            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="Foreground" Value="{markup:Token MdCompCalendarLabelBrush}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="^ Button.m3-calendar-day.selected-day">
+            <Setter Property="Background" Value="{markup:Token MdCompCalendarSelectedBrush}" />
+            <Setter Property="Foreground" Value="{markup:Token MdCompCalendarSelectedLabelBrush}" />
+        </Style>
+        <Style Selector="^ Button.m3-calendar-day.today:not(.selected-day)">
+            <Setter Property="BorderBrush" Value="{markup:Token MdCompCalendarTodayBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="^ Button.m3-calendar-day.outside-month">
+            <Setter Property="Foreground" Value="{markup:Token MdCompCalendarSupportingBrush}" />
+            <Setter Property="Opacity" Value="0.6" />
+        </Style>
+        <Style Selector="^ Button.m3-calendar-day:pointerover:not(.selected-day):not(:disabled)">
+            <Setter Property="Background" Value="{markup:Token MdCompCalendarHoverBrush}" />
+            <Setter Property="Opacity" Value="0.08" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

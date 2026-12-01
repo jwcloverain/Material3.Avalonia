@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup">
+    <ControlTheme x:Key="{x:Type controls:M3Slider}" TargetType="controls:M3Slider">
+        <Setter Property="MinWidth" Value="100" />
+        <Setter Property="MinHeight" Value="48" />
+        <Setter Property="TrackBrush" Value="{markup:Token MdCompSliderInactiveTrackBrush}" />
+        <Setter Property="ActiveTrackBrush" Value="{markup:Token MdCompSliderActiveTrackBrush}" />
+        <Setter Property="ThumbBrush" Value="{markup:Token MdCompSliderThumbBrush}" />
+        <Style Selector="^:vertical">
+            <Setter Property="MinWidth" Value="48" />
+            <Setter Property="MinHeight" Value="160" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.38" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

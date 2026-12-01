@@ -1,0 +1,67 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup"
+                    xmlns:primitives="clr-namespace:Material3.Avalonia.Controls.Primitives"
+                    xmlns:symbols="clr-namespace:Material3.Avalonia.Symbols">
+    <ControlTheme x:Key="{x:Type controls:RefreshContainer}" TargetType="controls:RefreshContainer">
+        <Setter Property="RefreshThreshold" Value="{StaticResource MdCompRefreshThreshold}" />
+        <Setter Property="IndicatorBrush" Value="{markup:Token MdCompRefreshIndicatorBrush}" />
+        <Setter Property="Background" Value="{markup:Token MdCompRefreshContainerBrush}" />
+        <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid RowDefinitions="Auto,*" Background="{TemplateBinding Background}">
+                    <controls:RefreshVisualizer Grid.Row="0"
+                                                Height="{TemplateBinding PullDistance}"
+                                                PullProgress="{Binding PullDistance, RelativeSource={RelativeSource TemplatedParent}}"
+                                                IsRefreshing="{TemplateBinding IsRefreshing}"
+                                                IsPulling="{TemplateBinding IsPulling}"
+                                                IndicatorBrush="{TemplateBinding IndicatorBrush}"
+                                                IsVisible="False">
+                        <Border Height="{StaticResource MdCompRefreshIndicatorSize}"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                Background="{markup:Token MdSysSurfaceContainerHighBrush}"
+                                CornerRadius="20"
+                                BoxShadow="0 1 3 0 #33000000">
+                            <Grid Width="40" Height="40">
+                                <primitives:IconPresenter x:Name="PART_PullIcon"
+                                                          Value="{symbols:Symbol ArrowDownward}"
+                                                          Size="20"
+                                                          Foreground="{TemplateBinding IndicatorBrush}"
+                                                          HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center" />
+                                <controls:LoadingIndicator x:Name="PART_RefreshSpinner"
+                                                           Width="20" Height="20"
+                                                           Foreground="{TemplateBinding IndicatorBrush}"
+                                                           IsVisible="False" />
+                            </Grid>
+                        </Border>
+                    </controls:RefreshVisualizer>
+                    <ContentPresenter Grid.Row="1"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:RefreshVisualizer}" TargetType="controls:RefreshVisualizer">
+        <Setter Property="MinHeight" Value="0" />
+        <Style Selector="^:pulling">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:refreshing">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:refreshing /template/ controls|LoadingIndicator#PART_RefreshSpinner">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:refreshing /template/ primitives|IconPresenter#PART_PullIcon">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

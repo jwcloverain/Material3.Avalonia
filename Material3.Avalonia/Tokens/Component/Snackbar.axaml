@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:tokens="clr-namespace:Material3.Avalonia.Tokens">
+    <x:Double x:Key="MdCompSnackbarMinimumHeight">48</x:Double>
+    <x:Double x:Key="MdCompSnackbarMaximumWidth">600</x:Double>
+    <tokens:TokenAlias x:Key="MdCompSnackbarContainerBrush" ResourceKey="MdSysInverseSurfaceBrush" />
+    <tokens:TokenAlias x:Key="MdCompSnackbarLabelBrush" ResourceKey="MdSysInverseOnSurfaceBrush" />
+    <tokens:TokenAlias x:Key="MdCompSnackbarActionBrush" ResourceKey="MdSysInversePrimaryBrush" />
+</ResourceDictionary>

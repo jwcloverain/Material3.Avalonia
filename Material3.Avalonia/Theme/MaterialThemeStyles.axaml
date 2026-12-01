@@ -6,5 +6,9 @@
     <StyleInclude Source="avares://Material3.Avalonia/Styles/Typography.axaml" />
     <StyleInclude Source="avares://Material3.Avalonia/Styles/ToolTipBehavior.axaml" />
     <StyleInclude Source="avares://Material3.Avalonia/Styles/MenuBehavior.axaml" />
+    <StyleInclude Source="avares://Material3.Avalonia/Styles/Components/TableView.axaml" />
+    <StyleInclude Source="avares://Material3.Avalonia/Styles/Components/Carousel.axaml" />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <StyleInclude Source="avares://Material3.Avalonia/Styles/Components/DataGrid.axaml" />
 
 </Styles>

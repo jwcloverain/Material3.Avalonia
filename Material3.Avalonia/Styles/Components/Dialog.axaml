@@ -1,0 +1,89 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup">
+    <ControlTheme x:Key="{x:Type controls:M3Dialog}" TargetType="controls:M3Dialog">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="IsVisible" Value="True" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid>
+                    <Button x:Name="PART_Backdrop"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="{markup:Token MdCompDialogScrimBrush}"
+                            Opacity="0.32"
+                            BorderThickness="0"
+                            Focusable="False" />
+                    <Border MinWidth="{StaticResource MdCompDialogMinimumWidth}"
+                            MaxWidth="{StaticResource MdCompDialogMaximumWidth}"
+                            MinHeight="{StaticResource MdCompDialogMinimumHeight}"
+                            Margin="24"
+                            Padding="24"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Background="{markup:Token MdCompDialogContainerBrush}"
+                            BorderBrush="{markup:Token MdCompDialogOutlineBrush}"
+                            BorderThickness="1"
+                            CornerRadius="28"
+                            BoxShadow="0 8 24 0 #33000000">
+                        <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="16">
+                            <TextBlock x:Name="PART_Title"
+                                       Grid.Row="0"
+                                       Text="{TemplateBinding Title}"
+                                       FontSize="24"
+                                       FontWeight="SemiBold"
+                                       Foreground="{markup:Token MdCompDialogLabelBrush}" />
+                            <TextBlock x:Name="PART_SupportingText"
+                                       Grid.Row="1"
+                                       Text="{TemplateBinding SupportingText}"
+                                       Foreground="{markup:Token MdCompDialogSupportingBrush}"
+                                       TextWrapping="Wrap" />
+                            <ContentPresenter Grid.Row="2"
+                                              Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              Foreground="{markup:Token MdCompDialogLabelBrush}"
+                                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            <StackPanel Grid.Row="3"
+                                        Orientation="Horizontal"
+                                        HorizontalAlignment="Right"
+                                        Spacing="8">
+                                <Button x:Name="PART_SecondaryButton"
+                                        Content="{TemplateBinding SecondaryButtonText}"
+                                        Command="{TemplateBinding SecondaryCommand}"
+                                        Classes="tonal" />
+                                <Button x:Name="PART_PrimaryButton"
+                                        Content="{TemplateBinding PrimaryButtonText}"
+                                        Command="{TemplateBinding PrimaryCommand}"
+                                        Classes="filled" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:closed">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^:open">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:not(.has-title) /template/ TextBlock#PART_Title">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^:not(.has-supporting-text) /template/ TextBlock#PART_SupportingText">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^:not(.has-primary-action):not(.has-secondary-action) /template/ StackPanel">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^:not(.has-primary-action) /template/ Button#PART_PrimaryButton">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^:not(.has-secondary-action) /template/ Button#PART_SecondaryButton">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

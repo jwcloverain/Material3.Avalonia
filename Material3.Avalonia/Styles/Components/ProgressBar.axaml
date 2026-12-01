@@ -1,35 +1,50 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui">
-  <!-- Material3-style progress components: Linear and Circular -->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup">
+  <ControlTheme x:Key="{x:Type controls:M3LinearProgress}" TargetType="controls:M3LinearProgress">
+    <Setter Property="MinWidth" Value="160" />
+    <Setter Property="MinHeight" Value="{StaticResource MdCompProgressLinearTrackHeight}" />
+    <Setter Property="TrackBrush" Value="{markup:Token MdCompProgressTrackBrush}" />
+    <Setter Property="IndicatorBrush" Value="{markup:Token MdCompProgressIndicatorBrush}" />
+    <Style Selector="^:vertical">
+      <Setter Property="MinWidth" Value="{StaticResource MdCompProgressLinearTrackHeight}" />
+      <Setter Property="MinHeight" Value="160" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.38" />
+    </Style>
+  </ControlTheme>
 
-  <Style Selector="LinearProgressBar">
-    <Setter Property="Width" Value="200"/>
-    <Setter Property="Height" Value="4"/>
-    <Setter Property="Template">
-      <ControlTemplate>
-        <Grid>
-          <Canvas Name="PART_Track" Background="{DynamicResource SurfaceBrush, #FFEFEFEF}" Width="100%" Height="Auto">
-            <Border Name="PART_Track" Background="{DynamicResource SurfaceBrush, #FFEFEFEF}" CornerRadius="2" Width="100%" Height="4"/>
-            <Border Name="PART_Indicator" Background="{DynamicResource PrimaryBrush, #FF6200EE}" CornerRadius="2" Width="0" Height="4"/>
-          </Canvas>
-        </Grid>
-      </ControlTemplate>
-    </Setter>
-  </Style>
+  <ControlTheme x:Key="{x:Type controls:CircularProgress}" TargetType="controls:CircularProgress">
+    <Setter Property="Width" Value="{StaticResource MdCompProgressCircularSize}" />
+    <Setter Property="Height" Value="{StaticResource MdCompProgressCircularSize}" />
+    <Setter Property="StrokeThickness" Value="{StaticResource MdCompProgressCircularStrokeWidth}" />
+    <Setter Property="IndicatorBrush" Value="{markup:Token MdCompProgressIndicatorBrush}" />
+    <Setter Property="TrackBrush" Value="{markup:Token MdCompProgressTrackBrush}" />
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.38" />
+    </Style>
+  </ControlTheme>
 
-  <Style Selector="CircularProgress">
-    <Setter Property="Width" Value="40"/>
-    <Setter Property="Height" Value="40"/>
-    <Setter Property="Template">
-      <ControlTemplate>
-        <Grid>
-          <!-- Background ring -->
-          <Ellipse Stroke="{DynamicResource OutlineBrush, #FFBDBDBD}" StrokeThickness="4"/>
+  <ControlTheme x:Key="{x:Type controls:WavyProgress}" TargetType="controls:WavyProgress">
+    <Setter Property="MinWidth" Value="160" />
+    <Setter Property="Height" Value="{StaticResource MdCompProgressWavyHeight}" />
+    <Setter Property="StrokeThickness" Value="{StaticResource MdCompProgressCircularStrokeWidth}" />
+    <Setter Property="IndicatorBrush" Value="{markup:Token MdCompProgressIndicatorBrush}" />
+    <Setter Property="TrackBrush" Value="{markup:Token MdCompProgressWavyTrackBrush}" />
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.38" />
+    </Style>
+  </ControlTheme>
 
-          <!-- Foreground arc implemented as stroked ellipse with dash to create arc -->
-          <Ellipse Name="PART_Arc" Stroke="{DynamicResource PrimaryBrush, #FF6200EE}" StrokeThickness="4" StrokeDashArray="0.25 0.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" RenderTransformOrigin="0.5,0.5"/>
-        </Grid>
-      </ControlTemplate>
-    </Setter>
-  </Style>
+  <ControlTheme x:Key="{x:Type controls:LoadingIndicator}" TargetType="controls:LoadingIndicator">
+    <Setter Property="Width" Value="{StaticResource MdCompProgressLoadingSize}" />
+    <Setter Property="Height" Value="{StaticResource MdCompProgressLoadingSize}" />
+    <Setter Property="Foreground" Value="{markup:Token MdCompProgressIndicatorBrush}" />
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.38" />
+    </Style>
+  </ControlTheme>
 
 </ResourceDictionary>

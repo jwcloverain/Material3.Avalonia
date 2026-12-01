@@ -1,0 +1,12 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:tokens="clr-namespace:Material3.Avalonia.Tokens">
+    <x:Double x:Key="MdCompNumericUpDownHeight">56</x:Double>
+    <x:Double x:Key="MdCompNumericUpDownSpinnerWidth">40</x:Double>
+    <x:Double x:Key="MdCompNumericUpDownButtonHeight">28</x:Double>
+    <tokens:TokenAlias x:Key="MdCompNumericUpDownContainerBrush" ResourceKey="MdSysSurfaceContainerHighestBrush" />
+    <tokens:TokenAlias x:Key="MdCompNumericUpDownOutlineBrush" ResourceKey="MdSysOnSurfaceVariantBrush" />
+    <tokens:TokenAlias x:Key="MdCompNumericUpDownFocusBrush" ResourceKey="MdSysPrimaryBrush" />
+    <tokens:TokenAlias x:Key="MdCompNumericUpDownTextBrush" ResourceKey="MdSysOnSurfaceBrush" />
+    <tokens:TokenAlias x:Key="MdCompNumericUpDownIconBrush" ResourceKey="MdSysOnSurfaceVariantBrush" />
+</ResourceDictionary>

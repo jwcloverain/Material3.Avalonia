@@ -1,0 +1,53 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup"
+                    xmlns:primitives="clr-namespace:Material3.Avalonia.Controls.Primitives"
+                    xmlns:symbols="clr-namespace:Material3.Avalonia.Symbols">
+    <ControlTheme x:Key="{x:Type controls:NotificationCard}" TargetType="controls:NotificationCard">
+        <Setter Property="MinHeight" Value="{StaticResource MdCompSnackbarMinimumHeight}" />
+        <Setter Property="MaxWidth" Value="{StaticResource MdCompSnackbarMaximumWidth}" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompSnackbarLabelBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border MinHeight="{TemplateBinding MinHeight}"
+                        Background="{markup:Token MdCompSnackbarContainerBrush}"
+                        CornerRadius="4"
+                        Padding="16,4"
+                        BoxShadow="0 3 8 0 #33000000">
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                        <TextBlock Grid.Column="0"
+                                   Text="{TemplateBinding Message}"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   VerticalAlignment="Center"
+                                   TextWrapping="Wrap" />
+                        <Button x:Name="PART_ActionButton"
+                                Grid.Column="1"
+                                Content="{TemplateBinding ActionText}"
+                                Command="{TemplateBinding ActionCommand}"
+                                Foreground="{markup:Token MdCompSnackbarActionBrush}"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                MinHeight="40"
+                                IsVisible="False" />
+                        <Button x:Name="PART_DismissButton"
+                                Grid.Column="2"
+                                MinWidth="40"
+                                MinHeight="40"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                ToolTip.Tip="Dismiss">
+                            <primitives:IconPresenter Value="{symbols:Symbol Close}"
+                                                      Size="20"
+                                                      Foreground="{TemplateBinding Foreground}"
+                                                      IsHitTestVisible="False" />
+                        </Button>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^.has-action /template/ Button#PART_ActionButton">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

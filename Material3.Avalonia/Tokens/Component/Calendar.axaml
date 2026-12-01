@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:tokens="clr-namespace:Material3.Avalonia.Tokens">
+    <x:Double x:Key="MdCompCalendarDaySize">40</x:Double>
+    <x:Double x:Key="MdCompCalendarHeaderHeight">56</x:Double>
+    <x:Double x:Key="MdCompCalendarSurfaceWidth">360</x:Double>
+    <tokens:TokenAlias x:Key="MdCompCalendarContainerBrush" ResourceKey="MdSysSurfaceContainerHighBrush" />
+    <tokens:TokenAlias x:Key="MdCompCalendarLabelBrush" ResourceKey="MdSysOnSurfaceBrush" />
+    <tokens:TokenAlias x:Key="MdCompCalendarSupportingBrush" ResourceKey="MdSysOnSurfaceVariantBrush" />
+    <tokens:TokenAlias x:Key="MdCompCalendarSelectedBrush" ResourceKey="MdSysPrimaryBrush" />
+    <tokens:TokenAlias x:Key="MdCompCalendarSelectedLabelBrush" ResourceKey="MdSysOnPrimaryBrush" />
+    <tokens:TokenAlias x:Key="MdCompCalendarTodayBrush" ResourceKey="MdSysPrimaryBrush" />
+    <tokens:TokenAlias x:Key="MdCompCalendarHoverBrush" ResourceKey="MdSysOnSurfaceBrush" />
+    <tokens:TokenAlias x:Key="MdCompCalendarRangeBrush" ResourceKey="MdSysPrimaryContainerBrush" />
+</ResourceDictionary>

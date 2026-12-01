@@ -1,0 +1,17 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:tokens="clr-namespace:Material3.Avalonia.Tokens">
+    <x:Double x:Key="MdCompChipHeight">32</x:Double>
+    <x:Double x:Key="MdCompChipMinimumWidth">48</x:Double>
+    <x:Double x:Key="MdCompChipHorizontalPadding">16</x:Double>
+    <x:Double x:Key="MdCompChipIconSize">18</x:Double>
+    <x:Double x:Key="MdCompChipIconGap">8</x:Double>
+    <x:Double x:Key="MdCompChipOutlineWidth">1</x:Double>
+    <tokens:TokenAlias x:Key="MdCompChipContainerBrush" ResourceKey="MdSysSurfaceBrush" />
+    <tokens:TokenAlias x:Key="MdCompChipOutlineBrush" ResourceKey="MdSysOutlineBrush" />
+    <tokens:TokenAlias x:Key="MdCompChipLabelBrush" ResourceKey="MdSysOnSurfaceVariantBrush" />
+    <tokens:TokenAlias x:Key="MdCompChipSelectedContainerBrush" ResourceKey="MdSysSecondaryContainerBrush" />
+    <tokens:TokenAlias x:Key="MdCompChipSelectedLabelBrush" ResourceKey="MdSysOnSecondaryContainerBrush" />
+    <tokens:TokenAlias x:Key="MdCompChipIconBrush" ResourceKey="MdSysPrimaryBrush" />
+    <tokens:TokenAlias x:Key="MdCompChipHoverBrush" ResourceKey="MdSysOnSurfaceBrush" />
+</ResourceDictionary>

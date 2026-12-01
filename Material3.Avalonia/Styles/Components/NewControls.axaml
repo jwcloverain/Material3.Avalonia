@@ -1,0 +1,235 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup">
+    <ControlTheme x:Key="{x:Type controls:M3SplitButton}" TargetType="controls:M3SplitButton">
+        <Setter Property="Foreground" Value="{markup:Token MdSysOnPrimaryBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid ColumnDefinitions="Auto,Auto">
+                    <Button x:Name="PART_Primary" Content="{TemplateBinding Content}"
+                            Command="{TemplateBinding Command}" CornerRadius="20,0,0,20" />
+                    <ToggleButton x:Name="PART_Toggle" Grid.Column="1" Content="⌄"
+                                  CornerRadius="0,20,20,0" MinWidth="48">
+                        <ToggleButton.Flyout>
+                            <Flyout Placement="BottomEdgeAlignedLeft">
+                                <ContentPresenter Content="{TemplateBinding Menu}"
+                                                  ContentTemplate="{TemplateBinding MenuTemplate}" />
+                            </Flyout>
+                        </ToggleButton.Flyout>
+                    </ToggleButton>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:M3ToggleSplitButton}" TargetType="controls:M3ToggleSplitButton"
+                  BasedOn="{StaticResource {x:Type controls:M3SplitButton}}">
+        <Style Selector="^.checked /template/ Button#PART_Primary">
+            <Setter Property="Background" Value="{markup:Token MdSysSecondaryContainerBrush}" />
+            <Setter Property="Foreground" Value="{markup:Token MdSysOnSecondaryContainerBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:M3BottomSheet}" TargetType="controls:M3BottomSheet">
+        <Setter Property="Background" Value="{markup:Token MdSysSurfaceContainerLowBrush}" />
+        <Setter Property="Foreground" Value="{markup:Token MdSysOnSurfaceBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid>
+                    <Button x:Name="PART_Scrim" Background="#52000000" BorderThickness="0"
+                            IsVisible="False" />
+                    <Border Background="{TemplateBinding Background}" CornerRadius="28,28,0,0" Padding="16"
+                            MaxHeight="{TemplateBinding MaximumHeight}"
+                            VerticalAlignment="Bottom">
+                        <Grid RowDefinitions="24,*" RowSpacing="12">
+                            <Border Width="32" Height="4" CornerRadius="2"
+                                    Background="{markup:Token MdSysOutlineVariantBrush}" HorizontalAlignment="Center" />
+                            <ContentPresenter Grid.Row="1" Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:not(.open)"><Setter Property="IsVisible" Value="False" /></Style>
+        <Style Selector="^.modal-open /template/ Button#PART_Scrim">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:M3TimePicker}" TargetType="controls:M3TimePicker">
+        <Setter Property="Foreground" Value="{markup:Token MdSysOnSurfaceBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <controls:M3NumericUpDown x:Name="PART_Hour" Minimum="0" Maximum="23"
+                                   Width="88" Height="72" FontSize="32" TextAlignment="Center" />
+                    <TextBlock Text=":" FontSize="32" VerticalAlignment="Center" />
+                    <controls:M3NumericUpDown x:Name="PART_Minute" Minimum="0" Maximum="59"
+                                   Width="88" Height="72" FontSize="32" TextAlignment="Center" />
+                    <ToggleButton x:Name="PART_Period" Content="AM" MinWidth="64" MinHeight="56"
+                                  IsVisible="False" />
+                </StackPanel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:M3ContentPage}" TargetType="controls:M3ContentPage">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:M3NavigationPage}" TargetType="controls:M3NavigationPage">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type controls:M3TransitioningContentControl}" TargetType="controls:M3TransitioningContentControl"
+                  BasedOn="{StaticResource {x:Type ContentControl}}">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:M3CommandBar}" TargetType="controls:M3CommandBar">
+        <Setter Property="Background" Value="{markup:Token MdSysSurfaceContainerBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ItemsPresenter />
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:not(:bottom) /template/ ItemsPresenter">
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
+        <Style Selector="^.bottom">
+            <Setter Property="VerticalAlignment" Value="Bottom" />
+        </Style>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type controls:M3CommandBarButton}" TargetType="controls:M3CommandBarButton"
+                  BasedOn="{StaticResource {x:Type Button}}" />
+    <ControlTheme x:Key="{x:Type controls:M3CommandBarToggleButton}" TargetType="controls:M3CommandBarToggleButton"
+                  BasedOn="{StaticResource {x:Type ToggleButton}}" />
+    <ControlTheme x:Key="{x:Type controls:M3CommandBarSeparator}" TargetType="controls:M3CommandBarSeparator"
+                  BasedOn="{StaticResource {x:Type Separator}}" />
+
+    <ControlTheme x:Key="{x:Type controls:M3FabMenu}" TargetType="controls:M3FabMenu">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="12" HorizontalAlignment="Right">
+                    <ItemsPresenter IsVisible="{TemplateBinding IsOpen}" />
+                    <Button x:Name="PART_Toggle" Grid.Row="1" Content="{TemplateBinding Icon}"
+                            Width="56" Height="56" CornerRadius="16"
+                            Background="{markup:Token MdSysPrimaryContainerBrush}"
+                            Foreground="{markup:Token MdSysOnPrimaryContainerBrush}" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:M3ColorPicker}" TargetType="controls:M3ColorPicker">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="*,40" ColumnSpacing="16">
+                    <controls:M3ColorSpectrum x:Name="PART_Spectrum" Grid.Row="0" Grid.Column="0"
+                        Color="{Binding Color, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <controls:M3ColorSlider x:Name="PART_Hue" Grid.Row="1" Grid.Column="0" />
+                    <controls:M3ColorPreviewer Grid.Row="0" Grid.Column="1"
+                        Color="{Binding Color, RelativeSource={RelativeSource TemplatedParent}}" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type controls:M3ColorView}" TargetType="controls:M3ColorView"
+                  BasedOn="{StaticResource {x:Type controls:M3ColorPicker}}" />
+    <ControlTheme x:Key="{x:Type controls:M3ColorPreviewer}" TargetType="controls:M3ColorPreviewer">
+        <Setter Property="Width" Value="56" />
+        <Setter Property="Height" Value="56" />
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type controls:M3ColorSpectrum}" TargetType="controls:M3ColorSpectrum">
+        <Setter Property="MinHeight" Value="180" />
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type controls:M3ColorSlider}" TargetType="controls:M3ColorSlider">
+        <Setter Property="MinHeight" Value="40" />
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:M3FileChooser}" TargetType="controls:M3FileChooser">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Border Background="{markup:Token MdSysSurfaceContainerHighestBrush}"
+                            CornerRadius="4" Padding="12,8" VerticalAlignment="Center">
+                        <TextBlock Text="{TemplateBinding FileName}"
+                                   Foreground="{markup:Token MdSysOnSurfaceBrush}"
+                                   TextTrimming="CharacterEllipsis" />
+                    </Border>
+                    <Button x:Name="PART_BrowseButton" Grid.Column="1" Content="Browse"
+                            MinHeight="40" Padding="16,0"
+                            Background="{markup:Token MdSysPrimaryContainerBrush}"
+                            Foreground="{markup:Token MdSysOnPrimaryContainerBrush}" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type controls:ManagedFileChooser}" TargetType="controls:ManagedFileChooser"
+                  BasedOn="{StaticResource {x:Type controls:M3FileChooser}}" />
+
+    <ControlTheme x:Key="{x:Type controls:M3SwipeToDismissBox}" TargetType="controls:M3SwipeToDismissBox">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:SplitButton}" TargetType="controls:SplitButton"
+                  BasedOn="{StaticResource {x:Type controls:M3SplitButton}}" />
+    <ControlTheme x:Key="{x:Type controls:ToggleSplitButton}" TargetType="controls:ToggleSplitButton"
+                  BasedOn="{StaticResource {x:Type controls:M3ToggleSplitButton}}" />
+    <ControlTheme x:Key="{x:Type controls:ContentPage}" TargetType="controls:ContentPage"
+                  BasedOn="{StaticResource {x:Type controls:M3ContentPage}}" />
+    <ControlTheme x:Key="{x:Type controls:NavigationPage}" TargetType="controls:NavigationPage"
+                  BasedOn="{StaticResource {x:Type controls:M3NavigationPage}}" />
+    <ControlTheme x:Key="{x:Type controls:TabbedPage}" TargetType="controls:TabbedPage"
+                  BasedOn="{StaticResource {x:Type controls:M3TabControl}}" />
+    <ControlTheme x:Key="{x:Type controls:TransitioningContentControl}" TargetType="controls:TransitioningContentControl"
+                  BasedOn="{StaticResource {x:Type controls:M3TransitioningContentControl}}" />
+    <ControlTheme x:Key="{x:Type controls:TimePicker}" TargetType="controls:TimePicker"
+                  BasedOn="{StaticResource {x:Type controls:M3TimePicker}}" />
+    <ControlTheme x:Key="{x:Type controls:CalendarDatePicker}" TargetType="controls:CalendarDatePicker"
+                  BasedOn="{StaticResource {x:Type controls:M3DatePicker}}" />
+    <ControlTheme x:Key="{x:Type controls:BottomSheet}" TargetType="controls:BottomSheet"
+                  BasedOn="{StaticResource {x:Type controls:M3BottomSheet}}" />
+    <ControlTheme x:Key="{x:Type controls:SwipeToDismissBox}" TargetType="controls:SwipeToDismissBox"
+                  BasedOn="{StaticResource {x:Type controls:M3SwipeToDismissBox}}" />
+    <ControlTheme x:Key="{x:Type controls:ColorPicker}" TargetType="controls:ColorPicker"
+                  BasedOn="{StaticResource {x:Type controls:M3ColorPicker}}" />
+    <ControlTheme x:Key="{x:Type controls:ColorView}" TargetType="controls:ColorView"
+                  BasedOn="{StaticResource {x:Type controls:M3ColorView}}" />
+    <ControlTheme x:Key="{x:Type controls:ColorSpectrum}" TargetType="controls:ColorSpectrum"
+                  BasedOn="{StaticResource {x:Type controls:M3ColorSpectrum}}" />
+    <ControlTheme x:Key="{x:Type controls:ColorSlider}" TargetType="controls:ColorSlider"
+                  BasedOn="{StaticResource {x:Type controls:M3ColorSlider}}" />
+    <ControlTheme x:Key="{x:Type controls:ColorPreviewer}" TargetType="controls:ColorPreviewer"
+                  BasedOn="{StaticResource {x:Type controls:M3ColorPreviewer}}" />
+    <ControlTheme x:Key="{x:Type controls:CommandBar}" TargetType="controls:CommandBar"
+                  BasedOn="{StaticResource {x:Type controls:M3CommandBar}}" />
+    <ControlTheme x:Key="{x:Type controls:CommandBarButton}" TargetType="controls:CommandBarButton"
+                  BasedOn="{StaticResource {x:Type controls:M3CommandBarButton}}" />
+    <ControlTheme x:Key="{x:Type controls:CommandBarToggleButton}" TargetType="controls:CommandBarToggleButton"
+                  BasedOn="{StaticResource {x:Type controls:M3CommandBarToggleButton}}" />
+    <ControlTheme x:Key="{x:Type controls:CommandBarSeparator}" TargetType="controls:CommandBarSeparator"
+                  BasedOn="{StaticResource {x:Type controls:M3CommandBarSeparator}}" />
+</ResourceDictionary>

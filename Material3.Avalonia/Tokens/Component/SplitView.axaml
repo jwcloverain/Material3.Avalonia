@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:tokens="clr-namespace:Material3.Avalonia.Tokens">
+    <x:Double x:Key="MdCompSideSheetOpenWidth">360</x:Double>
+    <x:Double x:Key="MdCompSideSheetCompactWidth">80</x:Double>
+    <x:Double x:Key="MdCompSideSheetScrimOpacity">0.32</x:Double>
+    <tokens:TokenAlias x:Key="MdCompSideSheetContainerBrush" ResourceKey="MdSysSurfaceContainerLowBrush" />
+    <tokens:TokenAlias x:Key="MdCompSideSheetContentBrush" ResourceKey="MdSysSurfaceBrush" />
+    <tokens:TokenAlias x:Key="MdCompSideSheetScrimBrush" ResourceKey="MdSysScrimBrush" />
+</ResourceDictionary>

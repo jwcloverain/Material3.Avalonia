@@ -1,0 +1,95 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup"
+                    xmlns:primitives="clr-namespace:Material3.Avalonia.Controls.Primitives"
+                    xmlns:transitions="clr-namespace:Material3.Avalonia.Motion.Transitions">
+    <ControlTheme x:Key="MaterialChipBase" TargetType="controls:ChipBase">
+        <Setter Property="MinWidth" Value="{StaticResource MdCompChipMinimumWidth}" />
+        <Setter Property="MinHeight" Value="{StaticResource MdCompChipHeight}" />
+        <Setter Property="Padding" Value="{markup:DynamicThickness MdCompChipHorizontalPadding 0}" />
+        <Setter Property="Background" Value="{markup:Token MdCompChipContainerBrush}" />
+        <Setter Property="SelectedBackground" Value="{markup:Token MdCompChipSelectedContainerBrush}" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompChipLabelBrush}" />
+        <Setter Property="BorderBrush" Value="{markup:Token MdCompChipOutlineBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource MdCompChipOutlineWidth}" />
+        <Setter Property="CornerRadius" Value="{markup:DynamicCornerRadius MdSysShapeCornerSmall}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_Container"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                    <Border.Transitions>
+                        <Transitions>
+                            <transitions:SpringBrushTransition Property="Background" Style="Effects" Speed="Fast" />
+                            <transitions:SpringBrushTransition Property="BorderBrush" Style="Effects" Speed="Fast" />
+                        </Transitions>
+                    </Border.Transitions>
+                    <Grid ColumnDefinitions="Auto,Auto,Auto,Auto" Margin="{TemplateBinding Padding}">
+                        <ContentPresenter x:Name="PART_LeadingContent"
+                                          Grid.Column="0"
+                                          Content="{TemplateBinding LeadingContent}"
+                                          IsVisible="{TemplateBinding LeadingContent, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                          VerticalAlignment="Center" />
+                        <primitives:IconPresenter x:Name="PART_SelectedIcon"
+                                                  Grid.Column="0"
+                                                  Width="{StaticResource MdCompChipIconSize}"
+                                                  Height="{StaticResource MdCompChipIconSize}"
+                                                  Value="{markup:Token MdImplMenuCheckIcon}"
+                                                  Foreground="{markup:Token MdCompChipIconBrush}"
+                                                  IsVisible="False"
+                                                  IsHitTestVisible="False" />
+                        <ContentPresenter x:Name="PART_Label"
+                                          Grid.Column="1"
+                                          Margin="{markup:DynamicThickness MdCompChipIconGap 0}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          Foreground="{TemplateBinding Foreground}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          RecognizesAccessKey="True"
+                                          TextWrapping="NoWrap" />
+                        <ContentPresenter x:Name="PART_TrailingContent"
+                                          Grid.Column="2"
+                                          Content="{TemplateBinding TrailingContent}"
+                                          IsVisible="{TemplateBinding TrailingContent, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                          VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:selected">
+            <Setter Property="Background" Value="{TemplateBinding SelectedBackground}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{markup:Token MdCompChipSelectedLabelBrush}" />
+        </Style>
+        <Style Selector="^:selected /template/ primitives|IconPresenter#PART_SelectedIcon">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:selected /template/ ContentPresenter#PART_LeadingContent">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^:pointerover:not(:disabled) /template/ Border#PART_Container">
+            <Setter Property="Opacity" Value="0.92" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.38" />
+            <Setter Property="Cursor" Value="Arrow" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:AssistChip}" TargetType="controls:AssistChip" BasedOn="{StaticResource MaterialChipBase}" />
+    <ControlTheme x:Key="{x:Type controls:SuggestionChip}" TargetType="controls:SuggestionChip" BasedOn="{StaticResource MaterialChipBase}">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="{markup:Token MdSysSurfaceContainerLowBrush}" />
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type controls:FilterChip}" TargetType="controls:FilterChip" BasedOn="{StaticResource MaterialChipBase}" />
+    <ControlTheme x:Key="{x:Type controls:InputChip}" TargetType="controls:InputChip" BasedOn="{StaticResource MaterialChipBase}">
+        <Setter Property="Background" Value="{markup:Token MdSysSurfaceContainerLowBrush}" />
+    </ControlTheme>
+</ResourceDictionary>

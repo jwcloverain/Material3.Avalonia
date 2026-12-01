@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup">
+    <ControlTheme x:Key="{x:Type controls:RangeSlider}" TargetType="controls:RangeSlider">
+        <Setter Property="MinWidth" Value="{StaticResource MdCompRangeSliderMinimumWidth}" />
+        <Setter Property="MinHeight" Value="{StaticResource MdCompRangeSliderMinimumHeight}" />
+        <Setter Property="TrackBrush" Value="{markup:Token MdCompRangeSliderTrackBrush}" />
+        <Setter Property="ActiveTrackBrush" Value="{markup:Token MdCompRangeSliderActiveTrackBrush}" />
+        <Setter Property="ThumbBrush" Value="{markup:Token MdCompRangeSliderThumbBrush}" />
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.38" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>
