@@ -3,11 +3,17 @@
                     xmlns:attached="clr-namespace:Material3.Avalonia.Attached"
                     xmlns:controls="clr-namespace:Material3.Avalonia.Attached.Controls"
                     xmlns:helpers="clr-namespace:Material3.Avalonia.Controls.Helpers"
+                    xmlns:icons="clr-namespace:Material3.Avalonia.Controls.Icons"
                     xmlns:internal="clr-namespace:Material3.Avalonia.Attached.Controls.Internal"
                     xmlns:markup="clr-namespace:Material3.Avalonia.Markup"
                     xmlns:primitives="clr-namespace:Material3.Avalonia.Controls.Primitives"
-                    xmlns:symbols="clr-namespace:Material3.Avalonia.Symbols"
                     xmlns:transitions="clr-namespace:Material3.Avalonia.Motion.Transitions">
+
+    <!-- Material Web checkbox marks in the 18 × 18 indicator viewport. -->
+    <icons:GeometryIconSource x:Key="MdImplCheckboxCheckMark" ViewBox="0,0,18,18"
+                              Data="M 3,10 L 4.414,8.586 L 7,11.172 L 13.586,4.586 L 15,6 L 7,14 Z" />
+    <icons:GeometryIconSource x:Key="MdImplCheckboxMixedMark" ViewBox="0,0,18,18"
+                              Data="M 4,8 H 14 V 10 H 4 Z" />
 
     <ControlTheme x:Key="{x:Type CheckBox}" TargetType="CheckBox">
         <Setter Property="internal:HoverState.IsEnabled" Value="True" />
@@ -68,11 +74,9 @@
                                     </Border.Transitions>
                                 </Border>
                                 <primitives:IconPresenter x:Name="PART_Icon"
-                                                          Value="{symbols:Symbol Check}"
-                                                          IsVisible="False"
-                                                          IsFilled="False"
                                                           Size="{markup:Token MdCompCheckboxIconSize}"
-                                                          Foreground="{markup:Token MdCompCheckboxSelectedIconBrush}"
+                                                          Padding="0"
+                                                          FlowDirection="LeftToRight"
                                                           HorizontalAlignment="Center"
                                                           VerticalAlignment="Center" />
                             </Grid>
@@ -123,12 +127,18 @@
             <Setter Property="BaseOpacity" Value="{markup:Token MdCompCheckboxUnselectedPressedStateLayerOpacity}" />
         </Style>
 
+        <Style Selector="^ /template/ primitives|IconPresenter#PART_Icon">
+            <Setter Property="IsVisible" Value="False" />
+            <Setter Property="Foreground" Value="{markup:Token MdCompCheckboxSelectedIconBrush}" />
+        </Style>
+
         <Style Selector="^:checked /template/ primitives|IconPresenter#PART_Icon">
+            <Setter Property="Value" Value="{StaticResource MdImplCheckboxCheckMark}" />
             <Setter Property="IsVisible" Value="True" />
         </Style>
 
         <Style Selector="^:indeterminate /template/ primitives|IconPresenter#PART_Icon">
-            <Setter Property="Value" Value="{symbols:Symbol Remove}" />
+            <Setter Property="Value" Value="{StaticResource MdImplCheckboxMixedMark}" />
             <Setter Property="IsVisible" Value="True" />
         </Style>
 

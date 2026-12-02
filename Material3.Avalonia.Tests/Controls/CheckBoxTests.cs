@@ -18,6 +18,7 @@ using Material3.Avalonia.Attached;
 using Material3.Avalonia.Attached.Controls;
 using Material3.Avalonia.Controls.Primitives;
 using Material3.Avalonia.Controls.Helpers;
+using Material3.Avalonia.Controls.Icons;
 using Material3.Avalonia.Density;
 using Material3.Avalonia.Motion;
 using Material3.Avalonia.Theme;
@@ -88,6 +89,36 @@ public sealed class CheckBoxTests : IDisposable
             Click(window, check, new Point(x, y));
             check.IsChecked.Should().Be(!previous, $"click at {x}, {y} must reach the row");
         }
+    }
+
+    [Fact]
+    public void IndicatorMarksFollowNativeSelectionStatesWithoutSymbolFonts()
+    {
+        var check = new CheckBox { IsChecked = true, IsThreeState = true };
+        var selectedBrush = Brushes.White;
+        var disabledBrush = Brushes.Gray;
+        check.Resources["MdCompCheckboxSelectedIconBrush"] = selectedBrush;
+        check.Resources["MdCompCheckboxSelectedDisabledIconBrush"] = disabledBrush;
+        var window = Show(check);
+        var icon = Part<IconPresenter>(check, "PART_Icon");
+
+        icon.IsVisible.Should().BeTrue();
+        icon.Bounds.Size.Should().Be(new Size(18, 18));
+        icon.Foreground.Should().BeSameAs(selectedBrush);
+        var checkMark = (GeometryIconSource)icon.Value!;
+        checkMark.ViewBox.Should().Be(new Rect(0, 0, 18, 18));
+
+        check.IsChecked = null;
+        Layout(window);
+        icon.IsVisible.Should().BeTrue();
+        var mixedMark = (GeometryIconSource)icon.Value!;
+        mixedMark.Data!.Bounds.Size.Should().Be(new Size(10, 2));
+        check.IsEnabled = false;
+        icon.IsVisible.Should().BeTrue();
+        icon.Foreground.Should().BeSameAs(disabledBrush);
+
+        check.IsChecked = false;
+        icon.IsVisible.Should().BeFalse();
     }
 
     [Fact]

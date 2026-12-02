@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
@@ -24,8 +25,20 @@ internal static class TestApp
                 .UseHeadless(new AvaloniaHeadlessPlatformOptions())
                 .WithRobotoFont()
                 .SetupWithoutStarting();
-            Application.Current!.Styles.Add((Styles)AvaloniaXamlLoader.Load(
-                new Uri("avares://Material3.Avalonia/Theme/MaterialThemeStyles.axaml")));
+            var app = Application.Current!;
+            // The standalone styles resolve static tokens before individual tests attach a theme.
+            var resources = (IResourceDictionary)AvaloniaXamlLoader.Load(
+                new Uri("avares://Material3.Avalonia/Theme/MaterialThemeResources.axaml"));
+            app.Resources.MergedDictionaries.Add(resources);
+            try
+            {
+                app.Styles.Add((Styles)AvaloniaXamlLoader.Load(
+                    new Uri("avares://Material3.Avalonia/Theme/MaterialThemeStyles.axaml")));
+            }
+            finally
+            {
+                app.Resources.MergedDictionaries.Remove(resources);
+            }
         }
     }
 }

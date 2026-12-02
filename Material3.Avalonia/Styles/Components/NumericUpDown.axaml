@@ -1,9 +1,146 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:assist="clr-namespace:Material3.Avalonia.Attached.Controls"
                     xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:internal="clr-namespace:Material3.Avalonia.Attached.Controls.Internal"
                     xmlns:markup="clr-namespace:Material3.Avalonia.Markup"
                     xmlns:primitives="clr-namespace:Material3.Avalonia.Controls.Primitives"
                     xmlns:symbols="clr-namespace:Material3.Avalonia.Symbols">
+    <ControlTheme x:Key="MdImplNumericUpDownEditor" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+        <Style Selector="^[(assist|TextFieldAssist.Variant)=Outlined] /template/ primitives|NotchedOutline#PART_OutlinedOutline">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MdImplNumericUpDownStepButton" TargetType="RepeatButton">
+        <Setter Property="internal:HoverState.IsEnabled" Value="True" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompNumericUpDownIconBrush}" />
+        <Setter Property="MinWidth" Value="{markup:Token MdCompNumericUpDownSpinnerWidth}" />
+        <Setter Property="MinHeight" Value="{markup:Token MdCompNumericUpDownButtonHeight}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Background="{TemplateBinding Background}">
+                    <primitives:StateLayer x:Name="PART_StateLayer"
+                                           Brush="{TemplateBinding Foreground}"
+                                           CornerRadius="{markup:DynamicCornerRadius MdSysShapeCornerFull}"
+                                           Opacity="0" />
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      Foreground="{TemplateBinding Foreground}"
+                                      HorizontalContentAlignment="Center"
+                                      VerticalContentAlignment="Center"
+                                      IsHitTestVisible="False" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^.m3-hovered:not(:pressed):not(:disabled) /template/ primitives|StateLayer#PART_StateLayer">
+            <Setter Property="Opacity" Value="{markup:Token MdSysStatePointerOverOpacity}" />
+        </Style>
+        <Style Selector="^:pressed:not(:disabled) /template/ primitives|StateLayer#PART_StateLayer">
+            <Setter Property="Opacity" Value="{markup:Token MdSysStatePressedOpacity}" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{markup:Token MdCompOutlinedTextFieldDisabledInputTextBrush}" />
+            <Setter Property="Opacity" Value="{markup:Token MdCompOutlinedTextFieldDisabledInputTextOpacity}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MdImplNumericUpDownSpinner" TargetType="ButtonSpinner">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DockPanel>
+                    <UniformGrid x:Name="PART_StepButtons"
+                                 DockPanel.Dock="Right"
+                                 Rows="2"
+                                 Columns="1"
+                                 IsVisible="{TemplateBinding ShowButtonSpinner}">
+                        <RepeatButton x:Name="PART_IncreaseButton" Theme="{StaticResource MdImplNumericUpDownStepButton}">
+                            <PathIcon Data="M 0,5 L 5,0 L 10,5 Z" Width="10" Height="5" />
+                        </RepeatButton>
+                        <RepeatButton x:Name="PART_DecreaseButton" Theme="{StaticResource MdImplNumericUpDownStepButton}">
+                            <PathIcon Data="M 0,0 L 10,0 L 5,5 Z" Width="10" Height="5" />
+                        </RepeatButton>
+                    </UniformGrid>
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalContentAlignment="Stretch"
+                                      VerticalContentAlignment="Stretch" />
+                </DockPanel>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:left /template/ UniformGrid#PART_StepButtons">
+            <Setter Property="DockPanel.Dock" Value="Left" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type NumericUpDown}" TargetType="NumericUpDown">
+        <Setter Property="internal:HoverState.IsEnabled" Value="True" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+        <Setter Property="MinHeight" Value="{markup:Token MdCompOutlinedTextFieldContainerHeight}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{markup:Token MdCompOutlinedTextFieldOutlineBrush}" />
+        <Setter Property="BorderThickness" Value="{markup:DynamicThickness MdCompOutlinedTextFieldOutlineWidth}" />
+        <Setter Property="CornerRadius" Value="{markup:Token MdCompOutlinedTextFieldContainerShape}" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompOutlinedTextFieldInputTextBrush}" />
+        <Setter Property="PlaceholderForeground" Value="{markup:Token MdCompOutlinedTextFieldInputTextPlaceholderBrush}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DataValidationErrors>
+                    <Grid MinHeight="{TemplateBinding MinHeight}">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="{TemplateBinding CornerRadius}" />
+                        <ButtonSpinner x:Name="PART_Spinner"
+                                       Theme="{StaticResource MdImplNumericUpDownSpinner}"
+                                       AllowSpin="{TemplateBinding AllowSpin}"
+                                       ShowButtonSpinner="{TemplateBinding ShowButtonSpinner}"
+                                       ButtonSpinnerLocation="{TemplateBinding ButtonSpinnerLocation}">
+                            <TextBox x:Name="PART_TextBox"
+                                     Theme="{StaticResource MdImplNumericUpDownEditor}"
+                                     assist:TextFieldAssist.Variant="Outlined"
+                                     MinHeight="{TemplateBinding MinHeight}"
+                                     Foreground="{TemplateBinding Foreground}"
+                                     PlaceholderForeground="{TemplateBinding PlaceholderForeground}"
+                                     PlaceholderText="{TemplateBinding PlaceholderText}"
+                                     IsReadOnly="{TemplateBinding IsReadOnly}"
+                                     Text="{TemplateBinding Text}"
+                                     TextAlignment="{TemplateBinding TextAlignment}"
+                                     HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                     VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                     InnerLeftContent="{TemplateBinding InnerLeftContent}"
+                                     InnerRightContent="{TemplateBinding InnerRightContent}"
+                                     Margin="{TemplateBinding Padding}" />
+                        </ButtonSpinner>
+                        <Border x:Name="PART_Outline"
+                                IsHitTestVisible="False"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}" />
+                    </Grid>
+                </DataValidationErrors>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^.m3-hovered:not(:focus-within):not(:error):not(:disabled)">
+            <Setter Property="BorderBrush" Value="{markup:Token MdCompOutlinedTextFieldHoverOutlineBrush}" />
+        </Style>
+        <Style Selector="^:focus-within:not(:disabled)">
+            <Setter Property="BorderBrush" Value="{markup:Token MdCompOutlinedTextFieldFocusOutlineBrush}" />
+            <Setter Property="BorderThickness" Value="{markup:DynamicThickness MdCompOutlinedTextFieldFocusOutlineWidth}" />
+        </Style>
+        <Style Selector="^:error:not(:disabled)">
+            <Setter Property="BorderBrush" Value="{markup:Token MdCompOutlinedTextFieldErrorOutlineBrush}" />
+        </Style>
+        <Style Selector="^:disabled /template/ Border#PART_Outline">
+            <Setter Property="BorderBrush" Value="{markup:Token MdCompOutlinedTextFieldDisabledOutlineBrush}" />
+            <Setter Property="Opacity" Value="{markup:Token MdCompOutlinedTextFieldDisabledOutlineOpacity}" />
+        </Style>
+    </ControlTheme>
+
     <ControlTheme x:Key="{x:Type controls:M3NumericUpDown}" TargetType="controls:M3NumericUpDown">
         <Setter Property="MinHeight" Value="{StaticResource MdCompNumericUpDownHeight}" />
         <Setter Property="Background" Value="{markup:Token MdCompNumericUpDownContainerBrush}" />
