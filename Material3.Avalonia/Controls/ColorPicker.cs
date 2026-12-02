@@ -12,6 +12,8 @@ public class M3ColorPicker : TemplatedControl
     private M3ColorSlider? _hueSlider;
     public Color Color { get => GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
 
+    static M3ColorPicker() => ColorProperty.Changed.AddClassHandler<M3ColorPicker>((picker, _) => picker.UpdateControls());
+
     protected override void OnApplyTemplate(global::Avalonia.Controls.Primitives.TemplateAppliedEventArgs e)
     {
         if (_spectrum is not null) _spectrum.ColorChanged -= OnSpectrumColorChanged;
@@ -27,8 +29,10 @@ public class M3ColorPicker : TemplatedControl
     private void OnSpectrumColorChanged(object? sender, Color color) => SetCurrentValue(ColorProperty, color);
     private void OnHueChanged(object? sender, double hue)
     {
-        if (_spectrum is not null) _spectrum.Hue = hue;
-        UpdateControls();
+        if (_spectrum is null) return;
+        _spectrum.Hue = hue;
+        var (saturation, value) = SaturationAndValueFromColor(Color);
+        SetCurrentValue(ColorProperty, FromHsv(hue, saturation, value));
     }
 
     private void UpdateControls()
@@ -49,6 +53,34 @@ public class M3ColorPicker : TemplatedControl
         if (maximum == r) return 60 * (((g - b) / delta % 6 + 6) % 6);
         if (maximum == g) return 60 * ((b - r) / delta + 2);
         return 60 * ((r - g) / delta + 4);
+    }
+
+    private static (double Saturation, double Value) SaturationAndValueFromColor(Color color)
+    {
+        var red = color.R / 255d;
+        var green = color.G / 255d;
+        var blue = color.B / 255d;
+        var maximum = Math.Max(red, Math.Max(green, blue));
+        var minimum = Math.Min(red, Math.Min(green, blue));
+        return (maximum == 0 ? 0 : (maximum - minimum) / maximum, maximum);
+    }
+
+    private static Color FromHsv(double hue, double saturation, double value)
+    {
+        var chroma = value * saturation;
+        var x = chroma * (1 - Math.Abs(hue / 60 % 2 - 1));
+        var offset = value - chroma;
+        var (red, green, blue) = hue switch
+        {
+            < 60 => (chroma, x, 0d),
+            < 120 => (x, chroma, 0d),
+            < 180 => (0d, chroma, x),
+            < 240 => (0d, x, chroma),
+            < 300 => (x, 0d, chroma),
+            _ => (chroma, 0d, x)
+        };
+        return global::Avalonia.Media.Color.FromRgb((byte)((red + offset) * 255), (byte)((green + offset) * 255),
+            (byte)((blue + offset) * 255));
     }
 }
 
@@ -99,6 +131,15 @@ public class M3ColorSpectrum : Control
             EndPoint = new RelativePoint(0.5, 1, RelativeUnit.Relative),
             GradientStops = [new GradientStop(Colors.Transparent, 0), new GradientStop(Colors.Black, 1)]
         }, bounds, 8);
+        var red = Color.R / 255d;
+        var green = Color.G / 255d;
+        var blue = Color.B / 255d;
+        var maximum = Math.Max(red, Math.Max(green, blue));
+        var minimum = Math.Min(red, Math.Min(green, blue));
+        var saturation = maximum == 0 ? 0 : (maximum - minimum) / maximum;
+        var marker = new Point(saturation * Bounds.Width, (1 - maximum) * Bounds.Height);
+        context.DrawEllipse(null, new Pen(Brushes.White, 2), marker, 8, 8);
+        context.DrawEllipse(null, new Pen(Brushes.Black, 1), marker, 8, 8);
     }
 
     protected override void OnPointerPressed(PointerPressedEventArgs e)
@@ -150,8 +191,12 @@ public class M3ColorSlider : Control
     public double Value { get => GetValue(ValueProperty); set => SetValue(ValueProperty, value); }
     public event EventHandler<double>? ValueChanged;
 
-    static M3ColorSlider() => ValueProperty.Changed.AddClassHandler<M3ColorSlider>((slider, args) =>
-        slider.ValueChanged?.Invoke(slider, args.GetNewValue<double>()));
+    static M3ColorSlider()
+    {
+        AffectsRender<M3ColorSlider>(ValueProperty);
+        ValueProperty.Changed.AddClassHandler<M3ColorSlider>((slider, args) =>
+            slider.ValueChanged?.Invoke(slider, args.GetNewValue<double>()));
+    }
 
     public override void Render(global::Avalonia.Media.DrawingContext context)
     {

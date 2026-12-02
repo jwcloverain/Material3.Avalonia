@@ -18,6 +18,7 @@
       <PackageReference Include="Avalonia.Desktop" Version="12.1.2" />
       <PackageReference Include="Avalonia.Wayland" Version="12.1.2" />
       <PackageReference Include="ReactiveUI.Avalonia" Version="12.1.2" />
+      <PackageReference Include="XamlMcp.Avalonia" Version="1.0.0-preview.3" />
     </ItemGroup>
 
 </Project>

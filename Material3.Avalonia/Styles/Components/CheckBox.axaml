@@ -68,17 +68,13 @@
                                     </Border.Transitions>
                                 </Border>
                                 <primitives:IconPresenter x:Name="PART_Icon"
+                                                          Value="{symbols:Symbol Check}"
+                                                          IsVisible="False"
+                                                          IsFilled="False"
                                                           Size="{markup:Token MdCompCheckboxIconSize}"
+                                                          Foreground="{markup:Token MdCompCheckboxSelectedIconBrush}"
                                                           HorizontalAlignment="Center"
-                                                          VerticalAlignment="Center"
-                                                          FlowDirection="LeftToRight"
-                                                          IconChangeAnimation="Scale">
-                                    <primitives:IconPresenter.Transitions>
-                                        <Transitions>
-                                            <transitions:SpringBrushTransition Property="Foreground" Style="Effects" Speed="Fast" />
-                                        </Transitions>
-                                    </primitives:IconPresenter.Transitions>
-                                </primitives:IconPresenter>
+                                                          VerticalAlignment="Center" />
                             </Grid>
                             <ContentPresenter x:Name="PART_ContentPresenter"
                                               Content="{TemplateBinding Content}"
@@ -127,16 +123,13 @@
             <Setter Property="BaseOpacity" Value="{markup:Token MdCompCheckboxUnselectedPressedStateLayerOpacity}" />
         </Style>
 
-        <Style Selector="^ /template/ primitives|IconPresenter#PART_Icon">
-            <Setter Property="Foreground" Value="{markup:Token MdCompCheckboxSelectedIconBrush}" />
-        </Style>
-
         <Style Selector="^:checked /template/ primitives|IconPresenter#PART_Icon">
-            <Setter Property="Value" Value="{symbols:Symbol Check}" />
+            <Setter Property="IsVisible" Value="True" />
         </Style>
 
         <Style Selector="^:indeterminate /template/ primitives|IconPresenter#PART_Icon">
             <Setter Property="Value" Value="{symbols:Symbol Remove}" />
+            <Setter Property="IsVisible" Value="True" />
         </Style>
 
         <Style Selector="^:checked /template/ Border#PART_Indicator, ^:indeterminate /template/ Border#PART_Indicator">

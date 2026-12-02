@@ -22,7 +22,8 @@
             </StackPanel>
         </Border>
 
-        <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="32,24,32,24">
+        <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="32,24,32,24"
+              MaxWidth="1320" HorizontalAlignment="Center">
             <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,24">
                 <StackPanel Spacing="4">
                     <TextBlock Text="Material 3 Desktop" Classes="HeadlineSmall" />
@@ -62,12 +63,18 @@
                                 <Button Content="Outlined button" Classes="outlined" />
                                 <Button Content="Text button" Classes="text" />
                             </StackPanel>
-                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
-                                <TextBox PlaceholderText="Name" />
-                                <ComboBox Grid.Column="1" SelectedIndex="0">
-                                    <ComboBoxItem Content="Material 3" />
-                                    <ComboBoxItem Content="Avalonia" />
-                                </ComboBox>
+                            <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="16">
+                                <TextBox Classes="filled"
+                                         m3:TextFieldAssist.Label="Text field"
+                                         m3:TextFieldAssist.LeadingIcon="{m3:Symbol Search}"
+                                         m3:TextFieldAssist.SupportingText="Supporting text"
+                                         Text="Filled" />
+                                <TextBox Grid.Column="1"
+                                         Classes="outlined"
+                                         m3:TextFieldAssist.Label="Text field"
+                                         m3:TextFieldAssist.TrailingIcon="{m3:Symbol Edit}"
+                                         m3:TextFieldAssist.SupportingText="Supporting text"
+                                         Text="Outlined" />
                                 <CheckBox Grid.Column="2" Content="Enable notifications" IsChecked="True" />
                             </Grid>
                             <StackPanel Orientation="Horizontal" Spacing="12">
@@ -88,11 +95,9 @@
                         <Border Grid.Column="1" Background="{DynamicResource MdSysSurfaceContainerLowBrush}" CornerRadius="16" Padding="24">
                             <StackPanel Spacing="12">
                                 <TextBlock Text="Color and surfaces" Classes="TitleLarge" />
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <controls:ColorPreviewer Width="64" Height="64" />
-                                    <controls:ColorSpectrum Width="220" Height="120" />
-                                </StackPanel>
-                                <controls:ColorSlider Width="300" />
+                                <controls:M3ColorPicker Width="400" Height="220"
+                                    HorizontalAlignment="Center"
+                                    Color="{Binding SelectedColor, Mode=TwoWay}" />
                             </StackPanel>
                         </Border>
                     </Grid>
