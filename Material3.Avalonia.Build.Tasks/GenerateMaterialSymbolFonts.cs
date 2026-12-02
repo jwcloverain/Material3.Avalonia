@@ -85,7 +85,7 @@ public sealed unsafe class GenerateMaterialSymbolFonts : Microsoft.Build.Utiliti
     {
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
         hash.AppendData(File.ReadAllBytes(source));
-        hash.AppendData(Encoding.UTF8.GetBytes("material3-avalonia-subset-v4\n" + all + "\n" +
+        hash.AppendData(Encoding.UTF8.GetBytes("material3-avalonia-subset-v5\n" + all + "\n" +
                                                string.Join(",", codepoints)));
         return BitConverter.ToString(hash.GetHashAndReset()).Replace("-", string.Empty);
     }

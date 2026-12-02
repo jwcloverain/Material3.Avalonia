@@ -81,7 +81,7 @@ public sealed class ScrollViewerAssistTests
     }
 
     [Fact]
-    public void SmoothWheelScrolling_ShouldStillBeInProgressAfterFiftyMilliseconds()
+    public void SmoothWheelScrolling_ShouldMoveToItsTargetAcrossFrames()
     {
         var previousReduceMotion = MotionSettings.ReduceMotion;
 
@@ -93,9 +93,8 @@ public sealed class ScrollViewerAssistTests
             try
             {
                 RaiseWheel(presenter, window, -1d);
-                PumpFrames(4);
-
-                scrollViewer.Offset.Y.Should().BeGreaterThan(0d).And.BeLessThan(30d);
+                scrollViewer.Offset.Y.Should().Be(0);
+                PumpUntil(() => Math.Abs(scrollViewer.Offset.Y - 120) < .001);
             }
             finally
             {

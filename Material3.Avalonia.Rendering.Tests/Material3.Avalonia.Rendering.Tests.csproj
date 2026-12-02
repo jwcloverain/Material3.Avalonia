@@ -5,6 +5,7 @@
         <Nullable>enable</Nullable>
         <IsPackable>false</IsPackable>
         <IsTestProject>true</IsTestProject>
+        <Material3EnableSymbolBuild>true</Material3EnableSymbolBuild>
     </PropertyGroup>
     <ItemGroup>
         <PackageReference Include="Avalonia.Headless" Version="12.1.2" />

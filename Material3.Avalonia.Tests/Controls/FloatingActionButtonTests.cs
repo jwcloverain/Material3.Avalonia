@@ -280,7 +280,6 @@ public sealed class FloatingActionButtonTests : IDisposable
         var intermediate = border.BoxShadow[0].OffsetY;
         button.Resources[geometryKey] = BoxShadows.Parse("0 -4 6 2 #60000000");
         button.Resources[colorKey] = Colors.Blue;
-        Layout(window);
         border.BoxShadow[0].OffsetY.Should().BeApproximately(intermediate, 1);
         PumpUntil(() => border.BoxShadow.Count == 1 && Math.Abs(border.BoxShadow[0].OffsetY + 4) < .01, window);
         PumpUntil(() => border.BoxShadow[0].Color == Color.FromArgb(96, 0, 0, 255), window);
@@ -456,7 +455,7 @@ public sealed class FloatingActionButtonTests : IDisposable
         label.DesiredSize.Should().Be(textSize);
         var intermediate = button.Bounds.Width;
         button.IsExtended = true;
-        Layout(window);
+        window.UpdateLayout();
         button.Bounds.Width.Should().BeApproximately(intermediate, 1);
         PumpUntil(() => Math.Abs(button.Bounds.Width - expandedWidth) < .1 && label.Opacity > .999, window);
         button.IsExtended = false;

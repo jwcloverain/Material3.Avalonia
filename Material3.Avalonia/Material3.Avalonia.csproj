@@ -14,7 +14,7 @@
         <SymbolPackageFormat>snupkg</SymbolPackageFormat>
         <!-- Avalonia's optional build telemetry writes to a user-owned log path. -->
         <UsedAvaloniaProducts></UsedAvaloniaProducts>
-        <Material3EnableSymbolBuild>false</Material3EnableSymbolBuild>
+        <Material3EnableSymbolBuild>true</Material3EnableSymbolBuild>
 
         <PackageId>Material3.Avalonia</PackageId>
         <Authors>klorman</Authors>

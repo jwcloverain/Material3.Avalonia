@@ -35,6 +35,18 @@ dotnet add package Material3.Avalonia \
 
 The repository publishes a package when a `vMAJOR.MINOR.PATCH` tag is pushed. A release can also be started from the `Publish NuGet package` workflow with a manually entered version. The workflow uses `GITHUB_TOKEN` and the repository's `packages: write` permission.
 
+### Publish for one platform
+
+Set the runtime identifier on the application or select a target runtime in its publish profile. For Windows x64, publish to a fresh directory with
+
+```bash
+dotnet publish -c Release -r win-x64 --self-contained false
+```
+
+For a project with multiple target frameworks, pass the desktop framework as well, such as `-f net10.0`.
+
+The .NET SDK selects the Windows x64 native libraries and places them beside the executable. A build without a runtime identifier can keep several platforms' libraries in a `runtimes` directory, even when `PlatformTarget` is set to `x64`.
+
 ### 1) Add the library to your app
 ### 2) Wire up styles and the theme (App.axaml)
 

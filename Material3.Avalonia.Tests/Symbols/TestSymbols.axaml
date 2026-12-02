@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:symbols="clr-namespace:Material3.Avalonia.Symbols;assembly=Material3.Avalonia">
+    <symbols:MaterialSymbolsInclude x:Key="TestSymbols"
+                                    Symbols="Add, ArrowRight, Check, ContentCopy, Delete, Edit, Favorite, Search"
+                                    Families="Outlined" />
+    <symbols:MaterialSymbolsInclude x:Key="TestCheckVariants"
+                                    Symbols="Check" Families="Rounded, Sharp" />
+</ResourceDictionary>

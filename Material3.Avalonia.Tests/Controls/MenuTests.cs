@@ -334,6 +334,7 @@ public sealed class MenuTests : IDisposable
     [InlineData(true)]
     public void MenuBar_ShouldAllowPointerReopeningDuringExit(bool overlay)
     {
+        MotionSettings.ReduceMotion = false;
         var header = new MenuItem { Header = "File", Items = { new MenuItem { Header = "Open" } } };
         var next = new MenuItem { Header = "Edit", Items = { new MenuItem { Header = "Copy" } } };
         var bar = new Menu { Items = { header, next } };
@@ -348,7 +349,6 @@ public sealed class MenuTests : IDisposable
         Pump(250);
         header.IsSubMenuOpen.Should().BeTrue();
         bar.Close();
-        Pump(25);
         var popup = header.GetVisualDescendants().OfType<Popup>().Single();
         popup.IsOpen.Should().BeTrue();
         window.MouseDown(point, MouseButton.Left);
@@ -363,12 +363,13 @@ public sealed class MenuTests : IDisposable
         header.IsSubMenuOpen.Should().BeFalse();
         var outside = editor.TranslatePoint(new Point(editor.Bounds.Width - 10, editor.Bounds.Height / 2), window)!
             .Value;
+        var nextPopup = next.GetVisualDescendants().OfType<Popup>().Single();
         window.MouseDown(outside, MouseButton.Left);
-        window.MouseUp(outside, MouseButton.Left);
-        Pump(25);
         bar.IsOpen.Should().BeFalse();
-        next.GetVisualDescendants().OfType<Popup>().Single().IsOpen.Should().BeTrue();
+        nextPopup.IsOpen.Should().BeTrue();
+        window.MouseUp(outside, MouseButton.Left);
         Pump(600);
+        nextPopup.IsOpen.Should().BeFalse();
         editor.IsFocused.Should().BeTrue();
     }
 

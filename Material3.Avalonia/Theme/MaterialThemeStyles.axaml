@@ -22,10 +22,10 @@
         <Setter Property="CornerRadius" Value="24" />
     </Style>
     <Style Selector="controls|M3Calendar Button.m3-calendar-day">
-        <Setter Property="Width" Value="{StaticResource MdCompCalendarDaySize}" />
-        <Setter Property="Height" Value="{StaticResource MdCompCalendarDaySize}" />
-        <Setter Property="MinWidth" Value="{StaticResource MdCompCalendarDaySize}" />
-        <Setter Property="MinHeight" Value="{StaticResource MdCompCalendarDaySize}" />
+        <Setter Property="Width" Value="{markup:Token MdCompCalendarDaySize}" />
+        <Setter Property="Height" Value="{markup:Token MdCompCalendarDaySize}" />
+        <Setter Property="MinWidth" Value="{markup:Token MdCompCalendarDaySize}" />
+        <Setter Property="MinHeight" Value="{markup:Token MdCompCalendarDaySize}" />
         <Setter Property="CornerRadius" Value="20" />
         <Setter Property="Foreground" Value="{markup:Token MdCompCalendarLabelBrush}" />
         <Setter Property="Background" Value="Transparent" />
@@ -48,9 +48,9 @@
         <Setter Property="Opacity" Value="0.08" />
     </Style>
     <Style Selector="controls|M3TabControl Button">
-        <Setter Property="MinWidth" Value="{StaticResource MdCompTabsMinimumItemWidth}" />
-        <Setter Property="MaxWidth" Value="{StaticResource MdCompTabsMaximumItemWidth}" />
-        <Setter Property="MinHeight" Value="{StaticResource MdCompTabsStripHeight}" />
+        <Setter Property="MinWidth" Value="{markup:Token MdCompTabsMinimumItemWidth}" />
+        <Setter Property="MaxWidth" Value="{markup:Token MdCompTabsMaximumItemWidth}" />
+        <Setter Property="MinHeight" Value="{markup:Token MdCompTabsStripHeight}" />
         <Setter Property="Padding" Value="24,0" />
         <Setter Property="Foreground" Value="{markup:Token MdCompTabsInactiveLabelBrush}" />
         <Setter Property="Background" Value="Transparent" />
@@ -67,8 +67,8 @@
         <Setter Property="Opacity" Value="0.08" />
     </Style>
     <Style Selector="controls|SegmentedButtonGroup controls|SegmentedButton, controls|SegmentedButtonGroup controls|SegmentedListItem">
-        <Setter Property="MinWidth" Value="{StaticResource MdCompSegmentedButtonMinimumWidth}" />
-        <Setter Property="MinHeight" Value="{StaticResource MdCompSegmentedButtonHeight}" />
+        <Setter Property="MinWidth" Value="{markup:Token MdCompSegmentedButtonMinimumWidth}" />
+        <Setter Property="MinHeight" Value="{markup:Token MdCompSegmentedButtonHeight}" />
         <Setter Property="Padding" Value="12,0" />
         <Setter Property="BorderBrush" Value="{markup:Token MdCompSegmentedButtonOutlineBrush}" />
         <Setter Property="BorderThickness" Value="1" />
