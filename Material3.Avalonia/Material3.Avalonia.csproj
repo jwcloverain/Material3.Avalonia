@@ -8,6 +8,7 @@
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
         <IsPackable>true</IsPackable>
+        <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);Material3PackBuildTaskRuntimes</TargetsForTfmSpecificContentInPackage>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <IncludeSymbols>true</IncludeSymbols>
         <SymbolPackageFormat>snupkg</SymbolPackageFormat>
@@ -58,9 +59,15 @@
               Pack="true" PackagePath="third_party/google/material-symbols/" Visible="false" />
         <None Include="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net10.0/Material3.Avalonia.Build.Tasks.dll"
               Pack="true" PackagePath="tools/net10.0/" Visible="false" />
-        <None Include="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net10.0/runtimes/**/*"
-              Pack="true" PackagePath="tools/net10.0/%(RecursiveDir)%(Filename)%(Extension)" Visible="false" />
     </ItemGroup>
+
+    <Target Name="Material3PackBuildTaskRuntimes">
+        <ItemGroup>
+            <_Material3TaskNative Include="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net10.0/runtimes/**/*" />
+            <TfmSpecificPackageFile Include="@(_Material3TaskNative)"
+                                    PackagePath="tools/net10.0/runtimes/%(_Material3TaskNative.RecursiveDir)%(_Material3TaskNative.Filename)%(_Material3TaskNative.Extension)" />
+        </ItemGroup>
+    </Target>
 
     <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))">
         <IsAotCompatible>true</IsAotCompatible>

@@ -17,16 +17,16 @@
         <PackageReference Include="HarfBuzzSharp.NativeAssets.macOS" Version="8.3.1.3" PrivateAssets="all" GeneratePathProperty="true" />
     </ItemGroup>
     <ItemGroup>
-        <None Include="$(PkgHarfBuzzSharp_NativeAssets_Linux)/runtimes/**/*"
-              Link="runtimes/%(RecursiveDir)%(Filename)%(Extension)"
-              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
-        <None Include="$(PkgHarfBuzzSharp_NativeAssets_Win32)/runtimes/**/*"
-              Link="runtimes/%(RecursiveDir)%(Filename)%(Extension)"
-              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
-        <None Include="$(PkgHarfBuzzSharp_NativeAssets_macOS)/runtimes/**/*"
-              Link="runtimes/%(RecursiveDir)%(Filename)%(Extension)"
-              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+        <Material3HarfBuzzNative Include="$(PkgHarfBuzzSharp_NativeAssets_Linux)/runtimes/**/*" />
+        <Material3HarfBuzzNative Include="$(PkgHarfBuzzSharp_NativeAssets_Win32)/runtimes/**/*" />
+        <Material3HarfBuzzNative Include="$(PkgHarfBuzzSharp_NativeAssets_macOS)/runtimes/**/*" />
     </ItemGroup>
+
+    <Target Name="Material3CopyHarfBuzzNativeForBuild" AfterTargets="Build">
+        <Copy SourceFiles="@(Material3HarfBuzzNative)"
+              DestinationFiles="@(Material3HarfBuzzNative->'$(TargetDir)runtimes\%(RecursiveDir)%(Filename)%(Extension)')"
+              SkipUnchangedFiles="true" />
+    </Target>
 
     <!-- net472 is intentionally disabled for the net10-only build. -->
     <!-- <PropertyGroup Condition="'$(TargetFramework)' == 'net472'">

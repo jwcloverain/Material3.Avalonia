@@ -1,0 +1,72 @@
+name: Publish NuGet package
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Package version, for example 1.2.3 or 1.2.3-preview.1
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      NUGET_SOURCE: https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json
+      VERSION_INPUT: ${{ inputs.version }}
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Resolve package version
+        shell: bash
+        run: |
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            version="${VERSION_INPUT}"
+          else
+            version="${GITHUB_REF_NAME#v}"
+          fi
+
+          if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid NuGet version: ${version}" >&2
+            exit 1
+          fi
+
+          echo "PACKAGE_VERSION=${version}" >> "${GITHUB_ENV}"
+
+      - name: Restore package project
+        run: dotnet restore Material3.Avalonia/Material3.Avalonia.csproj
+
+      - name: Pack
+        shell: bash
+        run: |
+          rm -rf artifacts
+          dotnet pack Material3.Avalonia/Material3.Avalonia.csproj \
+            --configuration Release \
+            --no-restore \
+            --output artifacts \
+            -p:Version="${PACKAGE_VERSION}" \
+            -p:PackageVersion="${PACKAGE_VERSION}"
+
+      - name: Publish package to GitHub Packages
+        shell: bash
+        run: |
+          for package in artifacts/*.nupkg; do
+            dotnet nuget push "${package}" \
+              --source "${NUGET_SOURCE}" \
+              --api-key "${{ secrets.GITHUB_TOKEN }}" \
+              --skip-duplicate
+          done
