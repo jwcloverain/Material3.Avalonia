@@ -12,7 +12,7 @@
     <ItemGroup>
         <ProjectReference Include="../Material3.Avalonia.Demo/Material3.Avalonia.Demo.csproj" />
         <ProjectReference Include="../Material3.Avalonia.Fonts.Roboto/Material3.Avalonia.Fonts.Roboto.csproj" />
-        <PackageReference Include="Avalonia.Browser" Version="12.1.2" />
+        <PackageReference Include="Avalonia.Browser" Version="12.2.1" />
         <Content Update="wwwroot/**" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 </Project>

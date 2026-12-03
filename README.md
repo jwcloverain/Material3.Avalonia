@@ -1,12 +1,12 @@
 # Material3.Avalonia
 A modern Material Design 3 theme library for Avalonia applications.
 
-> **Status:** Work in progress / early preview.  
-> Controls coverage is still limited; the M3 theming foundation is mostly in place.
+> **Status:** Basically complete, but there may be bugs.  
+> Most controls have been covered.
 
 ## Requirements
 - **Avalonia:** 12.1.2+
-- **Target Framework:** .NET 8.0 or .NET 10.0
+- **Target Framework:** .NET 10.0
 
 Progress on implemented controls is tracked in [issue #1](https://github.com/klorman/Material3.Avalonia/issues/1).
 
