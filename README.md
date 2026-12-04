@@ -8,8 +8,6 @@ A modern Material Design 3 theme library for Avalonia applications.
 - **Avalonia:** 12.1.2+
 - **Target Framework:** .NET 10.0
 
-Progress on implemented controls is tracked in [issue #1](https://github.com/klorman/Material3.Avalonia/issues/1).
-
 ## Getting started
 
 ### Install from GitHub Packages
@@ -22,7 +20,7 @@ dotnet nuget add source \
   --password YOUR_GITHUB_TOKEN \
   --store-password-in-clear-text \
   --name github \
-  https://nuget.pkg.github.com/klorman/index.json
+  https://nuget.pkg.github.com/jwcloverain/index.json
 ```
 
 Add the package from the registered source:
