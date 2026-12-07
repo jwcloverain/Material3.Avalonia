@@ -156,15 +156,15 @@ public class IconPresenter : Control, IWeakEventSubscriber<AvaloniaPropertyChang
     private double _fill;
     private double _fromFill;
     private bool _filling;
-    private readonly Stopwatch _fillElapsed = new();
+    private long _fillStarted;
     private double _scale = 1;
     private double _fromScale;
     private bool _shrinking;
     private bool _animating;
     private bool _framePending;
     private int _frameGeneration;
-    private readonly ScaleTransform _childScale = new(1, 1);
-    private readonly Stopwatch _elapsed = new();
+    private ScaleTransform? _childScale;
+    private long _scaleStarted;
 
     static IconPresenter()
     {
@@ -196,7 +196,7 @@ public class IconPresenter : Control, IWeakEventSubscriber<AvaloniaPropertyChang
         {
             _fromFill = _fill;
             _filling = true;
-            _fillElapsed.Restart();
+            _fillStarted = Stopwatch.GetTimestamp();
             RequestFrame();
         }
         else FinishFill();
@@ -205,7 +205,6 @@ public class IconPresenter : Control, IWeakEventSubscriber<AvaloniaPropertyChang
     private void FinishFill()
     {
         _filling = false;
-        _fillElapsed.Stop();
         _fill = EffectiveIsFilled ? 1 : 0;
         UpdateSymbol();
     }
@@ -214,7 +213,7 @@ public class IconPresenter : Control, IWeakEventSubscriber<AvaloniaPropertyChang
     {
         if (!_filling) return;
         var spring = MotionSettings.GlobalScheme.Resolve(MotionStyle.Effects, MotionSpeed.Fast);
-        var time = _fillElapsed.Elapsed.TotalSeconds;
+        var time = Stopwatch.GetElapsedTime(_fillStarted).TotalSeconds;
         if (MotionSettings.ReduceMotion ||
             time >= SpringDuration.ComputeSeconds(spring.Stiffness, spring.Damping, false))
         {
@@ -251,7 +250,7 @@ public class IconPresenter : Control, IWeakEventSubscriber<AvaloniaPropertyChang
         _shrinking = shrinking;
         _fromScale = _scale;
         _animating = true;
-        _elapsed.Restart();
+        _scaleStarted = Stopwatch.GetTimestamp();
         RequestFrame();
     }
 
@@ -291,7 +290,7 @@ public class IconPresenter : Control, IWeakEventSubscriber<AvaloniaPropertyChang
 
         var spring = MotionSettings.GlobalScheme.Resolve(MotionStyle.Spatial, MotionSpeed.Fast);
         var duration = SpringDuration.ComputeSeconds(spring.Stiffness, spring.Damping, false);
-        var time = _elapsed.Elapsed.TotalSeconds;
+        var time = Stopwatch.GetElapsedTime(_scaleStarted).TotalSeconds;
         var progress = time >= duration ? 1 : SpringAnalytic.Evaluate(time, spring.Stiffness, spring.Damping, 0);
         _scale = _shrinking
             ? Math.Max(0, _fromScale * (1 - progress))
@@ -303,7 +302,6 @@ public class IconPresenter : Control, IWeakEventSubscriber<AvaloniaPropertyChang
             if (Value is null)
             {
                 _animating = false;
-                _elapsed.Stop();
             }
             else BeginPhase(false);
         }
@@ -311,7 +309,6 @@ public class IconPresenter : Control, IWeakEventSubscriber<AvaloniaPropertyChang
         {
             _scale = 1;
             _animating = false;
-            _elapsed.Stop();
         }
 
         UpdateChildScale();
@@ -322,7 +319,6 @@ public class IconPresenter : Control, IWeakEventSubscriber<AvaloniaPropertyChang
     private void FinishChange()
     {
         _animating = false;
-        _elapsed.Stop();
         _scale = 1;
         LoadSource();
         UpdateChildScale();
@@ -480,9 +476,8 @@ public class IconPresenter : Control, IWeakEventSubscriber<AvaloniaPropertyChang
         _animating = false;
         _framePending = false;
         _frameGeneration++;
-        _elapsed.Stop();
         _filling = false;
-        _fillElapsed.Stop();
+        _childScale = null;
         _scale = 1;
         ReleaseSource();
         _displayedValue = null;
@@ -524,11 +519,12 @@ public class IconPresenter : Control, IWeakEventSubscriber<AvaloniaPropertyChang
     private void UpdateChildScale()
     {
         if (_child is null) return;
+        var transform = _childScale ??= new ScaleTransform(1, 1);
         _child.RenderTransformOrigin = new RelativePoint(Bounds.Width / 2 - _child.Bounds.X,
             Bounds.Height / 2 - _child.Bounds.Y, RelativeUnit.Absolute);
-        _childScale.ScaleX = _scale;
-        _childScale.ScaleY = _scale;
-        _child.RenderTransform = _childScale;
+        transform.ScaleX = _scale;
+        transform.ScaleY = _scale;
+        _child.RenderTransform = transform;
     }
 
     /// <inheritdoc />

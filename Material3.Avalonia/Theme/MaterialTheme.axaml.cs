@@ -127,16 +127,32 @@ public class MaterialTheme : Styles
         get => new(SourceColor, Variant, Mode, Contrast, MotionScheme);
         set
         {
-            SourceColor = value.SourceColor;
-            Variant = value.Variant;
-            Mode = value.Mode;
-            Contrast = value.Contrast;
-            MotionScheme = value.MotionScheme;
+            var wasUpdating = _updatingOptions;
+            _updatingOptions = true;
+            try
+            {
+                SourceColor = value.SourceColor;
+                Variant = value.Variant;
+                Mode = value.Mode;
+                Contrast = value.Contrast;
+                MotionScheme = value.MotionScheme;
+            }
+            finally
+            {
+                _updatingOptions = wasUpdating;
+                if (!wasUpdating && _rebuildPending)
+                {
+                    _rebuildPending = false;
+                    Rebuild();
+                }
+            }
         }
     }
 
     private readonly IPlatformSettings? _platformSettings;
     private bool _isSubscribedToSystem;
+    private bool _updatingOptions;
+    private bool _rebuildPending;
 
     public MaterialTheme()
     {
@@ -179,17 +195,20 @@ public class MaterialTheme : Styles
     private void Rebuild()
     {
         var isDark = ResolveIsDark();
-        var hct = Hct.FromInt(Options.SourceColor.ToUInt32());
-        var scheme = DynamicSchemeMap.GetDynamicScheme(hct, isDark, Options.Contrast.Level, Options.Variant);
+        var sourceColor = SourceColor;
+        var contrast = Contrast.Level;
+        var variant = Variant;
+        var hct = Hct.FromInt(sourceColor.ToUInt32());
+        var scheme = DynamicSchemeMap.GetDynamicScheme(hct, isDark, contrast, variant);
 
         var resources = new List<KeyValuePair<object, object?>>(RebuildResourceCapacity);
         ColorResourceWriter.AddResources(resources, scheme);
         ShadowResourceWriter.AddResources(resources, scheme);
         resources.Add(new KeyValuePair<object, object?>("Material.DynamicScheme", scheme));
         resources.Add(new KeyValuePair<object, object?>("Material.IsDark", isDark));
-        resources.Add(new KeyValuePair<object, object?>("Material.ContrastLevel", Options.Contrast.Level));
-        resources.Add(new KeyValuePair<object, object?>("Material.SourceColor", Options.SourceColor));
-        resources.Add(new KeyValuePair<object, object?>("Material.SchemeVariant", Options.Variant));
+        resources.Add(new KeyValuePair<object, object?>("Material.ContrastLevel", contrast));
+        resources.Add(new KeyValuePair<object, object?>("Material.SourceColor", sourceColor));
+        resources.Add(new KeyValuePair<object, object?>("Material.SchemeVariant", variant));
         resources.Add(new KeyValuePair<object, object?>("Material.SymbolStyle", SymbolStyle));
         resources.Add(new KeyValuePair<object, object?>("Material.SymbolWeight", SymbolWeight));
         resources.Add(new KeyValuePair<object, object?>("Material.SymbolGrade", SymbolGrade));
@@ -279,7 +298,12 @@ public class MaterialTheme : Styles
             || change.Property == SymbolGradeProperty
             || change.Property == SymbolIsFilledProperty
             || change.Property == SymbolOpticalSizeProperty)
-            Rebuild();
+        {
+            if (_updatingOptions)
+                _rebuildPending = true;
+            else
+                Rebuild();
+        }
 
         if (change.Property == MotionSchemeProperty && change.NewValue != change.OldValue) ApplyMotionSettings();
     }
@@ -298,6 +322,6 @@ public class MaterialTheme : Styles
 
         MotionSettings.GlobalScheme = motionScheme;
 
-        Resources["Material.MotionSchemeKind"] = Options.MotionScheme;
+        Resources["Material.MotionSchemeKind"] = MotionScheme;
     }
 }

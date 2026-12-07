@@ -155,6 +155,7 @@ public class InkRipple : Control
     private Dictionary<IPointer, Interaction>? _presses;
     private InputElement? _host;
     private TopLevel? _root;
+    private bool _observingRoot;
     private CompositionCustomVisual? _visual;
     private Interaction? _keyboardPress;
     private Key? _keyboardKey;
@@ -176,7 +177,6 @@ public class InkRipple : Control
             EnsureVisual();
         _host = host;
         _root = TopLevel.GetTopLevel(this);
-        if (_root is WindowBase window) window.Deactivated += OnDeactivated;
         host.AddHandler(PointerPressedEvent, OnPressed, RoutingStrategies.Tunnel, true);
         host.AddHandler(PointerCaptureLostEvent, OnCaptureLost, RoutingStrategies.Direct | RoutingStrategies.Bubble,
             true);
@@ -185,9 +185,6 @@ public class InkRipple : Control
         host.AddHandler(KeyUpEvent, OnKeyUp, RoutingStrategies.Tunnel, true);
         host.AddHandler(PointerReleasedEvent, OnReleased, RoutingStrategies.Tunnel, true);
         host.PropertyChanged += OnHostChanged;
-        _root?.AddHandler(KeyUpEvent, OnKeyUp, RoutingStrategies.Tunnel, true);
-        _root?.AddHandler(PointerReleasedEvent, OnReleased, RoutingStrategies.Tunnel, true);
-        _root?.AddHandler(PointerMovedEvent, OnMoved, RoutingStrategies.Tunnel, true);
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
@@ -203,10 +200,6 @@ public class InkRipple : Control
             host.PropertyChanged -= OnHostChanged;
         }
 
-        if (_root is WindowBase window) window.Deactivated -= OnDeactivated;
-        _root?.RemoveHandler(KeyUpEvent, OnKeyUp);
-        _root?.RemoveHandler(PointerReleasedEvent, OnReleased);
-        _root?.RemoveHandler(PointerMovedEvent, OnMoved);
         CancelPress();
         _presses = null;
         if (_visual is not null)
@@ -215,6 +208,30 @@ public class InkRipple : Control
         _host = null;
         _root = null;
         base.OnDetachedFromVisualTree(e);
+    }
+
+    private void UpdateRootHandlers()
+    {
+        if (_root is not { } root) return;
+        var hasPress = _keyboardKey is not null || _presses is { Count: > 0 };
+        if (hasPress == _observingRoot) return;
+
+        // Root events are only needed while a release or cancellation can occur outside the host.
+        _observingRoot = hasPress;
+        if (hasPress)
+        {
+            if (root is WindowBase window) window.Deactivated += OnDeactivated;
+            root.AddHandler(KeyUpEvent, OnKeyUp, RoutingStrategies.Tunnel, true);
+            root.AddHandler(PointerReleasedEvent, OnReleased, RoutingStrategies.Tunnel, true);
+            root.AddHandler(PointerMovedEvent, OnMoved, RoutingStrategies.Tunnel, true);
+        }
+        else
+        {
+            if (root is WindowBase window) window.Deactivated -= OnDeactivated;
+            root.RemoveHandler(KeyUpEvent, OnKeyUp);
+            root.RemoveHandler(PointerReleasedEvent, OnReleased);
+            root.RemoveHandler(PointerMovedEvent, OnMoved);
+        }
     }
 
     /// <inheritdoc />
@@ -267,6 +284,7 @@ public class InkRipple : Control
 
         if (_keyboardKey is not null) return;
         _keyboardKey = e.Key;
+        UpdateRootHandlers();
         if (Brush is not null && AcceptActivation?.Invoke() != false)
         {
             _keyboardPress = CreateRipple(new Rect(Bounds.Size).Center);
@@ -290,6 +308,7 @@ public class InkRipple : Control
     {
         EndKeyboardRipple();
         _keyboardKey = null;
+        UpdateRootHandlers();
     }
 
     private void EndKeyboardRipple()
@@ -304,6 +323,7 @@ public class InkRipple : Control
         _presses?.Clear();
         _keyboardPress = null;
         _keyboardKey = null;
+        UpdateRootHandlers();
         SendInteraction(RippleVisual.Clear.Instance);
         PressEnded?.Invoke();
     }
@@ -324,6 +344,7 @@ public class InkRipple : Control
         EndKeyboard();
         EndPointer(e.Pointer);
         (_presses ??= new Dictionary<IPointer, Interaction>())[e.Pointer] = CreateRipple(e.GetPosition(this));
+        UpdateRootHandlers();
     }
 
     private void SendInteraction(object message)
@@ -414,6 +435,7 @@ public class InkRipple : Control
     private void EndPointer(IPointer pointer)
     {
         if (_presses is null || !_presses.Remove(pointer, out var press)) return;
+        UpdateRootHandlers();
         EndInteraction(press);
     }
 
