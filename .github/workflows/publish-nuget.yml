@@ -37,13 +37,13 @@ jobs:
           distribution: microsoft
           java-version: '21'
 
-      - name: Set up Android SDK command-line tools
+      - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
 
-      - name: Install Android SDK packages and .NET workload
-        run: |
-          sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
-          dotnet workload restore Material3.Avalonia/Material3.Avalonia.csproj
+      - name: Restore .NET Android workload
+        run: dotnet workload restore Material3.Avalonia/Material3.Avalonia.csproj
 
       - name: Resolve package version
         shell: bash
