@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Specialized;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Avalonia;
@@ -49,7 +50,11 @@ public sealed class M3TreeView : TemplatedControl, IWeakEventSubscriber<NotifyCo
 
     public IEnumerable? ItemsSource { get => GetValue(ItemsSourceProperty); set => SetValue(ItemsSourceProperty, value); }
     public object? SelectedItem { get => GetValue(SelectedItemProperty); set => SetValue(SelectedItemProperty, value); }
+    /// <summary>Gets or sets the path to the child collection on each node.</summary>
+    /// <remarks>In trimmed applications, preserve the public model properties referenced by this path.</remarks>
     public string ChildrenPath { get => GetValue(ChildrenPathProperty); set => SetValue(ChildrenPathProperty, value); }
+    /// <summary>Gets or sets the path to the value displayed for each node.</summary>
+    /// <remarks>In trimmed applications, preserve the public model properties referenced by this path.</remarks>
     public string? HeaderPath { get => GetValue(HeaderPathProperty); set => SetValue(HeaderPathProperty, value); }
     public event EventHandler<M3TreeSelectionChangedEventArgs>? SelectedItemChanged;
 
@@ -292,6 +297,8 @@ public sealed class M3TreeView : TemplatedControl, IWeakEventSubscriber<NotifyCo
     private static string[]? SplitPath(string? path) =>
         string.IsNullOrWhiteSpace(path) ? null : path.Split('.');
 
+    [UnconditionalSuppressMessage("Trimming", "IL2075",
+        Justification = "Applications that trim must preserve the public model properties named by ChildrenPath and HeaderPath.")]
     private static object? ReadProperty(object item, string[]? path)
     {
         if (path is null)

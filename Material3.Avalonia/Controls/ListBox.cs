@@ -10,22 +10,22 @@ namespace Material3.Avalonia.Controls;
 
 public class M3ListBox : SelectingItemsControl
 {
-    public static readonly StyledProperty<IBrush?> BackgroundProperty =
+    public new static readonly StyledProperty<IBrush?> BackgroundProperty =
         AvaloniaProperty.Register<M3ListBox, IBrush?>(nameof(Background));
-    public static readonly StyledProperty<IBrush?> BorderBrushProperty =
+    public new static readonly StyledProperty<IBrush?> BorderBrushProperty =
         AvaloniaProperty.Register<M3ListBox, IBrush?>(nameof(BorderBrush));
-    public static readonly StyledProperty<Thickness> BorderThicknessProperty =
+    public new static readonly StyledProperty<Thickness> BorderThicknessProperty =
         AvaloniaProperty.Register<M3ListBox, Thickness>(nameof(BorderThickness));
-    public static readonly StyledProperty<CornerRadius> CornerRadiusProperty =
+    public new static readonly StyledProperty<CornerRadius> CornerRadiusProperty =
         AvaloniaProperty.Register<M3ListBox, CornerRadius>(nameof(CornerRadius));
-    public static readonly StyledProperty<Thickness> PaddingProperty =
+    public new static readonly StyledProperty<Thickness> PaddingProperty =
         AvaloniaProperty.Register<M3ListBox, Thickness>(nameof(Padding));
 
-    public IBrush? Background { get => GetValue(BackgroundProperty); set => SetValue(BackgroundProperty, value); }
-    public IBrush? BorderBrush { get => GetValue(BorderBrushProperty); set => SetValue(BorderBrushProperty, value); }
-    public Thickness BorderThickness { get => GetValue(BorderThicknessProperty); set => SetValue(BorderThicknessProperty, value); }
-    public CornerRadius CornerRadius { get => GetValue(CornerRadiusProperty); set => SetValue(CornerRadiusProperty, value); }
-    public Thickness Padding { get => GetValue(PaddingProperty); set => SetValue(PaddingProperty, value); }
+    public new IBrush? Background { get => GetValue(BackgroundProperty); set => SetValue(BackgroundProperty, value); }
+    public new IBrush? BorderBrush { get => GetValue(BorderBrushProperty); set => SetValue(BorderBrushProperty, value); }
+    public new Thickness BorderThickness { get => GetValue(BorderThicknessProperty); set => SetValue(BorderThicknessProperty, value); }
+    public new CornerRadius CornerRadius { get => GetValue(CornerRadiusProperty); set => SetValue(CornerRadiusProperty, value); }
+    public new Thickness Padding { get => GetValue(PaddingProperty); set => SetValue(PaddingProperty, value); }
 
     static M3ListBox()
     {

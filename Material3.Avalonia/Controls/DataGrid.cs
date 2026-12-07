@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Specialized;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using Avalonia;
 using Avalonia.Collections;
@@ -311,6 +312,8 @@ public sealed class M3DataGrid : ContentControl, IWeakEventSubscriber<NotifyColl
         }
     }
 
+    [UnconditionalSuppressMessage("Trimming", "IL2075",
+        Justification = "Applications that trim must preserve the public model properties named by column BindingPath values.")]
     private static object? ReadCellValue(object? item, string[]? path)
     {
         if (item is null || path is null)
@@ -331,6 +334,8 @@ public sealed class M3DataGrid : ContentControl, IWeakEventSubscriber<NotifyColl
 public sealed class M3DataGridColumn
 {
     public string Header { get; set; } = string.Empty;
+    /// <summary>Gets or sets the path to the value displayed in this column.</summary>
+    /// <remarks>In trimmed applications, preserve the public model properties referenced by this path.</remarks>
     public string? BindingPath { get; set; }
     public GridLength Width { get; set; } = GridLength.Star;
 }
