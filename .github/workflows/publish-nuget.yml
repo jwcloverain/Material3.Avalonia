@@ -37,7 +37,10 @@ jobs:
           distribution: microsoft
           java-version: '21'
 
-      - name: Set up the Android SDK and workload
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages and .NET workload
         run: |
           sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
           dotnet workload restore Material3.Avalonia/Material3.Avalonia.csproj
