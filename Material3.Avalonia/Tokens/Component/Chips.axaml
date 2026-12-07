@@ -6,7 +6,7 @@
     <x:Double x:Key="MdCompChipHorizontalPadding">16</x:Double>
     <x:Double x:Key="MdCompChipIconSize">18</x:Double>
     <x:Double x:Key="MdCompChipIconGap">8</x:Double>
-    <x:Double x:Key="MdCompChipOutlineWidth">1</x:Double>
+    <Thickness x:Key="MdCompChipOutlineWidth">1</Thickness>
     <tokens:TokenAlias x:Key="MdCompChipContainerBrush" ResourceKey="MdSysSurfaceBrush" />
     <tokens:TokenAlias x:Key="MdCompChipOutlineBrush" ResourceKey="MdSysOutlineBrush" />
     <tokens:TokenAlias x:Key="MdCompChipLabelBrush" ResourceKey="MdSysOnSurfaceVariantBrush" />

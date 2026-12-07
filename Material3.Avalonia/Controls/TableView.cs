@@ -1,12 +1,14 @@
 using System.Collections;
+using System.Collections.Specialized;
 using Avalonia;
 using Avalonia.Collections;
 using Avalonia.Controls;
+using Avalonia.Utilities;
 
 namespace Material3.Avalonia.Controls;
 
 /// <summary>A Material table view for read-only tabular data.</summary>
-public sealed class M3TableView : ContentControl
+public sealed class M3TableView : ContentControl, IWeakEventSubscriber<NotifyCollectionChangedEventArgs>
 {
     public static readonly StyledProperty<IEnumerable?> ItemsSourceProperty =
         AvaloniaProperty.Register<M3TableView, IEnumerable?>(nameof(ItemsSource));
@@ -25,23 +27,23 @@ public sealed class M3TableView : ContentControl
 
     public M3TableView()
     {
-        _columns.CollectionChanged += (_, _) => SyncColumns();
+        WeakEvents.CollectionChanged.Subscribe(_columns, this);
         _table.Classes.Add("m3-table-view-grid");
         Content = _table;
     }
 
+    void IWeakEventSubscriber<NotifyCollectionChangedEventArgs>.OnEvent(
+        object? sender, WeakEvent ev, NotifyCollectionChangedEventArgs e) => SyncColumns();
+
     private void SyncColumns()
     {
         _table.Columns.Clear();
-        foreach (var column in _columns)
+        _table.Columns.AddRange(_columns.Select(column => new M3DataGridColumn
         {
-            _table.Columns.Add(new M3DataGridColumn
-            {
-                Header = column.Header,
-                BindingPath = column.BindingPath,
-                Width = column.Width
-            });
-        }
+            Header = column.Header,
+            BindingPath = column.BindingPath,
+            Width = column.Width
+        }));
     }
 }
 

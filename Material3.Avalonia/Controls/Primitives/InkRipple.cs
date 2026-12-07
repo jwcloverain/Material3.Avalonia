@@ -20,6 +20,15 @@ public enum RippleStackingMode
 
 public class InkRipple : Control
 {
+    private static readonly SplineEasing DefaultGrowEasing = new();
+    private static readonly (double X1, double Y1, double X2, double Y2) DefaultSpline = SplinePoints(DefaultGrowEasing);
+    private static readonly Lazy<double[]> DefaultSplineSamples = new(() => SampleEasing(new SplineEasing
+    {
+        X1 = DefaultSpline.X1, Y1 = DefaultSpline.Y1, X2 = DefaultSpline.X2, Y2 = DefaultSpline.Y2
+    }));
+    private static readonly Lazy<double[]> CubicEaseOutSamples = new(() => SampleEasing(new CubicEaseOut()));
+    private static readonly double[] CompletedGrowSamples = [1, 1];
+
     public static readonly StyledProperty<IBrush?> BrushProperty =
         AvaloniaProperty.Register<InkRipple, IBrush?>(nameof(Brush));
 
@@ -53,7 +62,7 @@ public class InkRipple : Control
         AvaloniaProperty.Register<InkRipple, RippleStackingMode>(nameof(StackingMode));
 
     public static readonly StyledProperty<Easing?> GrowEasingProperty =
-        AvaloniaProperty.Register<InkRipple, Easing?>(nameof(GrowEasing), new SplineEasing());
+        AvaloniaProperty.Register<InkRipple, Easing?>(nameof(GrowEasing), DefaultGrowEasing);
 
 
     public IBrush? Brush
@@ -143,7 +152,7 @@ public class InkRipple : Control
         ];
     }
 
-    private readonly Dictionary<IPointer, Interaction> _presses = new();
+    private Dictionary<IPointer, Interaction>? _presses;
     private InputElement? _host;
     private TopLevel? _root;
     private CompositionCustomVisual? _visual;
@@ -162,14 +171,9 @@ public class InkRipple : Control
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
-        if (ElementComposition.GetElementVisual(this) is { } visual)
-        {
-            _visual = visual.Compositor.CreateCustomVisual(new RippleVisual());
-            ElementComposition.SetElementChildVisual(this, _visual);
-            UpdateVisual();
-        }
-
         if (TemplatedParent is not InputElement host) return;
+        if (host is MenuItem)
+            EnsureVisual();
         _host = host;
         _root = TopLevel.GetTopLevel(this);
         if (_root is WindowBase window) window.Deactivated += OnDeactivated;
@@ -204,7 +208,9 @@ public class InkRipple : Control
         _root?.RemoveHandler(PointerReleasedEvent, OnReleased);
         _root?.RemoveHandler(PointerMovedEvent, OnMoved);
         CancelPress();
-        ElementComposition.SetElementChildVisual(this, null);
+        _presses = null;
+        if (_visual is not null)
+            ElementComposition.SetElementChildVisual(this, null);
         _visual = null;
         _host = null;
         _root = null;
@@ -295,7 +301,7 @@ public class InkRipple : Control
 
     internal void CancelPress()
     {
-        _presses.Clear();
+        _presses?.Clear();
         _keyboardPress = null;
         _keyboardKey = null;
         SendInteraction(RippleVisual.Clear.Instance);
@@ -317,7 +323,7 @@ public class InkRipple : Control
             return;
         EndKeyboard();
         EndPointer(e.Pointer);
-        _presses[e.Pointer] = CreateRipple(e.GetPosition(this));
+        (_presses ??= new Dictionary<IPointer, Interaction>())[e.Pointer] = CreateRipple(e.GetPosition(this));
     }
 
     private void SendInteraction(object message)
@@ -339,15 +345,48 @@ public class InkRipple : Control
     private Interaction CreateRipple(Point position)
     {
         var interaction = new Interaction(++_nextId, position);
+        EnsureVisual();
+        if (_visual is null) return interaction;
+
         var origin = ResolveOrigin(position);
-        // Custom Easing instances can be mutable: sample on the UI thread, never share them with the renderer.
-        var easing = new double[1025];
-        var grow = GrowEasing ?? new CubicEaseOut();
-        for (var i = 0; i < easing.Length; i++) easing[i] = grow.Ease((double)i / (easing.Length - 1));
-        SendInteraction(new RippleVisual.Start(interaction.Id, origin, BaseOpacity,
-            global::Material3.Avalonia.Motion.MotionSettings.ReduceMotion ? TimeSpan.Zero : GrowDuration,
+        var duration = MotionSettings.ReduceMotion ? TimeSpan.Zero : GrowDuration;
+        var easing = GetGrowSamples(GrowEasing, duration);
+        SendInteraction(new RippleVisual.Start(interaction.Id, origin, BaseOpacity, duration,
             FadeInDuration, easing, StackingMode == RippleStackingMode.LatestOnly));
         return interaction;
+    }
+
+    internal static double[] GetGrowSamples(Easing? easing, TimeSpan duration)
+    {
+        if (easing is null || easing.GetType() == typeof(CubicEaseOut))
+            return duration <= TimeSpan.Zero ? CompletedGrowSamples : CubicEaseOutSamples.Value;
+        if (easing is SplineEasing spline && easing.GetType() == typeof(SplineEasing) &&
+            SplinePoints(spline) == DefaultSpline)
+            return duration <= TimeSpan.Zero ? CompletedGrowSamples : DefaultSplineSamples.Value;
+
+        // Snapshot caller-supplied easings on the UI thread. Custom endpoints can differ from one.
+        return duration <= TimeSpan.Zero ? [easing.Ease(1d)] : SampleEasing(easing);
+    }
+
+    private static (double X1, double Y1, double X2, double Y2) SplinePoints(SplineEasing spline) =>
+        (spline.X1, spline.Y1, spline.X2, spline.Y2);
+
+    private static double[] SampleEasing(Easing easing)
+    {
+        var samples = new double[1025];
+        for (var index = 0; index < samples.Length; index++)
+            samples[index] = easing.Ease((double)index / (samples.Length - 1));
+        return samples;
+    }
+
+    private void EnsureVisual()
+    {
+        if (_visual is null && ElementComposition.GetElementVisual(this) is { } visual)
+        {
+            _visual = visual.Compositor.CreateCustomVisual(new RippleVisual());
+            ElementComposition.SetElementChildVisual(this, _visual);
+            UpdateVisual();
+        }
     }
 
     internal Point ResolveOrigin(Point position)
@@ -364,7 +403,7 @@ public class InkRipple : Control
 
     private void OnMoved(object? sender, PointerEventArgs e)
     {
-        if (!_presses.TryGetValue(e.Pointer, out var press)) return;
+        if (_presses is null || !_presses.TryGetValue(e.Pointer, out var press)) return;
         var point = e.GetPosition(this);
         var target = InteractionTarget ?? this;
         if (!new Rect(target.Bounds.Size).Contains(e.GetPosition(target)) || e.Pointer.Type == PointerType.Touch &&
@@ -374,7 +413,7 @@ public class InkRipple : Control
 
     private void EndPointer(IPointer pointer)
     {
-        if (!_presses.Remove(pointer, out var press)) return;
+        if (_presses is null || !_presses.Remove(pointer, out var press)) return;
         EndInteraction(press);
     }
 

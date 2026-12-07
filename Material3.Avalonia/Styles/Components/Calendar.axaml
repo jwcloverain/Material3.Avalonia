@@ -1,17 +1,108 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
+                    xmlns:primitives="clr-namespace:Material3.Avalonia.Controls.Primitives"
+                    xmlns:internal="clr-namespace:Material3.Avalonia.Attached.Controls.Internal"
                     xmlns:markup="clr-namespace:Material3.Avalonia.Markup">
+    <ControlTheme x:Key="{x:Type primitives:PickerButton}" TargetType="primitives:PickerButton">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompButtonTextLabelBrush}" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="internal:HoverState.IsEnabled" Value="True" />
+        <Setter Property="internal:KeyboardActivationGuard.IsEnabled" Value="True" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      Foreground="{TemplateBinding Foreground}"
+                                      Background="{TemplateBinding Background}"
+                                      BorderBrush="{TemplateBinding BorderBrush}"
+                                      BorderThickness="{TemplateBinding BorderThickness}"
+                                      CornerRadius="{TemplateBinding CornerRadius}"
+                                      Padding="{TemplateBinding Padding}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    <primitives:StateLayer x:Name="PART_StateLayer"
+                                           Brush="{TemplateBinding Foreground}"
+                                           CornerRadius="{TemplateBinding CornerRadius}"
+                                           Opacity="0" />
+                    <primitives:InkRipple Brush="{TemplateBinding Foreground}"
+                                          CornerRadius="{TemplateBinding CornerRadius}"
+                                          BaseOpacity="{StaticResource MdSysStatePressedOpacity}" />
+                    <Border x:Name="PART_Focus"
+                            BorderBrush="{markup:Token MdCompButtonFocusRingBrush}"
+                            BorderThickness="2"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            IsHitTestVisible="False" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.38" />
+        </Style>
+        <Style Selector="^.m3-hovered:not(:disabled) /template/ primitives|StateLayer#PART_StateLayer">
+            <Setter Property="Opacity" Value="{StaticResource MdSysStatePointerOverOpacity}" />
+        </Style>
+        <Style Selector="^:pressed:not(:disabled) /template/ primitives|StateLayer#PART_StateLayer">
+            <Setter Property="Opacity" Value="{StaticResource MdSysStatePressedOpacity}" />
+        </Style>
+        <Style Selector="^:not(:focus-visible) /template/ Border#PART_Focus">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^.tonal">
+            <Setter Property="Background" Value="{markup:Token MdCompButtonTonalContainerBrush}" />
+            <Setter Property="Foreground" Value="{markup:Token MdCompButtonTonalLabelBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type primitives:PickerDayButton}" TargetType="primitives:PickerDayButton">
+        <Setter Property="Width" Value="{StaticResource MdCompCalendarDaySize}" />
+        <Setter Property="Height" Value="{StaticResource MdCompCalendarDaySize}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="{markup:Token MdCompCalendarLabelBrush}" />
+        <Setter Property="internal:HoverState.IsEnabled" Value="True" />
+        <Setter Property="internal:KeyboardActivationGuard.IsEnabled" Value="True" />
+        <Style Selector="^:focus-visible">
+            <Setter Property="FocusBrush" Value="{markup:Token MdCompButtonFocusRingBrush}" />
+        </Style>
+        <Style Selector="^.today:not(.selected-day)">
+            <Setter Property="BorderBrush" Value="{markup:Token MdCompCalendarTodayBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="^.selected-day">
+            <Setter Property="Background" Value="{markup:Token MdCompCalendarSelectedBrush}" />
+            <Setter Property="Foreground" Value="{markup:Token MdCompCalendarSelectedLabelBrush}" />
+        </Style>
+    </ControlTheme>
+
     <ControlTheme x:Key="{x:Type controls:M3Calendar}" TargetType="controls:M3Calendar">
         <Setter Property="Width" Value="{StaticResource MdCompCalendarSurfaceWidth}" />
         <Setter Property="Background" Value="{markup:Token MdCompCalendarContainerBrush}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Border Background="{TemplateBinding Background}" CornerRadius="16" Padding="8">
+                <Border x:Name="PART_Surface" Background="{TemplateBinding Background}" CornerRadius="16" Padding="8">
                     <ContentPresenter Content="{TemplateBinding Content}"
                                       ContentTemplate="{TemplateBinding ContentTemplate}" />
                 </Border>
             </ControlTemplate>
         </Setter>
+        <Style Selector="^.picker">
+            <Setter Property="Width" Value="NaN" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="^.picker /template/ Border#PART_Surface">
+            <Setter Property="Padding" Value="0" />
+        </Style>
     </ControlTheme>
 </ResourceDictionary>

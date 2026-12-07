@@ -19,59 +19,71 @@
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Border x:Name="PART_Container"
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{TemplateBinding CornerRadius}">
-                    <Border.Transitions>
-                        <Transitions>
-                            <transitions:SpringBrushTransition Property="Background" Style="Effects" Speed="Fast" />
-                            <transitions:SpringBrushTransition Property="BorderBrush" Style="Effects" Speed="Fast" />
-                        </Transitions>
-                    </Border.Transitions>
-                    <Grid ColumnDefinitions="Auto,Auto,Auto,Auto" Margin="{TemplateBinding Padding}">
-                        <ContentPresenter x:Name="PART_LeadingContent"
-                                          Grid.Column="0"
-                                          Content="{TemplateBinding LeadingContent}"
-                                          IsVisible="{TemplateBinding LeadingContent, Converter={x:Static ObjectConverters.IsNotNull}}"
-                                          VerticalAlignment="Center" />
-                        <primitives:IconPresenter x:Name="PART_SelectedIcon"
-                                                  Grid.Column="0"
-                                                  Width="{StaticResource MdCompChipIconSize}"
-                                                  Height="{StaticResource MdCompChipIconSize}"
-                                                  Value="{markup:Token MdImplMenuCheckIcon}"
-                                                  Foreground="{markup:Token MdCompChipIconBrush}"
-                                                  IsVisible="False"
-                                                  IsHitTestVisible="False" />
-                        <ContentPresenter x:Name="PART_Label"
-                                          Grid.Column="1"
-                                          Margin="{markup:DynamicThickness MdCompChipIconGap 0}"
-                                          Content="{TemplateBinding Content}"
-                                          ContentTemplate="{TemplateBinding ContentTemplate}"
-                                          Foreground="{TemplateBinding Foreground}"
-                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                          RecognizesAccessKey="True"
-                                          TextWrapping="NoWrap" />
-                        <ContentPresenter x:Name="PART_TrailingContent"
-                                          Grid.Column="2"
-                                          Content="{TemplateBinding TrailingContent}"
-                                          IsVisible="{TemplateBinding TrailingContent, Converter={x:Static ObjectConverters.IsNotNull}}"
-                                          VerticalAlignment="Center" />
-                    </Grid>
-                </Border>
+                <Grid Background="Transparent">
+                    <Border x:Name="PART_Container"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                        <Border.Transitions>
+                            <Transitions>
+                                <transitions:SpringBrushTransition Property="Background" Style="Effects" Speed="Fast" />
+                                <transitions:SpringBrushTransition Property="BorderBrush" Style="Effects" Speed="Fast" />
+                            </Transitions>
+                        </Border.Transitions>
+                        <Grid ColumnDefinitions="Auto,Auto,Auto" Margin="{TemplateBinding Padding}">
+                            <ContentPresenter x:Name="PART_LeadingContent"
+                                              Grid.Column="0"
+                                              Content="{TemplateBinding LeadingContent}"
+                                              IsVisible="{TemplateBinding LeadingContent, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                              VerticalAlignment="Center" />
+                            <primitives:IconPresenter x:Name="PART_SelectedIcon"
+                                                      Grid.Column="0"
+                                                      Width="{StaticResource MdCompChipIconSize}"
+                                                      Height="{StaticResource MdCompChipIconSize}"
+                                                      Value="{markup:Token MdImplMenuCheckIcon}"
+                                                      Foreground="{markup:Token MdCompChipIconBrush}"
+                                                      IsVisible="False"
+                                                      IsHitTestVisible="False" />
+                            <ContentPresenter x:Name="PART_Label"
+                                              Grid.Column="1"
+                                              Margin="{markup:DynamicThickness MdCompChipIconGap 0}"
+                                              Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              Foreground="{TemplateBinding Foreground}"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              RecognizesAccessKey="True"
+                                              TextWrapping="NoWrap" />
+                            <ContentPresenter x:Name="PART_TrailingContent"
+                                              Grid.Column="2"
+                                              Content="{TemplateBinding TrailingContent}"
+                                              IsVisible="{TemplateBinding TrailingContent, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                              VerticalAlignment="Center" />
+                            <primitives:InkRipple Grid.ColumnSpan="3"
+                                                  CornerRadius="{TemplateBinding CornerRadius}" />
+                        </Grid>
+                    </Border>
+                </Grid>
             </ControlTemplate>
         </Setter>
-        <Style Selector="^:selected">
-            <Setter Property="Background" Value="{Binding SelectedBackground, RelativeSource={RelativeSource Self}}" />
+        <Style Selector="^.android">
+            <Setter Property="MinHeight" Value="48" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+        <Style Selector="^.android /template/ Border#PART_Container">
+            <Setter Property="Height" Value="{StaticResource MdCompChipHeight}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="^.selected">
+            <Setter Property="Background" Value="{CompiledBinding SelectedBackground, RelativeSource={RelativeSource Self}, DataType=controls:ChipBase}" />
             <Setter Property="BorderBrush" Value="Transparent" />
             <Setter Property="Foreground" Value="{markup:Token MdCompChipSelectedLabelBrush}" />
         </Style>
-        <Style Selector="^:selected /template/ primitives|IconPresenter#PART_SelectedIcon">
+        <Style Selector="^.selected /template/ primitives|IconPresenter#PART_SelectedIcon">
             <Setter Property="IsVisible" Value="True" />
         </Style>
-        <Style Selector="^:selected /template/ ContentPresenter#PART_LeadingContent">
+        <Style Selector="^.selected /template/ ContentPresenter#PART_LeadingContent">
             <Setter Property="IsVisible" Value="False" />
         </Style>
         <Style Selector="^:pointerover:not(:disabled) /template/ Border#PART_Container">

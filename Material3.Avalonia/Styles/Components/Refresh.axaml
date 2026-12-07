@@ -5,22 +5,21 @@
                     xmlns:primitives="clr-namespace:Material3.Avalonia.Controls.Primitives"
                     xmlns:symbols="clr-namespace:Material3.Avalonia.Symbols">
     <ControlTheme x:Key="{x:Type controls:RefreshContainer}" TargetType="controls:RefreshContainer">
-        <Setter Property="RefreshThreshold" Value="{StaticResource MdCompRefreshThreshold}" />
         <Setter Property="IndicatorBrush" Value="{markup:Token MdCompRefreshIndicatorBrush}" />
         <Setter Property="Background" Value="{markup:Token MdCompRefreshContainerBrush}" />
         <Setter Property="ClipToBounds" Value="True" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Grid RowDefinitions="Auto,*" Background="{TemplateBinding Background}">
-                    <controls:RefreshVisualizer Grid.Row="0"
+                    <controls:RefreshVisualizer Grid.Row="0" ZIndex="1" IsHitTestVisible="False"
                                                 Height="{TemplateBinding PullDistance}"
                                                 PullProgress="{Binding PullDistance, RelativeSource={RelativeSource TemplatedParent}}"
                                                 IsRefreshing="{TemplateBinding IsRefreshing}"
                                                 IsPulling="{TemplateBinding IsPulling}"
                                                 IndicatorBrush="{TemplateBinding IndicatorBrush}"
-                                                IsVisible="False">
+                                                IsVisible="{TemplateBinding IsPulling}">
                         <Border Height="{StaticResource MdCompRefreshIndicatorSize}"
-                                VerticalAlignment="Center"
+                                VerticalAlignment="{OnPlatform Default=Center, Android=Bottom}"
                                 HorizontalAlignment="Center"
                                 Background="{markup:Token MdSysSurfaceContainerHighBrush}"
                                 CornerRadius="20"
@@ -29,17 +28,19 @@
                                 <primitives:IconPresenter x:Name="PART_PullIcon"
                                                           Value="{symbols:Symbol ArrowDownward}"
                                                           Size="20"
+                                                          IsVisible="{Binding !IsRefreshing, RelativeSource={RelativeSource TemplatedParent}}"
                                                           Foreground="{TemplateBinding IndicatorBrush}"
                                                           HorizontalAlignment="Center"
                                                           VerticalAlignment="Center" />
                                 <controls:LoadingIndicator x:Name="PART_RefreshSpinner"
                                                            Width="20" Height="20"
                                                            Foreground="{TemplateBinding IndicatorBrush}"
-                                                           IsVisible="False" />
+                                                           IsVisible="{TemplateBinding IsRefreshing}" />
                             </Grid>
                         </Border>
                     </controls:RefreshVisualizer>
-                    <ContentPresenter Grid.Row="1"
+                    <ContentPresenter Grid.Row="{OnPlatform Default=1, Android=0}"
+                                      Grid.RowSpan="{OnPlatform Default=1, Android=2}"
                                       Content="{TemplateBinding Content}"
                                       ContentTemplate="{TemplateBinding ContentTemplate}"
                                       HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -51,17 +52,5 @@
 
     <ControlTheme x:Key="{x:Type controls:RefreshVisualizer}" TargetType="controls:RefreshVisualizer">
         <Setter Property="MinHeight" Value="0" />
-        <Style Selector="^:pulling">
-            <Setter Property="IsVisible" Value="True" />
-        </Style>
-        <Style Selector="^:refreshing">
-            <Setter Property="IsVisible" Value="True" />
-        </Style>
-        <Style Selector="^:refreshing /template/ controls|LoadingIndicator#PART_RefreshSpinner">
-            <Setter Property="IsVisible" Value="True" />
-        </Style>
-        <Style Selector="^:refreshing /template/ primitives|IconPresenter#PART_PullIcon">
-            <Setter Property="IsVisible" Value="False" />
-        </Style>
     </ControlTheme>
 </ResourceDictionary>

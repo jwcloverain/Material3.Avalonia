@@ -5,18 +5,28 @@
     <ControlTheme x:Key="{x:Type controls:M3Dialog}" TargetType="controls:M3Dialog">
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Stretch" />
-        <Setter Property="IsVisible" Value="True" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Grid>
                     <Button x:Name="PART_Backdrop"
                             HorizontalAlignment="Stretch"
                             VerticalAlignment="Stretch"
+                            Height="NaN"
                             Background="{markup:Token MdCompDialogScrimBrush}"
                             Opacity="0.32"
                             BorderThickness="0"
-                            Focusable="False" />
-                    <Border MinWidth="{StaticResource MdCompDialogMinimumWidth}"
+                            Focusable="False">
+                        <Button.Theme>
+                            <ControlTheme TargetType="Button">
+                                <Setter Property="Template">
+                                    <ControlTemplate>
+                                        <Border Background="{TemplateBinding Background}" />
+                                    </ControlTemplate>
+                                </Setter>
+                            </ControlTheme>
+                        </Button.Theme>
+                    </Button>
+                    <Border x:Name="PART_Surface" MinWidth="{StaticResource MdCompDialogMinimumWidth}"
                             MaxWidth="{StaticResource MdCompDialogMaximumWidth}"
                             MinHeight="{StaticResource MdCompDialogMinimumHeight}"
                             Margin="24"
@@ -53,22 +63,22 @@
                                 <Button x:Name="PART_SecondaryButton"
                                         Content="{TemplateBinding SecondaryButtonText}"
                                         Command="{TemplateBinding SecondaryCommand}"
-                                        Classes="tonal" />
+                                        Classes="text" />
                                 <Button x:Name="PART_PrimaryButton"
                                         Content="{TemplateBinding PrimaryButtonText}"
                                         Command="{TemplateBinding PrimaryCommand}"
-                                        Classes="filled" />
+                                        Classes="text" />
                             </StackPanel>
                         </Grid>
                     </Border>
                 </Grid>
             </ControlTemplate>
         </Setter>
-        <Style Selector="^:closed">
-            <Setter Property="IsVisible" Value="False" />
-        </Style>
-        <Style Selector="^:open">
-            <Setter Property="IsVisible" Value="True" />
+        <Style Selector="^.picker /template/ Border#PART_Surface">
+            <Setter Property="Margin" Value="16" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MaxWidth" Value="360" />
         </Style>
         <Style Selector="^:not(.has-title) /template/ TextBlock#PART_Title">
             <Setter Property="IsVisible" Value="False" />

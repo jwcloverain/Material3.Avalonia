@@ -48,6 +48,14 @@ public abstract class ChipBase : Button
         IsSelectedProperty.Changed.AddClassHandler<ChipBase>((chip, args) =>
             chip.Classes.Set("selected", args.GetNewValue<bool>()));
     }
+
+    protected ChipBase()
+    {
+        if (OperatingSystem.IsAndroid())
+            Classes.Add("android");
+    }
+
+    protected override Type StyleKeyOverride => GetType();
 }
 
 /// <summary>An action chip with an optional leading icon.</summary>
@@ -65,7 +73,7 @@ public sealed class FilterChip : ChipBase
 {
     protected override void OnClick()
     {
-        IsSelected = !IsSelected;
+        SetCurrentValue(IsSelectedProperty, !IsSelected);
         base.OnClick();
     }
 }

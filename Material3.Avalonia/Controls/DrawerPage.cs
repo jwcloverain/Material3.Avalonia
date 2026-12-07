@@ -4,7 +4,9 @@ using Avalonia.Controls.Templates;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
+using Avalonia.Input;
 using Avalonia.Media;
+using Material3.Avalonia.Controls.Primitives;
 
 namespace Material3.Avalonia.Controls;
 
@@ -15,6 +17,10 @@ public class M3DrawerPage : ContentControl
 {
     public static readonly StyledProperty<bool> IsCompactProperty =
         AvaloniaProperty.Register<M3DrawerPage, bool>(nameof(IsCompact));
+    public static readonly StyledProperty<bool> IsModalProperty =
+        AvaloniaProperty.Register<M3DrawerPage, bool>(nameof(IsModal), OperatingSystem.IsAndroid());
+    public static readonly StyledProperty<bool> IsDrawerOpenProperty =
+        AvaloniaProperty.Register<M3DrawerPage, bool>(nameof(IsDrawerOpen));
     public static readonly StyledProperty<double> DrawerLengthProperty =
         AvaloniaProperty.Register<M3DrawerPage, double>(nameof(DrawerLength), 360);
     public static readonly StyledProperty<double> CompactDrawerLengthProperty =
@@ -50,6 +56,10 @@ public class M3DrawerPage : ContentControl
 
     private ContentPresenter? _drawerPresenter;
     private Button? _compactPaneToggle;
+    private Button? _openButton;
+    private Button? _scrim;
+    private readonly ModalDismissal _dismissal;
+    private readonly TranslateTransform _drawerTranslation = new();
 
     public double DrawerLength { get => GetValue(DrawerLengthProperty); set => SetValue(DrawerLengthProperty, value); }
     public double CompactDrawerLength { get => GetValue(CompactDrawerLengthProperty); set => SetValue(CompactDrawerLengthProperty, value); }
@@ -68,26 +78,93 @@ public class M3DrawerPage : ContentControl
     public IBrush? DrawerFooterBackground { get => GetValue(DrawerFooterBackgroundProperty); set => SetValue(DrawerFooterBackgroundProperty, value); }
     public IBrush? DrawerFooterForeground { get => GetValue(DrawerFooterForegroundProperty); set => SetValue(DrawerFooterForegroundProperty, value); }
     public bool IsCompact { get => GetValue(IsCompactProperty); set => SetValue(IsCompactProperty, value); }
+    /// <summary>Gets or sets whether the drawer overlays the page and blocks interaction behind it.</summary>
+    public bool IsModal { get => GetValue(IsModalProperty); set => SetValue(IsModalProperty, value); }
+    /// <summary>Gets or sets whether the modal drawer is open.</summary>
+    public bool IsDrawerOpen { get => GetValue(IsDrawerOpenProperty); set => SetValue(IsDrawerOpenProperty, value); }
+
+    public M3DrawerPage()
+    {
+        _dismissal = new ModalDismissal(this, CloseDrawer);
+        SizeChanged += (_, _) => UpdateDrawerWidth();
+        GestureRecognizers.Add(new DirectionalDragGestureRecognizer(
+            (delta, _) => Math.Abs(delta.X) > Math.Abs(delta.Y) &&
+                          (IsDrawerOpen ? delta.X < 0 : delta.X > 0),
+            (delta, _) =>
+            {
+                if (Math.Abs(delta.X) >= Math.Min(72, DrawerLength / 2))
+                    SetCurrentValue(IsDrawerOpenProperty, delta.X > 0);
+                ResetDrawerTranslation();
+            },
+            e => IsModal && IsEffectivelyEnabled && e.Pointer.Type == PointerType.Touch &&
+                 (IsDrawerOpen || e.GetPosition(this).X <= 24),
+            delta =>
+            {
+                if (IsDrawerOpen)
+                    _drawerTranslation.X = Math.Min(0, delta.X);
+            },
+            ResetDrawerTranslation));
+        UpdateDrawerState();
+    }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         if (_compactPaneToggle is not null)
             _compactPaneToggle.Click -= OnCompactPaneToggleClick;
+        if (_openButton is not null)
+            _openButton.Click -= OnOpenClick;
+        if (_scrim is not null)
+            _scrim.Click -= OnScrimClick;
         base.OnApplyTemplate(e);
         _drawerPresenter = e.NameScope.Find<ContentPresenter>("PART_DrawerPresenter");
         _compactPaneToggle = e.NameScope.Find<Button>("PART_CompactPaneToggle");
+        _openButton = e.NameScope.Find<Button>("PART_OpenDrawer");
+        _scrim = e.NameScope.Find<Button>("PART_Scrim");
         if (_compactPaneToggle is not null)
             _compactPaneToggle.Click += OnCompactPaneToggleClick;
+        if (_openButton is not null)
+            _openButton.Click += OnOpenClick;
+        if (_scrim is not null)
+            _scrim.Click += OnScrimClick;
+        if (_drawerPresenter is not null && IsModal)
+            _drawerPresenter.RenderTransform = _drawerTranslation;
+        UpdateDrawerState();
+    }
+
+    private void OnCompactPaneToggleClick(object? sender, RoutedEventArgs e)
+    {
+        if (IsModal)
+            CloseDrawer();
+        else
+            SetCurrentValue(IsCompactProperty, !IsCompact);
+    }
+
+    private void OnOpenClick(object? sender, RoutedEventArgs e) => SetCurrentValue(IsDrawerOpenProperty, true);
+    private void OnScrimClick(object? sender, RoutedEventArgs e) => CloseDrawer();
+    private void CloseDrawer() => SetCurrentValue(IsDrawerOpenProperty, false);
+
+    private void UpdateDrawerState()
+    {
+        var modalOpen = IsModal && IsDrawerOpen;
+        Classes.Set("modal", IsModal);
+        Classes.Set("drawer-open", modalOpen);
+        _dismissal.SetActive(modalOpen);
+        if (_drawerPresenter is not null)
+            _drawerPresenter.RenderTransform = IsModal ? _drawerTranslation : null;
+        ResetDrawerTranslation();
         UpdateDrawerWidth();
     }
 
-    private void OnCompactPaneToggleClick(object? sender, RoutedEventArgs e) =>
-        SetCurrentValue(IsCompactProperty, !IsCompact);
+    private void ResetDrawerTranslation() => _drawerTranslation.X = 0;
 
     private void UpdateDrawerWidth()
     {
         if (_drawerPresenter is not null)
-            _drawerPresenter.Width = IsCompact ? CompactDrawerLength : DrawerLength;
+        {
+            _drawerPresenter.Width = IsModal
+                ? Math.Min(DrawerLength, Bounds.Width > 0 ? Math.Max(0, Bounds.Width - 56) : DrawerLength)
+                : IsCompact ? CompactDrawerLength : DrawerLength;
+        }
     }
 
     static M3DrawerPage()
@@ -95,5 +172,7 @@ public class M3DrawerPage : ContentControl
         IsCompactProperty.Changed.AddClassHandler<M3DrawerPage>((page, _) => page.UpdateDrawerWidth());
         DrawerLengthProperty.Changed.AddClassHandler<M3DrawerPage>((page, _) => page.UpdateDrawerWidth());
         CompactDrawerLengthProperty.Changed.AddClassHandler<M3DrawerPage>((page, _) => page.UpdateDrawerWidth());
+        IsModalProperty.Changed.AddClassHandler<M3DrawerPage>((page, _) => page.UpdateDrawerState());
+        IsDrawerOpenProperty.Changed.AddClassHandler<M3DrawerPage>((page, _) => page.UpdateDrawerState());
     }
 }

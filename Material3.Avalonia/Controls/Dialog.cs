@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
+using Material3.Avalonia.Controls.Primitives;
 
 namespace Material3.Avalonia.Controls;
 
@@ -40,6 +41,7 @@ public sealed class M3Dialog : ContentControl
     private Button? _backdrop;
     private Button? _primaryButton;
     private Button? _secondaryButton;
+    private readonly ModalDismissal _dismissal;
 
     public event EventHandler<RoutedEventArgs>? PrimaryAction;
     public event EventHandler<RoutedEventArgs>? SecondaryAction;
@@ -57,8 +59,9 @@ public sealed class M3Dialog : ContentControl
     {
         IsOpenProperty.Changed.AddClassHandler<M3Dialog>((dialog, args) =>
         {
-            dialog.Classes.Set("open", args.GetNewValue<bool>());
-            dialog.Classes.Set("closed", !args.GetNewValue<bool>());
+            var isOpen = args.GetNewValue<bool>();
+            dialog.SetCurrentValue(IsVisibleProperty, isOpen);
+            dialog._dismissal.SetActive(isOpen);
         });
         PrimaryButtonTextProperty.Changed.AddClassHandler<M3Dialog>((dialog, args) =>
             dialog.Classes.Set("has-primary-action", !string.IsNullOrWhiteSpace(args.GetNewValue<string?>())));
@@ -72,7 +75,8 @@ public sealed class M3Dialog : ContentControl
 
     public M3Dialog()
     {
-        Classes.Add("closed");
+        _dismissal = new ModalDismissal(this, Close);
+        SetCurrentValue(IsVisibleProperty, IsOpen);
         Classes.Set("has-title", !string.IsNullOrWhiteSpace(Title));
         Classes.Set("has-supporting-text", !string.IsNullOrWhiteSpace(SupportingText));
         Classes.Set("has-primary-action", !string.IsNullOrWhiteSpace(PrimaryButtonText));
@@ -94,20 +98,24 @@ public sealed class M3Dialog : ContentControl
     private void OnBackdropClick(object? sender, RoutedEventArgs e)
     {
         if (CloseOnBackdropClick)
-            IsOpen = false;
+            Close();
     }
 
     private void OnPrimaryClick(object? sender, RoutedEventArgs e)
     {
-        PrimaryAction?.Invoke(this, e);
-        IsOpen = false;
+        var action = new RoutedEventArgs(e.RoutedEvent, this);
+        PrimaryAction?.Invoke(this, action);
+        if (!action.Handled)
+            Close();
     }
 
     private void OnSecondaryClick(object? sender, RoutedEventArgs e)
     {
         SecondaryAction?.Invoke(this, e);
-        IsOpen = false;
+        Close();
     }
+
+    private void Close() => SetCurrentValue(IsOpenProperty, false);
 
     private void DetachTemplateHandlers()
     {

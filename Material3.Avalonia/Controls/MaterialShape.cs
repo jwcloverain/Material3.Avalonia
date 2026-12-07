@@ -110,8 +110,14 @@ public sealed class MaterialShape : Control
     }
 
     private Geometry? _cachedGeometry;
-    private Size _cachedSize;
-    private MaterialShapeKind _cachedKind;
+    private (Rect Rect, MaterialShapeKind Kind, Stretch Stretch) _geometryKey;
+    private Pen? _strokePen;
+
+    static MaterialShape()
+    {
+        AffectsRender<MaterialShape>(KindProperty, FillProperty, StrokeProperty, StrokeThicknessProperty,
+            StretchProperty, InsetProperty, StrokeJoinProperty);
+    }
 
     public override void Render(DrawingContext ctx)
     {
@@ -120,18 +126,22 @@ public sealed class MaterialShape : Control
         var rect = new Rect(Bounds.Size).Deflate(Inset);
         if (rect.Width <= 0 || rect.Height <= 0) return;
 
-        if (_cachedGeometry is null || _cachedSize != rect.Size || _cachedKind != Kind)
+        var key = (Rect: rect, Kind, Stretch);
+        if (_cachedGeometry is null || _geometryKey != key)
         {
-            var unit = ShapesEngine.GetShape(Kind);
-            _cachedGeometry = ShapesEngine.BuildGeometry(unit, rect, Stretch);
-            _cachedSize = rect.Size;
-            _cachedKind = Kind;
+            _cachedGeometry = ShapesEngine.BuildGeometry(ShapesEngine.GetShape(key.Kind), key.Rect, key.Stretch);
+            _geometryKey = key;
         }
-        
-        var pen  = StrokeThickness > 0 && Stroke is not null
-                   ? new Pen(Stroke, StrokeThickness) { LineJoin = StrokeJoin }
-                   : null;
 
-        ctx.DrawGeometry(Fill, pen, _cachedGeometry);
+        var stroke = Stroke;
+        var thickness = StrokeThickness;
+        var join = StrokeJoin;
+        if (stroke is null || !(thickness > 0))
+            _strokePen = null;
+        else if (_strokePen is null || !ReferenceEquals(_strokePen.Brush, stroke) ||
+                 _strokePen.Thickness != thickness || _strokePen.LineJoin != join)
+            _strokePen = new Pen(stroke, thickness) { LineJoin = join };
+
+        ctx.DrawGeometry(Fill, _strokePen, _cachedGeometry);
     }
 }

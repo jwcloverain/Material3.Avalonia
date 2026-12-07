@@ -36,7 +36,7 @@ public class M3ListBox : SelectingItemsControl
     public M3ListBox()
     {
         AddHandler(InputElement.PointerPressedEvent, OnContainerPointerPressed, RoutingStrategies.Bubble);
-        AddHandler(InputElement.KeyDownEvent, OnListKeyDown, RoutingStrategies.Bubble);
+        AddHandler(InputElement.KeyDownEvent, OnListKeyDown, RoutingStrategies.Tunnel);
     }
 
     protected override Type StyleKeyOverride => typeof(M3ListBox);
@@ -72,6 +72,10 @@ public class M3ListBox : SelectingItemsControl
 
     private void OnListKeyDown(object? sender, KeyEventArgs e)
     {
+        // Navigation belongs to the list when focus is on one of its rows, not inside a row's content.
+        if (e.Source != this && (e.Source is not M3ListBoxItem item || IndexFromContainer(item) < 0))
+            return;
+
         var count = ItemCount;
         if (count == 0)
             return;
@@ -86,17 +90,18 @@ public class M3ListBox : SelectingItemsControl
         if (nextIndex < 0)
             return;
         SetCurrentValue(SelectedIndexProperty, nextIndex);
-        SetCurrentValue(SelectedItemProperty, Items[nextIndex]);
-        ContainerFromIndex(nextIndex)?.Focus();
+        ScrollIntoView(nextIndex);
+        ContainerFromIndex(nextIndex)?.Focus(NavigationMethod.Directional);
         e.Handled = true;
     }
 
     private void UpdateSelectedContainer()
     {
-        for (var index = 0; index < ItemCount; index++)
+        var selected = SelectedIndex >= 0 ? ContainerFromIndex(SelectedIndex) : null;
+        foreach (var control in GetRealizedContainers())
         {
-            if (ContainerFromIndex(index) is M3ListBoxItem container)
-                container.Classes.Set("selected", index == SelectedIndex);
+            if (control is M3ListBoxItem container)
+                container.Classes.Set("selected", ReferenceEquals(container, selected));
         }
     }
 }

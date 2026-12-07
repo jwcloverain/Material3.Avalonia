@@ -7,6 +7,7 @@ using Avalonia.Logging;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using Avalonia.Utilities;
 using Material3.Avalonia.Controls.Icons;
 using Material3.Avalonia.Motion;
 using Material3.Avalonia.Motion.Internal;
@@ -16,7 +17,7 @@ using Material3.Avalonia.Symbols.Internal;
 namespace Material3.Avalonia.Controls.Primitives;
 
 /// <summary>Presents a Material Symbol, vector, image, or control in a consistent icon field.</summary>
-public class IconPresenter : Control
+public class IconPresenter : Control, IWeakEventSubscriber<AvaloniaPropertyChangedEventArgs>
 {
     /// <summary>Identifies the Value property.</summary>
     public static readonly StyledProperty<object?> ValueProperty =
@@ -343,7 +344,7 @@ public class IconPresenter : Control
                     break;
                 case GeometryIconSource source:
                     _geometrySource = source;
-                    source.PropertyChanged += GeometrySourceChanged;
+                    WeakEvents.AvaloniaPropertyChanged.Subscribe(source, this);
                     UpdateGeometrySource();
                     break;
                 case Geometry geometry:
@@ -416,7 +417,8 @@ public class IconPresenter : Control
             ?.Log(this, "Icon could not be rendered: {Error}", error.Message);
     }
 
-    private void GeometrySourceChanged(object? sender, AvaloniaPropertyChangedEventArgs args) => UpdateGeometrySource();
+    void IWeakEventSubscriber<AvaloniaPropertyChangedEventArgs>.OnEvent(
+        object? sender, WeakEvent ev, AvaloniaPropertyChangedEventArgs args) => UpdateGeometrySource();
 
     private void UpdateGeometrySource()
     {
@@ -459,7 +461,8 @@ public class IconPresenter : Control
         _ownedImage = null;
         _image = null;
         _geometry = null;
-        if (_geometrySource is not null) _geometrySource.PropertyChanged -= GeometrySourceChanged;
+        if (_geometrySource is not null)
+            WeakEvents.AvaloniaPropertyChanged.Unsubscribe(_geometrySource, this);
         _geometrySource = null;
         if (_child is not null)
         {
@@ -478,7 +481,8 @@ public class IconPresenter : Control
         _framePending = false;
         _frameGeneration++;
         _elapsed.Stop();
-        FinishFill();
+        _filling = false;
+        _fillElapsed.Stop();
         _scale = 1;
         ReleaseSource();
         _displayedValue = null;

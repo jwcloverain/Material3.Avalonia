@@ -31,6 +31,17 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      - name: Set up Java for Android
+        uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: '21'
+
+      - name: Set up the Android SDK and workload
+        run: |
+          sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+          dotnet workload restore Material3.Avalonia/Material3.Avalonia.csproj
+
       - name: Resolve package version
         shell: bash
         run: |

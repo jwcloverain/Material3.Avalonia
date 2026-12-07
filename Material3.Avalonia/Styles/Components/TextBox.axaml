@@ -1482,6 +1482,12 @@
 
 
 
+        <Style Selector="^.m3-search-input /template/ Border#PART_FilledContainer,
+                         ^.m3-search-input /template/ primitives|TextFieldIndicatorLine#PART_FilledIndicator,
+                         ^.m3-search-input /template/ primitives|StateLayer#PART_FilledStateLayer">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
         <!-- Classes -->
 
         <!-- Variant -->

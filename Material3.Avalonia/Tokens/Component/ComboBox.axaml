@@ -4,8 +4,8 @@
     <x:Double x:Key="MdCompExposedDropdownMenuContainerHeight">56</x:Double>
     <x:Double x:Key="MdCompExposedDropdownMenuMinimumWidth">112</x:Double>
     <x:Double x:Key="MdCompExposedDropdownMenuMaximumHeight">320</x:Double>
-    <x:Double x:Key="MdCompExposedDropdownMenuOutlineWidth">1</x:Double>
-    <x:Double x:Key="MdCompExposedDropdownMenuFocusOutlineWidth">2</x:Double>
+    <Thickness x:Key="MdCompExposedDropdownMenuOutlineWidth">1</Thickness>
+    <Thickness x:Key="MdCompExposedDropdownMenuFocusOutlineWidth">2</Thickness>
     <tokens:TokenAlias x:Key="MdCompExposedDropdownMenuContainerBrush" ResourceKey="MdSysSurfaceContainerHighestBrush" />
     <tokens:TokenAlias x:Key="MdCompExposedDropdownMenuOutlineBrush" ResourceKey="MdSysOnSurfaceVariantBrush" />
     <tokens:TokenAlias x:Key="MdCompExposedDropdownMenuFocusOutlineBrush" ResourceKey="MdSysPrimaryBrush" />

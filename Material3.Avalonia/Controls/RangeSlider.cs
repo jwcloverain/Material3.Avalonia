@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
+using Material3.Avalonia.Controls.Primitives;
 
 namespace Material3.Avalonia.Controls;
 
@@ -37,7 +38,7 @@ public sealed class RangeSlider : Control
 
     private const double TrackThickness = 4;
     private const double ThumbRadius = 10;
-    private const double TrackInset = ThumbRadius;
+    private static double TrackInset => OperatingSystem.IsAndroid() ? 2 : ThumbRadius;
 
     private bool _dragging;
     private bool _draggingLower;
@@ -87,8 +88,10 @@ public sealed class RangeSlider : Control
         var horizontal = Orientation == Orientation.Horizontal;
         var length = Math.Max(0, (horizontal ? Bounds.Width : Bounds.Height) - TrackInset * 2);
         var start = TrackInset;
-        var lowerPosition = start + GetFraction(LowerValue) * length;
-        var upperPosition = start + GetFraction(UpperValue) * length;
+        var lowerPosition = ValueToPosition(LowerValue);
+        var upperPosition = ValueToPosition(UpperValue);
+        var activeStart = Math.Min(lowerPosition, upperPosition);
+        var activeEnd = Math.Max(lowerPosition, upperPosition);
         var cross = (horizontal ? Bounds.Height : Bounds.Width) / 2;
         var trackBrush = TrackBrush;
         var activeBrush = ActiveTrackBrush;
@@ -97,12 +100,31 @@ public sealed class RangeSlider : Control
         if (trackBrush is null || activeBrush is null || thumbBrush is null)
             return;
 
+        if (OperatingSystem.IsAndroid())
+        {
+            var lowerPressed = _dragging && _draggingLower;
+            var upperPressed = _dragging && !_draggingLower;
+            var startPressed = lowerPosition <= upperPosition ? lowerPressed : upperPressed;
+            var endPressed = lowerPosition <= upperPosition ? upperPressed : lowerPressed;
+            var startGap = AndroidSliderTrack.ThumbGap + (startPressed ? 1 : 2);
+            var endGap = AndroidSliderTrack.ThumbGap + (endPressed ? 1 : 2);
+            AndroidSliderTrack.DrawSegment(context, trackBrush, start, activeStart - startGap,
+                cross, horizontal, roundedStart: true, roundedEnd: false);
+            AndroidSliderTrack.DrawSegment(context, activeBrush, activeStart + startGap, activeEnd - endGap,
+                cross, horizontal, roundedStart: false, roundedEnd: false);
+            AndroidSliderTrack.DrawSegment(context, trackBrush, activeEnd + endGap, start + length,
+                cross, horizontal, roundedStart: false, roundedEnd: true);
+            AndroidSliderTrack.DrawThumb(context, thumbBrush, lowerPosition, cross, horizontal, lowerPressed);
+            AndroidSliderTrack.DrawThumb(context, thumbBrush, upperPosition, cross, horizontal, upperPressed);
+            return;
+        }
+
         if (horizontal)
         {
             context.DrawRectangle(trackBrush, null,
                 new Rect(start, cross - TrackThickness / 2, length, TrackThickness), TrackThickness / 2, TrackThickness / 2);
             context.DrawRectangle(activeBrush, null,
-                new Rect(lowerPosition, cross - TrackThickness / 2, upperPosition - lowerPosition, TrackThickness), TrackThickness / 2, TrackThickness / 2);
+                new Rect(activeStart, cross - TrackThickness / 2, activeEnd - activeStart, TrackThickness), TrackThickness / 2, TrackThickness / 2);
             DrawThumb(context, thumbBrush, new Point(lowerPosition, cross));
             DrawThumb(context, thumbBrush, new Point(upperPosition, cross));
         }
@@ -111,7 +133,7 @@ public sealed class RangeSlider : Control
             context.DrawRectangle(trackBrush, null,
                 new Rect(cross - TrackThickness / 2, start, TrackThickness, length), TrackThickness / 2, TrackThickness / 2);
             context.DrawRectangle(activeBrush, null,
-                new Rect(cross - TrackThickness / 2, lowerPosition, TrackThickness, upperPosition - lowerPosition), TrackThickness / 2, TrackThickness / 2);
+                new Rect(cross - TrackThickness / 2, activeStart, TrackThickness, activeEnd - activeStart), TrackThickness / 2, TrackThickness / 2);
             DrawThumb(context, thumbBrush, new Point(cross, lowerPosition));
             DrawThumb(context, thumbBrush, new Point(cross, upperPosition));
         }

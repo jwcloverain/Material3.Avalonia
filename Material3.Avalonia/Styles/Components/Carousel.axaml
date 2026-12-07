@@ -10,7 +10,7 @@
         <Setter Property="ClipToBounds" Value="True" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Grid RowDefinitions="*,48" ClipToBounds="True">
+                <Grid RowDefinitions="*,48" Background="{TemplateBinding Background}" ClipToBounds="True">
                     <Grid Grid.Row="0" ColumnDefinitions="48,*,48">
                         <Button x:Name="PART_Previous" Grid.Column="0" Content="‹"
                                 Background="Transparent" BorderThickness="0" />

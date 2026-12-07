@@ -17,7 +17,8 @@ public sealed class TextFieldHeightAnimator : Decorator
     private bool _isAnimating;
     private bool _isFrameRequested;
     private bool _hasAnimationStart;
-    private ulong _animationGeneration;
+    private ulong _attachmentGeneration;
+    private Action<TimeSpan>? _animationFrame;
     private TimeSpan _animationStart;
     private double _startHeight;
     private double _targetHeight;
@@ -48,12 +49,17 @@ public sealed class TextFieldHeightAnimator : Decorator
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         CancelAnimation();
+        _hasHeight = false;
+        _isFrameRequested = false;
+        _animationFrame = null;
+        _attachmentGeneration++;
+        InvalidateMeasure();
         base.OnDetachedFromVisualTree(e);
     }
 
     private void UpdateTargetHeight(double targetHeight)
     {
-        if (!_hasHeight || MotionSettings.ReduceMotion || _animatedHeight <= NumericEpsilon)
+        if (!_hasHeight || !IsEffectivelyVisible || MotionSettings.ReduceMotion || _animatedHeight <= NumericEpsilon)
         {
             SetHeightImmediately(targetHeight);
             return;
@@ -62,14 +68,10 @@ public sealed class TextFieldHeightAnimator : Decorator
         if (AreClose(targetHeight, _targetHeight))
             return;
 
-        var wasAnimating = _isAnimating;
         _startHeight = _animatedHeight;
         _targetHeight = targetHeight;
         _hasAnimationStart = false;
         _isAnimating = true;
-
-        if (!wasAnimating)
-            _animationGeneration++;
 
         RequestAnimationFrame();
     }
@@ -77,13 +79,10 @@ public sealed class TextFieldHeightAnimator : Decorator
     private void SetHeightImmediately(double height)
     {
         _hasHeight = true;
-        _isAnimating = false;
-        _isFrameRequested = false;
-        _hasAnimationStart = false;
+        CancelAnimation();
         _startHeight = height;
         _targetHeight = height;
         _animatedHeight = height;
-        _animationGeneration++;
     }
 
     private void RequestAnimationFrame()
@@ -100,18 +99,26 @@ public sealed class TextFieldHeightAnimator : Decorator
         }
 
         _isFrameRequested = true;
-        var generation = _animationGeneration;
-        topLevel.RequestAnimationFrame(timestamp => OnAnimationFrame(timestamp, generation));
+        if (_animationFrame is null)
+        {
+            var generation = _attachmentGeneration;
+            _animationFrame = timestamp =>
+            {
+                if (generation == _attachmentGeneration)
+                    OnAnimationFrame(timestamp);
+            };
+        }
+        topLevel.RequestAnimationFrame(_animationFrame);
     }
 
-    private void OnAnimationFrame(TimeSpan timestamp, ulong generation)
+    private void OnAnimationFrame(TimeSpan timestamp)
     {
         _isFrameRequested = false;
 
-        if (!_isAnimating || generation != _animationGeneration)
+        if (!_isAnimating)
             return;
 
-        if (MotionSettings.ReduceMotion)
+        if (!IsEffectivelyVisible || MotionSettings.ReduceMotion)
         {
             SetHeightImmediately(_targetHeight);
             InvalidateMeasure();
@@ -144,9 +151,7 @@ public sealed class TextFieldHeightAnimator : Decorator
     private void CancelAnimation()
     {
         _isAnimating = false;
-        _isFrameRequested = false;
         _hasAnimationStart = false;
-        _animationGeneration++;
     }
 
     private static double CoerceTargetHeight(double desiredHeight, double availableHeight)

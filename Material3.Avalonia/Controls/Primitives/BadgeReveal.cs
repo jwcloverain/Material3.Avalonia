@@ -21,6 +21,9 @@ internal sealed class BadgeReveal : Decorator
         { Property = RenderedWidthProperty, Style = MotionStyle.Spatial, Speed = MotionSpeed.Fast, Damping = 1 };
 
     private double _targetWidth = double.NaN;
+    private RectangleGeometry? _wipeClip;
+    private StreamGeometry? _contentClip;
+    private (Rect Rect, CornerRadius Corners) _contentClipKey;
 
     public double RenderedWidth
     {
@@ -121,6 +124,13 @@ internal sealed class BadgeReveal : Decorator
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
+        if (change.Property == ChildProperty)
+        {
+            if (_contentClip is not null && change.GetOldValue<Control?>() is { } oldChild &&
+                ReferenceEquals(oldChild.Clip, _contentClip))
+                oldChild.Clip = null;
+            UpdateClip();
+        }
         if (change.Property == IsLargeProperty)
             _targetWidth = double.NaN;
         if (change.Property == ProgressProperty || change.Property == BoundsProperty ||
@@ -170,16 +180,38 @@ internal sealed class BadgeReveal : Decorator
 
     private void UpdateClip()
     {
-        // Reveal the complete capsule through a straight edge without reshaping its corners.
-        Clip = IsLarge
-            ? new RectangleGeometry(new Rect(0, 0,
-                SurfaceRect.Width * Math.Clamp(Progress, 0, 1), SurfaceRect.Height))
-            : null;
-        if (Child is null)
+        var child = Child;
+        if (!IsLarge)
+        {
+            if (_wipeClip is not null && ReferenceEquals(Clip, _wipeClip))
+                Clip = null;
+            if (_contentClip is not null && child is not null && ReferenceEquals(child.Clip, _contentClip))
+                child.Clip = null;
+            _wipeClip = null;
+            _contentClip = null;
             return;
-        Child.Clip = IsLarge
-            ? Geometry(SurfaceRect.Translate(-Child.Bounds.Position), CornerRadius)
-            : null;
+        }
+
+        // Reveal the complete capsule through a straight edge without reshaping its corners.
+        var surface = SurfaceRect;
+        _wipeClip ??= new RectangleGeometry();
+        _wipeClip.Rect = new Rect(0, 0, surface.Width * Math.Clamp(Progress, 0, 1), surface.Height);
+        if (!ReferenceEquals(Clip, _wipeClip))
+            Clip = _wipeClip;
+        if (child is null)
+        {
+            _contentClip = null;
+            return;
+        }
+
+        var key = (Rect: surface.Translate(-child.Bounds.Position), Corners: CornerRadius);
+        if (_contentClip is null || key != _contentClipKey)
+        {
+            _contentClip = Geometry(key.Rect, key.Corners);
+            _contentClipKey = key;
+        }
+        if (!ReferenceEquals(child.Clip, _contentClip))
+            child.Clip = _contentClip;
     }
 
     public override void Render(DrawingContext context)

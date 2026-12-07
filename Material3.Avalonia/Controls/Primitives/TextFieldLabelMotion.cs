@@ -40,8 +40,7 @@ public sealed class TextFieldLabelMotion : Control
         AvaloniaProperty.Register<TextFieldLabelMotion, double>(nameof(Progress));
 
     private Control? _activeMinimizedLabel;
-    private ScaleTransform? _scaleTransform;
-    private TranslateTransform? _translateTransform;
+    private MatrixTransform? _labelTransform;
 
     private double _restScale = 1d;
     private double _restTranslateX;
@@ -126,17 +125,14 @@ public sealed class TextFieldLabelMotion : Control
 
         EnsureActiveMinimizedLabel(minimized);
 
-        if (expanded is null || minimized is null || _scaleTransform is null || _translateTransform is null)
+        if (expanded is null || minimized is null || _labelTransform is null)
         {
             ApplyProgress();
             return;
         }
 
         // Measure endpoints without feeding our current render transform back into TranslatePoint.
-        _scaleTransform.ScaleX = 1d;
-        _scaleTransform.ScaleY = 1d;
-        _translateTransform.X = 0d;
-        _translateTransform.Y = 0d;
+        _labelTransform.Matrix = Matrix.Identity;
 
         var expandedOrigin = expanded.TranslatePoint(default, this);
         var minimizedOrigin = minimized.TranslatePoint(default, this);
@@ -181,26 +177,13 @@ public sealed class TextFieldLabelMotion : Control
         }
 
         _activeMinimizedLabel = minimized;
-        _scaleTransform = null;
-        _translateTransform = null;
 
         if (minimized is null)
             return;
 
-        var scale = new ScaleTransform();
-        var translate = new TranslateTransform();
-        var transforms = new TransformGroup();
-
-        // Declared order: scale first, then translate. With a top-left origin this gives us
-        // the same transform model as Material Web's floating-label transition.
-        transforms.Children.Add(scale);
-        transforms.Children.Add(translate);
-
+        _labelTransform ??= new MatrixTransform();
         minimized.RenderTransformOrigin = RelativePoint.TopLeft;
-        minimized.RenderTransform = transforms;
-
-        _scaleTransform = scale;
-        _translateTransform = translate;
+        minimized.RenderTransform = _labelTransform;
     }
 
     private void ApplyProgress()
@@ -208,16 +191,15 @@ public sealed class TextFieldLabelMotion : Control
         var expanded = ExpandedLabel;
         var active = _activeMinimizedLabel;
 
-        if (expanded is null || active is null || _scaleTransform is null || _translateTransform is null)
+        if (expanded is null || active is null || _labelTransform is null)
             return;
 
         // Keep spring overshoot for spatial motion. Do not clamp Progress here.
         var p = double.IsFinite(Progress) ? Progress : 0d;
 
-        _scaleTransform.ScaleX = Lerp(_restScale, 1d, p);
-        _scaleTransform.ScaleY = Lerp(_restScale, 1d, p);
-        _translateTransform.X = _restTranslateX * (1d - p);
-        _translateTransform.Y = _restTranslateY * (1d - p);
+        var scale = Lerp(_restScale, 1d, p);
+        _labelTransform.Matrix = new Matrix(scale, 0d, 0d, scale,
+            _restTranslateX * (1d - p), _restTranslateY * (1d - p));
 
         // As in Material Web, render only one label during movement for crisp glyphs.
         // During the reverse spring the minimized label stays active through any overshoot;

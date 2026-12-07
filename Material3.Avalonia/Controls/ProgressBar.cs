@@ -1,8 +1,8 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Material3.Avalonia.Controls.Primitives;
 
 namespace Material3.Avalonia.Controls;
 
@@ -30,7 +30,7 @@ public sealed class M3LinearProgress : Control
     public static readonly StyledProperty<IBrush?> IndicatorBrushProperty =
         AvaloniaProperty.Register<M3LinearProgress, IBrush?>(nameof(IndicatorBrush));
 
-    private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(16) };
+    private IndicatorAnimationClock? _animationClock;
     private double _phase;
 
     public double Minimum { get => GetValue(MinimumProperty); set => SetValue(MinimumProperty, value); }
@@ -60,13 +60,8 @@ public sealed class M3LinearProgress : Control
         MinWidth = 160;
         MinHeight = 4;
         Classes.Add("horizontal");
-        _timer.Tick += (_, _) =>
-        {
-            _phase = (_phase + 0.012) % 1;
-            InvalidateVisual();
-        };
         AttachedToVisualTree += (_, _) => UpdateAnimation();
-        DetachedFromVisualTree += (_, _) => _timer.Stop();
+        DetachedFromVisualTree += (_, _) => StopAnimation();
     }
 
     protected override Size MeasureOverride(Size availableSize) => Orientation == Orientation.Horizontal
@@ -99,9 +94,32 @@ public sealed class M3LinearProgress : Control
 
     private void UpdateAnimation()
     {
-        if (IsIndeterminate && IsVisible && VisualRoot is not null)
-            _timer.Start();
-        else
-            _timer.Stop();
+        if (!IsIndeterminate || !IsVisible || VisualRoot is null)
+        {
+            StopAnimation();
+            return;
+        }
+
+        if (_animationClock is not null)
+            return;
+        _animationClock = IndicatorAnimationClock.For(Dispatcher);
+        _animationClock.Subscribe(OnAnimationTick);
+    }
+
+    private void StopAnimation()
+    {
+        if (_animationClock is not { } clock)
+            return;
+        _animationClock = null;
+        clock.Unsubscribe(OnAnimationTick);
+    }
+
+    private void OnAnimationTick(object? sender, EventArgs e)
+    {
+        if (!IsEffectivelyVisible)
+            return;
+
+        _phase = (_phase + 0.012) % 1;
+        InvalidateVisual();
     }
 }

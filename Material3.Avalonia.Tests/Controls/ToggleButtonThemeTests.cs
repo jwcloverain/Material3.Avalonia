@@ -504,11 +504,15 @@ public sealed class ToggleButtonThemeTests
             var ripple = button.GetVisualDescendants().OfType<InkRipple>().Single();
             var keyboardPress = typeof(InkRipple).GetField("_keyboardPress",
                 System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+            global::Avalonia.Rendering.Composition.ElementComposition.GetElementChildVisual(ripple).Should().BeNull();
 
             window.KeyPress(Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null);
             Dispatcher.UIThread.RunJobs();
 
             keyboardPress.GetValue(ripple).Should().BeNull();
+            global::Avalonia.Rendering.Composition.ElementComposition.GetElementChildVisual(ripple).Should().NotBeNull();
+            window.Content = null;
+            global::Avalonia.Rendering.Composition.ElementComposition.GetElementChildVisual(ripple).Should().BeNull();
         }
         finally
         {

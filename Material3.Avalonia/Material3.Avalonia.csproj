@@ -1,7 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFrameworks>net10.0;net10.0-android36.0</TargetFrameworks>
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24</SupportedOSPlatformVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <LangVersion>latest</LangVersion>
@@ -18,7 +19,7 @@
 
         <PackageId>Material3.Avalonia</PackageId>
         <Authors>klorman</Authors>
-        <Description>A modern Material Design 3 theme library for Avalonia applications</Description>
+        <Description>A Material Design 3 theme and control library for Avalonia, including desktop and Android applications</Description>
         <PackageTags>avalonia;material;ui;ux;xaml;theme</PackageTags>
         <PackageLicenseFile>LICENSE</PackageLicenseFile>
         <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -38,6 +39,10 @@
         <PackageReference Include="Avalonia.HarfBuzz" Version="12.2.1" />
         <PackageReference Include="Bdziam.DynamicColor" Version="0.0.11"/>
         <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.100" PrivateAssets="All" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-android36.0'">
+        <Using Remove="Android.App;Android.Widget;Android.OS.Bundle" />
     </ItemGroup>
 
     <ItemGroup>
@@ -61,7 +66,7 @@
               Pack="true" PackagePath="tools/net10.0/" Visible="false" />
     </ItemGroup>
 
-    <Target Name="Material3PackBuildTaskRuntimes">
+    <Target Name="Material3PackBuildTaskRuntimes" Condition="'$(TargetFramework)' == 'net10.0'">
         <ItemGroup>
             <_Material3TaskNative Include="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net10.0/runtimes/**/*" />
             <TfmSpecificPackageFile Include="@(_Material3TaskNative)"

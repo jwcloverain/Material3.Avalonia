@@ -32,8 +32,10 @@
                                 IsVisible="False" />
                         <Button x:Name="PART_DismissButton"
                                 Grid.Column="2"
-                                MinWidth="40"
-                                MinHeight="40"
+                                MinWidth="{OnPlatform Default=40, Android=48}"
+                                MinHeight="{OnPlatform Default=40, Android=48}"
+                                IsVisible="{TemplateBinding ShowDismissButton}"
+                                AutomationProperties.Name="Dismiss"
                                 Background="Transparent"
                                 BorderThickness="0"
                                 ToolTip.Tip="Dismiss">

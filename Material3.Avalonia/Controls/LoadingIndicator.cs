@@ -1,8 +1,8 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Material3.Avalonia.Controls.Primitives;
 
 namespace Material3.Avalonia.Controls;
 
@@ -12,7 +12,7 @@ public sealed class LoadingIndicator : Control
     public static readonly StyledProperty<IBrush?> ForegroundProperty =
         AvaloniaProperty.Register<LoadingIndicator, IBrush?>(nameof(Foreground), Brushes.Black);
 
-    private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(80) };
+    private IndicatorAnimationClock? _animationClock;
     private int _frame;
 
     public IBrush? Foreground { get => GetValue(ForegroundProperty); set => SetValue(ForegroundProperty, value); }
@@ -25,13 +25,8 @@ public sealed class LoadingIndicator : Control
 
     public LoadingIndicator()
     {
-        _timer.Tick += (_, _) =>
-        {
-            _frame = (_frame + 1) % 12;
-            InvalidateVisual();
-        };
         AttachedToVisualTree += (_, _) => UpdateAnimation();
-        DetachedFromVisualTree += (_, _) => _timer.Stop();
+        DetachedFromVisualTree += (_, _) => StopAnimation();
     }
 
     public override void Render(DrawingContext context)
@@ -53,7 +48,32 @@ public sealed class LoadingIndicator : Control
 
     private void UpdateAnimation()
     {
-        if (IsVisible && VisualRoot is not null) _timer.Start();
-        else _timer.Stop();
+        if (!IsVisible || VisualRoot is null)
+        {
+            StopAnimation();
+            return;
+        }
+
+        if (_animationClock is not null)
+            return;
+        _animationClock = IndicatorAnimationClock.For(Dispatcher);
+        _animationClock.Subscribe(OnAnimationTick, loading: true);
+    }
+
+    private void StopAnimation()
+    {
+        if (_animationClock is not { } clock)
+            return;
+        _animationClock = null;
+        clock.Unsubscribe(OnAnimationTick, loading: true);
+    }
+
+    private void OnAnimationTick(object? sender, EventArgs e)
+    {
+        if (!IsEffectivelyVisible)
+            return;
+
+        _frame = (_frame + 1) % 12;
+        InvalidateVisual();
     }
 }

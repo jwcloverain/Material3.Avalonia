@@ -4,8 +4,8 @@
     <x:Double x:Key="MdCompSearchContainerHeight">56</x:Double>
     <x:Double x:Key="MdCompSearchMinimumWidth">180</x:Double>
     <x:Double x:Key="MdCompSearchMaximumSuggestionHeight">320</x:Double>
-    <x:Double x:Key="MdCompSearchOutlineWidth">1</x:Double>
-    <x:Double x:Key="MdCompSearchFocusOutlineWidth">2</x:Double>
+    <Thickness x:Key="MdCompSearchOutlineWidth">1</Thickness>
+    <Thickness x:Key="MdCompSearchFocusOutlineWidth">2</Thickness>
     <tokens:TokenAlias x:Key="MdCompSearchContainerBrush" ResourceKey="MdSysSurfaceContainerHighBrush" />
     <tokens:TokenAlias x:Key="MdCompSearchOutlineBrush" ResourceKey="MdSysOutlineVariantBrush" />
     <tokens:TokenAlias x:Key="MdCompSearchFocusOutlineBrush" ResourceKey="MdSysPrimaryBrush" />

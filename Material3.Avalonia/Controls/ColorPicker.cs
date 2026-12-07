@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
+using Avalonia.Media.Immutable;
 
 namespace Material3.Avalonia.Controls;
 
@@ -93,24 +94,42 @@ public class M3ColorPreviewer : Control
 {
     public static readonly StyledProperty<Color> ColorProperty = AvaloniaProperty.Register<M3ColorPreviewer, Color>(nameof(Color), Colors.Blue);
     public Color Color { get => GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
+    private ImmutableSolidColorBrush? _previewBrush;
 
     static M3ColorPreviewer() => AffectsRender<M3ColorPreviewer>(ColorProperty);
 
     public override void Render(global::Avalonia.Media.DrawingContext context)
     {
         base.Render(context);
-        context.FillRectangle(new SolidColorBrush(Color), new Rect(Bounds.Size), 12f);
+        var color = Color;
+        if (_previewBrush?.Color != color)
+            _previewBrush = new ImmutableSolidColorBrush(color);
+        context.FillRectangle(_previewBrush, new Rect(Bounds.Size), 12f);
     }
 }
 
 public class M3ColorSpectrum : Control
 {
+    private static readonly IImmutableBrush SaturationGradient = new LinearGradientBrush
+    {
+        StartPoint = new RelativePoint(0, 0.5, RelativeUnit.Relative),
+        EndPoint = new RelativePoint(1, 0.5, RelativeUnit.Relative),
+        GradientStops = [new GradientStop(Colors.White, 0), new GradientStop(Colors.Transparent, 1)]
+    }.ToImmutable();
+
+    private static readonly IImmutableBrush ValueGradient = new LinearGradientBrush
+    {
+        StartPoint = new RelativePoint(0.5, 0, RelativeUnit.Relative),
+        EndPoint = new RelativePoint(0.5, 1, RelativeUnit.Relative),
+        GradientStops = [new GradientStop(Colors.Transparent, 0), new GradientStop(Colors.Black, 1)]
+    }.ToImmutable();
+
     public static readonly StyledProperty<Color> ColorProperty = AvaloniaProperty.Register<M3ColorSpectrum, Color>(nameof(Color), Colors.Blue);
     public static readonly StyledProperty<double> HueProperty = AvaloniaProperty.Register<M3ColorSpectrum, double>(nameof(Hue));
     public Color Color { get => GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
     public double Hue { get => GetValue(HueProperty); set => SetValue(HueProperty, value); }
     public event EventHandler<Color>? ColorChanged;
-    private bool _pointerDown;
+    private ImmutableSolidColorBrush? _hueBrush;
 
     static M3ColorSpectrum() => AffectsRender<M3ColorSpectrum>(ColorProperty, HueProperty);
 
@@ -118,19 +137,12 @@ public class M3ColorSpectrum : Control
     {
         base.Render(context);
         var bounds = new Rect(Bounds.Size);
-        context.FillRectangle(new SolidColorBrush(FromHsv(Hue, 1, 1)), bounds, 8);
-        context.FillRectangle(new LinearGradientBrush
-        {
-            StartPoint = new RelativePoint(0, 0.5, RelativeUnit.Relative),
-            EndPoint = new RelativePoint(1, 0.5, RelativeUnit.Relative),
-            GradientStops = [new GradientStop(Colors.White, 0), new GradientStop(Colors.Transparent, 1)]
-        }, bounds, 8);
-        context.FillRectangle(new LinearGradientBrush
-        {
-            StartPoint = new RelativePoint(0.5, 0, RelativeUnit.Relative),
-            EndPoint = new RelativePoint(0.5, 1, RelativeUnit.Relative),
-            GradientStops = [new GradientStop(Colors.Transparent, 0), new GradientStop(Colors.Black, 1)]
-        }, bounds, 8);
+        var hueColor = FromHsv(Hue, 1, 1);
+        if (_hueBrush?.Color != hueColor)
+            _hueBrush = new ImmutableSolidColorBrush(hueColor);
+        context.FillRectangle(_hueBrush, bounds, 8);
+        context.FillRectangle(SaturationGradient, bounds, 8);
+        context.FillRectangle(ValueGradient, bounds, 8);
         var red = Color.R / 255d;
         var green = Color.G / 255d;
         var blue = Color.B / 255d;
@@ -138,28 +150,27 @@ public class M3ColorSpectrum : Control
         var minimum = Math.Min(red, Math.Min(green, blue));
         var saturation = maximum == 0 ? 0 : (maximum - minimum) / maximum;
         var marker = new Point(saturation * Bounds.Width, (1 - maximum) * Bounds.Height);
-        context.DrawEllipse(null, new Pen(Brushes.White, 2), marker, 8, 8);
-        context.DrawEllipse(null, new Pen(Brushes.Black, 1), marker, 8, 8);
+        ColorPickerMarker.Draw(context, marker, null);
     }
 
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
-        _pointerDown = e.GetCurrentPoint(this).Properties.IsLeftButtonPressed;
-        if (_pointerDown) { e.Pointer.Capture(this); UpdateColor(e.GetPosition(this)); }
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+        e.Pointer.Capture(this);
+        UpdateColor(e.GetPosition(this));
     }
 
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
-        if (_pointerDown) UpdateColor(e.GetPosition(this));
+        if (e.Pointer.Captured == this) UpdateColor(e.GetPosition(this));
     }
 
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
-        _pointerDown = false;
-        e.Pointer.Capture(null);
+        if (e.Pointer.Captured == this) e.Pointer.Capture(null);
     }
 
     private void UpdateColor(Point point)
@@ -187,6 +198,19 @@ public class M3ColorSpectrum : Control
 
 public class M3ColorSlider : Control
 {
+    private static readonly IImmutableBrush HueGradient = new LinearGradientBrush
+    {
+        StartPoint = new RelativePoint(0, 0.5, RelativeUnit.Relative),
+        EndPoint = new RelativePoint(1, 0.5, RelativeUnit.Relative),
+        GradientStops =
+        [
+            new GradientStop(Colors.Red, 0), new GradientStop(Colors.Yellow, 1d / 6),
+            new GradientStop(Colors.Lime, 2d / 6), new GradientStop(Colors.Cyan, 3d / 6),
+            new GradientStop(Colors.Blue, 4d / 6), new GradientStop(Colors.Magenta, 5d / 6),
+            new GradientStop(Colors.Red, 1)
+        ]
+    }.ToImmutable();
+
     public static readonly StyledProperty<double> ValueProperty = AvaloniaProperty.Register<M3ColorSlider, double>(nameof(Value));
     public double Value { get => GetValue(ValueProperty); set => SetValue(ValueProperty, value); }
     public event EventHandler<double>? ValueChanged;
@@ -201,21 +225,9 @@ public class M3ColorSlider : Control
     public override void Render(global::Avalonia.Media.DrawingContext context)
     {
         base.Render(context);
-        context.FillRectangle(new LinearGradientBrush
-        {
-            StartPoint = new RelativePoint(0, 0.5, RelativeUnit.Relative),
-            EndPoint = new RelativePoint(1, 0.5, RelativeUnit.Relative),
-            GradientStops =
-            [
-                new GradientStop(Colors.Red, 0), new GradientStop(Colors.Yellow, 1d / 6),
-                new GradientStop(Colors.Lime, 2d / 6), new GradientStop(Colors.Cyan, 3d / 6),
-                new GradientStop(Colors.Blue, 4d / 6), new GradientStop(Colors.Magenta, 5d / 6),
-                new GradientStop(Colors.Red, 1)
-            ]
-        }, new Rect(Bounds.Size), (float)(Bounds.Height / 2));
+        context.FillRectangle(HueGradient, new Rect(Bounds.Size), (float)(Bounds.Height / 2));
         var markerX = Math.Clamp(Value / 360, 0, 1) * Bounds.Width;
-        context.DrawEllipse(Brushes.White, new Pen(Brushes.White, 2), new Point(markerX, Bounds.Height / 2), 8, 8);
-        context.DrawEllipse(null, new Pen(Brushes.Black, 1), new Point(markerX, Bounds.Height / 2), 8, 8);
+        ColorPickerMarker.Draw(context, new Point(markerX, Bounds.Height / 2), Brushes.White);
     }
 
     protected override void OnPointerPressed(PointerPressedEventArgs e)
@@ -232,8 +244,26 @@ public class M3ColorSlider : Control
         if (e.Pointer.Captured == this) UpdateValue(e.GetPosition(this));
     }
 
+    protected override void OnPointerReleased(PointerReleasedEventArgs e)
+    {
+        base.OnPointerReleased(e);
+        if (e.Pointer.Captured == this) e.Pointer.Capture(null);
+    }
+
     private void UpdateValue(Point point) => SetCurrentValue(ValueProperty,
         Math.Clamp(point.X / Math.Max(1, Bounds.Width), 0, 1) * 360);
+}
+
+internal static class ColorPickerMarker
+{
+    private static readonly ImmutablePen LightOutline = new(Brushes.White, 2);
+    private static readonly ImmutablePen DarkOutline = new(Brushes.Black);
+
+    internal static void Draw(DrawingContext context, Point position, IBrush? fill)
+    {
+        context.DrawEllipse(fill, LightOutline, position, 8, 8);
+        context.DrawEllipse(null, DarkOutline, position, 8, 8);
+    }
 }
 
 public class ColorPicker : M3ColorPicker { }

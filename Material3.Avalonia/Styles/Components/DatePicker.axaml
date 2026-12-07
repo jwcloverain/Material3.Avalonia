@@ -26,9 +26,13 @@
                             Padding="12,0"
                             VerticalContentAlignment="Center">
                         <Button.Flyout>
-                            <Flyout Placement="BottomEdgeAlignedLeft">
-                                <controls:M3Calendar x:Name="PART_Calendar" />
-                            </Flyout>
+                            <OnPlatform x:TypeArguments="FlyoutBase" Android="{x:Null}">
+                                <OnPlatform.Default>
+                                    <Flyout Placement="BottomEdgeAlignedLeft">
+                                        <controls:M3Calendar x:Name="PART_Calendar" />
+                                    </Flyout>
+                                </OnPlatform.Default>
+                            </OnPlatform>
                         </Button.Flyout>
                     </Button>
                 </Border>

@@ -39,13 +39,26 @@
             <ControlTemplate>
                 <Grid>
                     <Button x:Name="PART_Scrim" Background="#52000000" BorderThickness="0"
-                            IsVisible="False" />
-                    <Border Background="{TemplateBinding Background}" CornerRadius="28,28,0,0" Padding="16"
+                            HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Focusable="False"
+                            IsVisible="{TemplateBinding IsModal}">
+                        <Button.Template>
+                            <ControlTemplate>
+                                <Border Background="{TemplateBinding Background}" />
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <Border Background="{TemplateBinding Background}" CornerRadius="28,28,0,0"
+                            Padding="{OnPlatform Default='16', Android='0'}"
+                            MaxWidth="{OnPlatform Default=Infinity, Android=640}"
                             MaxHeight="{TemplateBinding MaximumHeight}"
                             VerticalAlignment="Bottom">
-                        <Grid RowDefinitions="24,*" RowSpacing="12">
-                            <Border Width="32" Height="4" CornerRadius="2"
-                                    Background="{markup:Token MdSysOutlineVariantBrush}" HorizontalAlignment="Center" />
+                        <Grid RowDefinitions="{OnPlatform Default='24,*', Android='48,*'}"
+                              RowSpacing="{OnPlatform Default=12, Android=0}">
+                            <Border x:Name="PART_DragHandle" Background="Transparent">
+                                <Border Width="32" Height="4" CornerRadius="2"
+                                        Background="{OnPlatform Default={markup:Token MdSysOutlineVariantBrush}, Android={markup:Token MdSysOnSurfaceVariantBrush}}"
+                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
                             <ContentPresenter Grid.Row="1" Content="{TemplateBinding Content}"
                                               ContentTemplate="{TemplateBinding ContentTemplate}" />
                         </Grid>
@@ -54,9 +67,6 @@
             </ControlTemplate>
         </Setter>
         <Style Selector="^:not(.open)"><Setter Property="IsVisible" Value="False" /></Style>
-        <Style Selector="^.modal-open /template/ Button#PART_Scrim">
-            <Setter Property="IsVisible" Value="True" />
-        </Style>
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type controls:M3TimePicker}" TargetType="controls:M3TimePicker">
@@ -74,6 +84,14 @@
                 </StackPanel>
             </ControlTemplate>
         </Setter>
+        <Style Selector="^.android">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Button x:Name="PART_Open" Classes="outlined"
+                            HorizontalAlignment="Stretch" MinHeight="56" />
+                </ControlTemplate>
+            </Setter>
+        </Style>
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type controls:M3ContentPage}" TargetType="controls:M3ContentPage">
@@ -189,7 +207,11 @@
         <Setter Property="Template">
             <ControlTemplate>
                 <ContentPresenter Content="{TemplateBinding Content}"
-                                  ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                  ContentTemplate="{TemplateBinding ContentTemplate}">
+                    <ContentPresenter.RenderTransform>
+                        <TranslateTransform X="{Binding SwipeOffset, RelativeSource={RelativeSource TemplatedParent}}" />
+                    </ContentPresenter.RenderTransform>
+                </ContentPresenter>
             </ControlTemplate>
         </Setter>
     </ControlTheme>

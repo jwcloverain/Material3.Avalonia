@@ -33,6 +33,15 @@ public class M3NavigationPage : ContentControl
         UpdateNavigationState();
         return true;
     }
+
+    /// <summary>Releases the navigation history while keeping the current page.</summary>
+    public void ClearBackStack()
+    {
+        _backStack.Clear();
+        _backStack.TrimExcess();
+        UpdateNavigationState();
+    }
+
     private void UpdateNavigationState() => PseudoClasses.Set(":can-go-back", CanGoBack);
 }
 
@@ -53,6 +62,7 @@ public class M3TransitioningContentControl : ContentControl
     }
 
     private ContentPresenter? _presenter;
+    private DispatcherOperation? _pendingFade;
 
     static M3TransitioningContentControl()
     {
@@ -61,6 +71,7 @@ public class M3TransitioningContentControl : ContentControl
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
+        CancelPendingFade();
         base.OnApplyTemplate(e);
         _presenter = e.NameScope.Find<ContentPresenter>("PART_Content");
         if (_presenter is not null && _presenter.Transitions is null)
@@ -77,21 +88,35 @@ public class M3TransitioningContentControl : ContentControl
         }
     }
 
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        CancelPendingFade();
+        base.OnDetachedFromVisualTree(e);
+    }
+
     private void AnimateContent()
     {
         var presenter = _presenter;
-        if (presenter is null || !IsTransitionEnabled || MotionSettings.ReduceMotion)
+        if (presenter is null || VisualRoot is null || !IsTransitionEnabled || MotionSettings.ReduceMotion)
         {
-            if (presenter is not null) presenter.Opacity = 1;
+            CancelPendingFade();
             return;
         }
 
         presenter.Opacity = 0;
-        Dispatcher.UIThread.Post(() =>
+        _pendingFade ??= Dispatcher.UIThread.InvokeAsync(() =>
         {
-            if (ReferenceEquals(presenter, _presenter))
-                presenter.Opacity = 1;
+            _pendingFade = null;
+            presenter.Opacity = 1;
         }, DispatcherPriority.Render);
+    }
+
+    private void CancelPendingFade()
+    {
+        _pendingFade?.Abort();
+        _pendingFade = null;
+        if (_presenter is not null)
+            _presenter.Opacity = 1;
     }
 }
 

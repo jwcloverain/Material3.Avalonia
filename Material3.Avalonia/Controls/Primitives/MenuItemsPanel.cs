@@ -179,7 +179,7 @@ internal sealed class MenuItemsPanel : VirtualizingStackPanel
         internal string? RadioGroup;
     }
 
-    private readonly List<SelectionState> _selection = [];
+    private readonly List<SelectionState?> _selection = [];
     private readonly Dictionary<MenuItem, SelectionState> _generatedChecks = new();
 
     protected override void OnItemsControlChanged(ItemsControl? oldValue)
@@ -193,7 +193,7 @@ internal sealed class MenuItemsPanel : VirtualizingStackPanel
         foreach (var item in _generatedChecks.Keys.ToArray()) UntrackCheck(item);
         base.OnItemsControlChanged(oldValue);
         _selection.Clear();
-        _selection.AddRange(Items.Select(_ => new SelectionState()));
+        _selection.AddRange(Enumerable.Repeat<SelectionState?>(null, Items.Count));
         TrackVisibility();
         if (ItemsControl is { } owner)
         {
@@ -209,7 +209,7 @@ internal sealed class MenuItemsPanel : VirtualizingStackPanel
         item.ApplyStyling();
         if (item.ToggleType == MenuItemToggleType.None ||
             BindingOperations.GetBindingExpressionBase(item, MenuItem.IsCheckedProperty) is not null) return;
-        var state = _selection[e.Index];
+        var state = _selection[e.Index] ??= new SelectionState();
         _generatedChecks[item] = state;
         if (state.Checked is { } value) item.SetCurrentValue(MenuItem.IsCheckedProperty, value);
         item.PropertyChanged += OnCheckChanged;
@@ -240,7 +240,7 @@ internal sealed class MenuItemsPanel : VirtualizingStackPanel
         state.RadioGroup = item.ToggleType == MenuItemToggleType.Radio ? item.GroupName ?? "" : null;
         if (!item.IsChecked || state.RadioGroup is null) return;
         foreach (var other in _selection)
-            if (other != state && other.RadioGroup == state.RadioGroup)
+            if (other is not null && other != state && other.RadioGroup == state.RadioGroup)
                 other.Checked = false;
         foreach (var other in _generatedChecks.ToArray())
             if (other.Key != item && other.Value.RadioGroup == state.RadioGroup && other.Key.IsChecked)
@@ -254,7 +254,7 @@ internal sealed class MenuItemsPanel : VirtualizingStackPanel
         {
             case NotifyCollectionChangedAction.Add:
                 _selection.InsertRange(e.NewStartingIndex,
-                    e.NewItems!.Cast<object?>().Select(_ => new SelectionState()));
+                    Enumerable.Repeat<SelectionState?>(null, e.NewItems!.Count));
                 break;
             case NotifyCollectionChangedAction.Remove:
                 _selection.RemoveRange(e.OldStartingIndex, e.OldItems!.Count);
@@ -262,7 +262,7 @@ internal sealed class MenuItemsPanel : VirtualizingStackPanel
             case NotifyCollectionChangedAction.Replace:
                 _selection.RemoveRange(e.OldStartingIndex, e.OldItems!.Count);
                 _selection.InsertRange(e.NewStartingIndex,
-                    e.NewItems!.Cast<object?>().Select(_ => new SelectionState()));
+                    Enumerable.Repeat<SelectionState?>(null, e.NewItems!.Count));
                 break;
             case NotifyCollectionChangedAction.Move:
                 var moved = _selection.GetRange(e.OldStartingIndex, e.OldItems!.Count);
@@ -271,7 +271,7 @@ internal sealed class MenuItemsPanel : VirtualizingStackPanel
                 break;
             default:
                 _selection.Clear();
-                _selection.AddRange(items.Select(_ => new SelectionState()));
+                _selection.AddRange(Enumerable.Repeat<SelectionState?>(null, items.Count));
                 break;
         }
 
@@ -592,6 +592,8 @@ internal sealed class MenuItemsPanel : VirtualizingStackPanel
         _resizing = false;
         _resizeProgress = 1;
         _resizeClock.Stop();
+        _fromSurfaces.Clear();
+        _fromRows.Clear();
         foreach (var row in _resizeRows.Values) row.Dispose();
         _resizeRows.Clear();
         foreach (var row in _newRows.Values) row.Dispose();

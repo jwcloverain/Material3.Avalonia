@@ -7,6 +7,7 @@ using Avalonia.Controls.Presenters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Material3.Avalonia.Controls.Primitives;
 
 namespace Material3.Avalonia.Controls;
 
@@ -27,12 +28,16 @@ public sealed class M3Carousel : TemplatedControl
     private Button? _previous;
     private Button? _next;
     private M3PipsPager? _pipsPager;
-    private Point? _pointerPressedAt;
 
     public IEnumerable? ItemsSource { get => GetValue(ItemsSourceProperty); set => SetValue(ItemsSourceProperty, value); }
     public IDataTemplate? ItemTemplate { get => GetValue(ItemTemplateProperty); set => SetValue(ItemTemplateProperty, value); }
     public int SelectedIndex { get => GetValue(SelectedIndexProperty); set => SetValue(SelectedIndexProperty, value); }
-    public int ItemCount => ItemsSource?.Cast<object?>().Count() ?? 0;
+    public int ItemCount => ItemsSource switch
+    {
+        ICollection items => items.Count,
+        IEnumerable source => source.Cast<object?>().Count(),
+        _ => 0
+    };
 
     public event EventHandler<M3CarouselSelectionChangedEventArgs>? SelectionChanged;
 
@@ -42,11 +47,22 @@ public sealed class M3Carousel : TemplatedControl
         ItemTemplateProperty.Changed.AddClassHandler<M3Carousel>((carousel, _) => carousel.UpdatePage());
         SelectedIndexProperty.Changed.AddClassHandler<M3Carousel>((carousel, args) =>
         {
-            carousel.CoerceSelectedIndex();
             carousel.UpdatePage();
             carousel.SelectionChanged?.Invoke(carousel,
                 new M3CarouselSelectionChangedEventArgs(args.GetOldValue<int>(), carousel.SelectedIndex));
         });
+    }
+
+    public M3Carousel()
+    {
+        GestureRecognizers.Add(new DirectionalDragGestureRecognizer(
+            (delta, _) => Math.Abs(delta.X) > Math.Abs(delta.Y),
+            (delta, _) =>
+            {
+                if (Math.Abs(delta.X) >= 48)
+                    MoveTo(SelectedIndex + (delta.X < 0 ? 1 : -1));
+            },
+            _ => ItemCount > 1 && IsEffectivelyEnabled));
     }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
@@ -54,6 +70,7 @@ public sealed class M3Carousel : TemplatedControl
         if (_previous is not null) _previous.Click -= OnPreviousClick;
         if (_next is not null) _next.Click -= OnNextClick;
         if (_pipsPager is not null) _pipsPager.SelectedIndexChanged -= OnPipsSelectedIndexChanged;
+        if (_content is not null) _content.Content = null;
         base.OnApplyTemplate(e);
         _content = e.NameScope.Find<ContentPresenter>("PART_Content");
         _previous = e.NameScope.Find<Button>("PART_Previous");
@@ -65,52 +82,35 @@ public sealed class M3Carousel : TemplatedControl
         UpdatePage();
     }
 
-    protected override void OnPointerPressed(PointerPressedEventArgs e)
-    {
-        base.OnPointerPressed(e);
-        _pointerPressedAt = e.GetPosition(this);
-    }
-
-    protected override void OnPointerReleased(PointerReleasedEventArgs e)
-    {
-        base.OnPointerReleased(e);
-        if (_pointerPressedAt is not { } origin)
-            return;
-        var delta = e.GetPosition(this).X - origin.X;
-        _pointerPressedAt = null;
-        if (Math.Abs(delta) >= 48)
-            MoveTo(SelectedIndex + (delta < 0 ? 1 : -1));
-    }
-
     private void OnPreviousClick(object? sender, RoutedEventArgs e) => MoveTo(SelectedIndex - 1);
     private void OnNextClick(object? sender, RoutedEventArgs e) => MoveTo(SelectedIndex + 1);
 
     private void MoveTo(int index)
     {
-        if (ItemCount > 0)
-            SetCurrentValue(SelectedIndexProperty, Math.Clamp(index, 0, ItemCount - 1));
-    }
-
-    private void CoerceSelectedIndex()
-    {
         var count = ItemCount;
-        var index = count == 0 ? -1 : Math.Clamp(SelectedIndex, 0, count - 1);
-        if (index != SelectedIndex)
-            SetCurrentValue(SelectedIndexProperty, index);
+        if (count > 0)
+            SetCurrentValue(SelectedIndexProperty, Math.Clamp(index, 0, count - 1));
     }
 
     private void UpdatePage()
     {
-        CoerceSelectedIndex();
+        var count = ItemCount;
+        var index = count == 0 ? -1 : Math.Clamp(SelectedIndex, 0, count - 1);
+        if (index != SelectedIndex)
+        {
+            SetCurrentValue(SelectedIndexProperty, index);
+            return;
+        }
         if (_content is null)
             return;
-        var item = SelectedIndex >= 0 ? ItemsSource?.Cast<object?>().ElementAtOrDefault(SelectedIndex) : null;
+        var item = index < 0 ? null : ItemsSource is IList list ? list[index] :
+            ItemsSource?.Cast<object?>().ElementAtOrDefault(index);
         _content.Content = item;
         _content.ContentTemplate = ItemTemplate;
         if (_pipsPager is not null)
         {
-            _pipsPager.SetCurrentValue(M3PipsPager.PageCountProperty, ItemCount);
-            _pipsPager.SetCurrentValue(M3PipsPager.SelectedIndexProperty, SelectedIndex);
+            _pipsPager.SetCurrentValue(M3PipsPager.PageCountProperty, count);
+            _pipsPager.SetCurrentValue(M3PipsPager.SelectedIndexProperty, index);
         }
     }
 

@@ -10,9 +10,10 @@
                     <Border Grid.Row="0"
                             BorderBrush="{markup:Token MdCompTabsDividerBrush}"
                             BorderThickness="0,0,0,1">
-                        <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                        <ScrollViewer HorizontalScrollBarVisibility="{OnPlatform Default=Auto, Android=Hidden}"
                                       VerticalScrollBarVisibility="Disabled">
-                            <StackPanel x:Name="PART_TabHost" Orientation="Horizontal" />
+                            <StackPanel x:Name="PART_TabHost" Orientation="Horizontal"
+                                        Margin="{OnPlatform Default='0', Android='52,0'}" />
                         </ScrollViewer>
                     </Border>
                     <ContentPresenter x:Name="PART_SelectedContent"

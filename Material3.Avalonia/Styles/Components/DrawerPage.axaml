@@ -1,7 +1,9 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="clr-namespace:Material3.Avalonia.Controls"
-                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup">
+                    xmlns:markup="clr-namespace:Material3.Avalonia.Markup"
+                    xmlns:primitives="clr-namespace:Material3.Avalonia.Controls.Primitives"
+                    xmlns:symbols="clr-namespace:Material3.Avalonia.Symbols">
     <ControlTheme x:Key="{x:Type controls:M3DrawerPage}" TargetType="controls:M3DrawerPage">
         <Setter Property="DrawerLength" Value="{StaticResource MdCompDrawerWidth}" />
         <Setter Property="CompactDrawerLength" Value="{StaticResource MdCompDrawerRailWidth}" />
@@ -21,6 +23,27 @@
                     <Border Name="PART_Backdrop"
                             Background="{TemplateBinding BackdropBrush}"
                             IsHitTestVisible="False" />
+                    <Button x:Name="PART_OpenDrawer" Classes="text"
+                            AutomationProperties.Name="Open navigation drawer"
+                            HorizontalAlignment="Left" VerticalAlignment="Top"
+                            MinWidth="48" MinHeight="48" IsVisible="False">
+                        <Button.Content>
+                            <primitives:IconPresenter Value="{symbols:Symbol Menu}" Size="24" />
+                        </Button.Content>
+                    </Button>
+                    <Button x:Name="PART_Scrim" Background="{TemplateBinding BackdropBrush}"
+                            Opacity="0.32" Focusable="False" IsVisible="False" Height="NaN"
+                            HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                        <Button.Theme>
+                            <ControlTheme TargetType="Button">
+                                <Setter Property="Template">
+                                    <ControlTemplate>
+                                        <Border Background="{TemplateBinding Background}" />
+                                    </ControlTemplate>
+                                </Setter>
+                            </ControlTheme>
+                        </Button.Theme>
+                    </Button>
                     <ContentPresenter Name="PART_DrawerPresenter"
                                       Width="{TemplateBinding DrawerLength}"
                                       HorizontalAlignment="Left"
@@ -30,7 +53,7 @@
                                 BoxShadow="0 1 3 0 #33000000">
                             <Grid RowDefinitions="Auto,*,Auto">
                                 <Grid Grid.Row="0" ColumnDefinitions="Auto,*">
-                                    <Button Name="PART_CompactPaneToggle"
+                                    <Button Name="PART_CompactPaneToggle" Classes="text"
                                             MinWidth="48"
                                             MinHeight="48"
                                             Background="Transparent"
@@ -61,6 +84,22 @@
                 </Grid>
             </ControlTemplate>
         </Setter>
+        <Style Selector="^.modal /template/ Border#PART_Backdrop">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^.modal:not(.drawer-open) /template/ ContentPresenter#PART_DrawerPresenter">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^.modal:not(.drawer-open) /template/ Button#PART_OpenDrawer">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^.drawer-open /template/ Button#PART_Scrim">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^.modal /template/ Button#PART_CompactPaneToggle">
+            <Setter Property="Content" Value="×" />
+            <Setter Property="AutomationProperties.Name" Value="Close navigation drawer" />
+        </Style>
         <Style Selector="^:disabled">
             <Setter Property="Opacity" Value="0.38" />
         </Style>

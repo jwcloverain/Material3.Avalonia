@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Input;
 using Avalonia.Media;
+using Material3.Avalonia.Controls.Primitives;
 
 namespace Material3.Avalonia.Controls;
 
@@ -51,7 +52,7 @@ public sealed class M3Slider : Control
 
     private const double TrackThickness = 4;
     private const double ThumbRadius = 10;
-    private const double TrackInset = 20;
+    private static double TrackInset => OperatingSystem.IsAndroid() ? 2 : 20;
     private bool _isDragging;
     private bool _isPointerOver;
 
@@ -113,6 +114,21 @@ public sealed class M3Slider : Control
         var crossPosition = (isHorizontal ? Bounds.Height : Bounds.Width) / 2;
         var startPosition = TrackInset;
         var endPosition = TrackInset + length;
+        if (OperatingSystem.IsAndroid())
+        {
+            var activeAtStart = isHorizontal != IsDirectionReversed;
+            var leftBrush = activeAtStart ? ActiveTrackBrush : TrackBrush;
+            var rightBrush = activeAtStart ? TrackBrush : ActiveTrackBrush;
+            var gap = AndroidSliderTrack.ThumbGap + (_isDragging ? 1 : 2);
+            AndroidSliderTrack.DrawSegment(context, leftBrush, startPosition, valuePosition - gap,
+                crossPosition, isHorizontal, roundedStart: true, roundedEnd: false);
+            AndroidSliderTrack.DrawSegment(context, rightBrush, valuePosition + gap, endPosition,
+                crossPosition, isHorizontal, roundedStart: false, roundedEnd: true);
+            DrawTicks(context, startPosition, endPosition, crossPosition, isHorizontal);
+            AndroidSliderTrack.DrawThumb(context, ThumbBrush, valuePosition, crossPosition, isHorizontal, _isDragging);
+            return;
+        }
+
         var thumbRadius = _isDragging ? 14 : _isPointerOver ? 12 : ThumbRadius;
 
         if (isHorizontal)

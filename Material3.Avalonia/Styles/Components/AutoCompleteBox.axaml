@@ -27,7 +27,7 @@
                 </Border>
             </ControlTemplate>
         </Setter>
-        <Style Selector="^:selected">
+        <Style Selector="^:selected, ^.selected">
             <Setter Property="Background" Value="{markup:Token MdCompExposedDropdownMenuSelectedBrush}" />
         </Style>
         <Style Selector="^:pointerover:not(:selected)">
@@ -62,10 +62,11 @@
                                                       VerticalAlignment="Center"
                                                       IsHitTestVisible="False" />
                             <TextBox Name="PART_TextBox"
+                                     Classes="m3-search-input"
                                      Grid.Column="1"
                                      MinHeight="{TemplateBinding MinHeight}"
-                                     Text="{Binding Text, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
                                      PlaceholderText="{TemplateBinding PlaceholderText}"
+                                     PlaceholderForeground="{TemplateBinding PlaceholderForeground}"
                                      Foreground="{TemplateBinding Foreground}"
                                      Background="Transparent"
                                      BorderThickness="0"
@@ -74,26 +75,19 @@
                         </Grid>
                     </Border>
                     <Popup Name="PART_Popup"
-                           IsOpen="{TemplateBinding IsDropDownOpen}"
                            PlacementTarget="{Binding $parent[AutoCompleteBox]}"
                            Placement="Bottom"
                            IsLightDismissEnabled="True">
-                        <Border MinWidth="{StaticResource MdCompSearchMinimumWidth}"
+                        <Border x:Name="PART_SuggestionSurface" MinWidth="{StaticResource MdCompSearchMinimumWidth}"
                                 MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                 Background="{markup:Token MdCompSearchSuggestionBrush}"
                                 CornerRadius="8"
                                 BoxShadow="0 3 8 0 #33000000">
-                            <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                                          VerticalScrollBarVisibility="Auto"
-                                          HorizontalScrollBarVisibility="Disabled">
-                                <controls:M3AutoCompleteSelectionAdapter Name="PART_SelectionAdapter"
-                                                                         ItemsSource="{TemplateBinding ItemsSource}"
-                                                                         SelectedItem="{Binding SelectedItem, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
-                                                                         ItemTemplate="{TemplateBinding ItemTemplate}"
-                                                                         ItemContainerTheme="{StaticResource MaterialSearchSuggestionItem}"
-                                                                         Background="Transparent"
-                                                                         BorderThickness="0" />
-                            </ScrollViewer>
+                            <controls:M3AutoCompleteSelectionAdapter Name="PART_SelectionAdapter"
+                                                                     ItemTemplate="{TemplateBinding ItemTemplate}"
+                                                                     ItemContainerTheme="{StaticResource MaterialSearchSuggestionItem}"
+                                                                     Background="Transparent"
+                                                                     BorderThickness="0" />
                         </Border>
                     </Popup>
                 </Grid>
@@ -102,6 +96,17 @@
         <Style Selector="^:focus-within /template/ Border#PART_Container">
             <Setter Property="BorderBrush" Value="{markup:Token MdCompSearchFocusOutlineBrush}" />
             <Setter Property="BorderThickness" Value="{StaticResource MdCompSearchFocusOutlineWidth}" />
+        </Style>
+        <Style Selector="^.android">
+            <Setter Property="MaxWidth" Value="720" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="^.android:focus-within /template/ Border#PART_Container">
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="^.android /template/ Border#PART_SuggestionSurface">
+            <Setter Property="CornerRadius" Value="24" />
+            <Setter Property="Padding" Value="0,8" />
         </Style>
         <Style Selector="^:disabled">
             <Setter Property="Opacity" Value="0.38" />

@@ -13,7 +13,9 @@
                         Padding="{TemplateBinding Padding}">
                     <ScrollViewer VerticalScrollBarVisibility="Auto"
                                   HorizontalScrollBarVisibility="Auto">
-                        <StackPanel x:Name="PART_ItemsHost" />
+                        <ContentControl x:Name="PART_VirtualItemsHost"
+                                        HorizontalContentAlignment="Stretch"
+                                        VerticalContentAlignment="Stretch" />
                     </ScrollViewer>
                 </Border>
             </ControlTemplate>

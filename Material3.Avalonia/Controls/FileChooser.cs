@@ -28,8 +28,10 @@ public class M3FileChooser : TemplatedControl
         if (_browseButton is not null) _browseButton.Click += OnBrowseClick;
     }
 
+    /// <summary>Opens the configured file picker. The caller owns and disposes the returned file.</summary>
     public async Task<IStorageFile?> ChooseFileAsync(CancellationToken cancellationToken = default)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         var topLevel = TopLevel.GetTopLevel(this);
         var storage = topLevel?.StorageProvider;
         if (storage is null) return null;
@@ -45,23 +47,35 @@ public class M3FileChooser : TemplatedControl
         }
         else
         {
-            file = (await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+            var files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
             {
                 Title = Title,
                 AllowMultiple = false
-            })).FirstOrDefault();
+            });
+            file = files.Count > 0 ? files[0] : null;
         }
 
-        cancellationToken.ThrowIfCancellationRequested();
-        if (file is not null)
+        try
         {
-            FileName = file.Name;
-            FileSelected?.Invoke(this, EventArgs.Empty);
+            cancellationToken.ThrowIfCancellationRequested();
+            if (file is not null)
+            {
+                FileName = file.Name;
+                FileSelected?.Invoke(this, EventArgs.Empty);
+            }
+            return file;
         }
-        return file;
+        catch
+        {
+            file?.Dispose();
+            throw;
+        }
     }
 
-    private async void OnBrowseClick(object? sender, RoutedEventArgs e) => await ChooseFileAsync();
+    private async void OnBrowseClick(object? sender, RoutedEventArgs e)
+    {
+        using var file = await ChooseFileAsync();
+    }
 }
 
 public class ManagedFileChooser : M3FileChooser { }

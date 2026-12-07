@@ -66,6 +66,10 @@ internal sealed class ToolTipReveal : Decorator
     }
 
     private PlacementMode _direction = PlacementMode.Bottom;
+    private StreamGeometry? _contentClip;
+    private (Rect Rect, CornerRadius Corners) _contentClipKey;
+    private StreamGeometry? _borderGeometry;
+    private (Rect Rect, CornerRadius Corners, Thickness Thickness) _borderGeometryKey;
 
     public double Progress
     {
@@ -132,6 +136,13 @@ internal sealed class ToolTipReveal : Decorator
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
+        if (change.Property == ChildProperty)
+        {
+            if (_contentClip is not null && change.GetOldValue<Control?>() is { } oldChild &&
+                ReferenceEquals(oldChild.Clip, _contentClip))
+                oldChild.Clip = null;
+            UpdateClip();
+        }
         if (change.Property == ProgressProperty || change.Property == CornerRadiusProperty ||
             change.Property == BoundsProperty)
         {
@@ -157,10 +168,22 @@ internal sealed class ToolTipReveal : Decorator
 
     private void UpdateClip()
     {
-        if (Child is null)
+        if (Child is not { } child)
+        {
+            _contentClip = null;
             return;
-        var rect = VisibleRect.Translate(-Child.Bounds.Position);
-        Child.Clip = Geometry(rect, CornerRadius);
+        }
+        var key = (Rect: VisibleRect.Translate(-child.Bounds.Position), Corners: CornerRadius);
+        if (_contentClip is null || key != _contentClipKey)
+        {
+            var geometry = new StreamGeometry();
+            using (var path = geometry.Open())
+                Append(path, key.Rect, key.Corners);
+            _contentClip = geometry;
+            _contentClipKey = key;
+        }
+        if (!ReferenceEquals(child.Clip, _contentClip))
+            child.Clip = _contentClip;
     }
 
     public override void Render(DrawingContext context)
@@ -169,32 +192,35 @@ internal sealed class ToolTipReveal : Decorator
             return;
         var rect = VisibleRect;
         context.DrawRectangle(Background, null, new RoundedRect(rect, CornerRadius), BoxShadow);
-        if (BorderBrush is not null && BorderThickness != default)
+        if (BorderBrush is not { } brush || BorderThickness == default)
         {
+            _borderGeometry = null;
+            return;
+        }
+
+        var key = (Rect: rect, Corners: CornerRadius, Thickness: BorderThickness);
+        if (_borderGeometry is null || _borderGeometryKey != key)
+        {
+            var corners = key.Corners;
+            var thickness = key.Thickness;
             var geometry = new StreamGeometry();
             using (var path = geometry.Open())
             {
                 path.SetFillRule(FillRule.EvenOdd);
-                Append(path, rect, CornerRadius);
-                var inner = rect.Deflate(BorderThickness);
+                Append(path, rect, corners);
+                var inner = rect.Deflate(thickness);
                 if (inner.Width > 0 && inner.Height > 0)
                     Append(path, inner, new CornerRadius(
-                        Math.Max(0, CornerRadius.TopLeft - Math.Max(BorderThickness.Top, BorderThickness.Left)),
-                        Math.Max(0, CornerRadius.TopRight - Math.Max(BorderThickness.Top, BorderThickness.Right)),
-                        Math.Max(0, CornerRadius.BottomRight - Math.Max(BorderThickness.Bottom, BorderThickness.Right)),
-                        Math.Max(0, CornerRadius.BottomLeft - Math.Max(BorderThickness.Bottom, BorderThickness.Left))));
+                        Math.Max(0, corners.TopLeft - Math.Max(thickness.Top, thickness.Left)),
+                        Math.Max(0, corners.TopRight - Math.Max(thickness.Top, thickness.Right)),
+                        Math.Max(0, corners.BottomRight - Math.Max(thickness.Bottom, thickness.Right)),
+                        Math.Max(0, corners.BottomLeft - Math.Max(thickness.Bottom, thickness.Left))));
             }
 
-            context.DrawGeometry(BorderBrush, null, geometry);
+            _borderGeometry = geometry;
+            _borderGeometryKey = key;
         }
-    }
-
-    private static StreamGeometry Geometry(Rect rect, CornerRadius corners)
-    {
-        var geometry = new StreamGeometry();
-        using (var path = geometry.Open())
-            Append(path, rect, corners);
-        return geometry;
+        context.DrawGeometry(brush, null, _borderGeometry);
     }
 
     private static void Append(StreamGeometryContext path, Rect rect, CornerRadius corners)

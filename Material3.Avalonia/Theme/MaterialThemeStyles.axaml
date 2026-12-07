@@ -47,7 +47,7 @@
         <Setter Property="Background" Value="{markup:Token MdCompCalendarHoverBrush}" />
         <Setter Property="Opacity" Value="0.08" />
     </Style>
-    <Style Selector="controls|M3TabControl Button">
+    <Style Selector="controls|M3TabControl Button.m3-tab-header">
         <Setter Property="MinWidth" Value="{markup:Token MdCompTabsMinimumItemWidth}" />
         <Setter Property="MaxWidth" Value="{markup:Token MdCompTabsMaximumItemWidth}" />
         <Setter Property="MinHeight" Value="{markup:Token MdCompTabsStripHeight}" />
@@ -58,11 +58,11 @@
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="CornerRadius" Value="12,12,0,0" />
     </Style>
-    <Style Selector="controls|M3TabControl Button.selected">
+    <Style Selector="controls|M3TabControl Button.m3-tab-header.selected">
         <Setter Property="Foreground" Value="{markup:Token MdCompTabsActiveLabelBrush}" />
         <Setter Property="BorderBrush" Value="{markup:Token MdCompTabsIndicatorBrush}" />
     </Style>
-    <Style Selector="controls|M3TabControl Button:pointerover:not(.selected):not(:disabled)">
+    <Style Selector="controls|M3TabControl Button.m3-tab-header:pointerover:not(.selected):not(:disabled)">
         <Setter Property="Background" Value="{markup:Token MdCompTabsHoverBrush}" />
         <Setter Property="Opacity" Value="0.08" />
     </Style>

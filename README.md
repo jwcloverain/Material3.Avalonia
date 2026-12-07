@@ -1,12 +1,13 @@
 # Material3.Avalonia
-A modern Material Design 3 theme library for Avalonia applications.
+A Material Design 3 theme and control library for Avalonia desktop and Android applications.
 
 > **Status:** Basically complete, but there may be bugs.  
 > Most controls have been covered.
 
 ## Requirements
-- **Avalonia:** 12.1.2+
-- **Target Framework:** .NET 10.0
+- **Avalonia:** 12.2.1+
+- **Target frameworks:** `net10.0` and `net10.0-android36.0`
+- **Android:** SDK 36 for building, Android 7.0 (API 24) or later for running
 
 ## Getting started
 
@@ -31,7 +32,17 @@ dotnet add package Material3.Avalonia \
   --source github
 ```
 
-The repository publishes a package when a `vMAJOR.MINOR.PATCH` tag is pushed. A release can also be started from the `Publish NuGet package` workflow with a manually entered version. The workflow uses `GITHUB_TOKEN` and the repository's `packages: write` permission.
+The repository publishes `Material3.Avalonia` when a `vMAJOR.MINOR.PATCH` tag is pushed. A release can also be started from the `Publish NuGet package` workflow with a manually entered version. The workflow uses `GITHUB_TOKEN` and the repository's `packages: write` permission.
+
+### Use the theme on Android
+
+Install `Material3.Avalonia` in the project that contains your `App.axaml` or other themed views. For a multi-project Avalonia app, this is usually the shared project referenced by both the desktop and Android hosts. The Android host uses `Avalonia.Android` for application startup.
+
+Add `MaterialTheme` to `Application.Styles` in `App.axaml` using the example below. Use `Mode="System"` to follow the operating system's light or dark setting. The same XAML namespace, controls, and Material Symbols are available on both platforms.
+
+Use `new SnackbarManager(rootGrid)` to show snackbars over an Avalonia page on either platform. Keep the manager for the page's lifetime and dispose it when the page is removed permanently. Open Material dialogs and modal bottom sheets respond to the Android Back action and the desktop Escape key.
+
+To build the library from source, install the .NET `android` workload, Android SDK 36, and JDK 21.
 
 ### Publish for one platform
 
