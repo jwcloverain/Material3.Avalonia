@@ -70,7 +70,8 @@
 
     <Target Name="Material3PackBuildTaskRuntimes" Condition="'$(TargetFramework)' == 'net10.0'">
         <ItemGroup>
-            <_Material3TaskNative Include="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net10.0/runtimes/**/*" />
+            <_Material3TaskNative Include="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net10.0/runtimes/**/*"
+                                  Exclude="../Material3.Avalonia.Build.Tasks/bin/$(Configuration)/net10.0/runtimes/**/*.pdb" />
             <TfmSpecificPackageFile Include="@(_Material3TaskNative)"
                                     PackagePath="tools/net10.0/runtimes/%(_Material3TaskNative.RecursiveDir)%(_Material3TaskNative.Filename)%(_Material3TaskNative.Extension)" />
         </ItemGroup>
