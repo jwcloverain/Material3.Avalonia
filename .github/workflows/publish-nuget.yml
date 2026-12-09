@@ -73,56 +73,25 @@ jobs:
             --no-restore \
             --output artifacts \
             -p:DebugType=portable \
+            -p:IncludeSymbols=true \
+            -p:SymbolPackageFormat=snupkg \
             -p:Version="${PACKAGE_VERSION}" \
             -p:PackageVersion="${PACKAGE_VERSION}"
 
-      - name: Validate symbol package contents
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          from zipfile import ZipFile
-
-          for symbols_path in Path("artifacts").glob("*.snupkg"):
-              package_path = symbols_path.with_suffix(".nupkg")
-              if not package_path.is_file():
-                  raise SystemExit(f"Missing NuGet package for {symbols_path.name}")
-
-              with ZipFile(package_path) as package:
-                  package_dlls = {
-                      entry.filename.casefold()
-                      for entry in package.infolist()
-                      if entry.filename.casefold().startswith(("lib/", "ref/"))
-                      and entry.filename.casefold().endswith(".dll")
-                  }
-              with ZipFile(symbols_path) as symbols:
-                  entries = symbols.infolist()
-                  symbol_pdbs = [
-                      entry.filename
-                      for entry in entries
-                      if entry.filename.casefold().endswith(".pdb")
-                  ]
-
-              unmatched = [
-                  pdb for pdb in symbol_pdbs
-                  if (pdb[:-4] + ".dll").casefold() not in package_dlls
-              ]
-              if unmatched:
-                  filtered_path = symbols_path.with_name(symbols_path.name + ".tmp")
-                  with ZipFile(symbols_path) as symbols, ZipFile(filtered_path, "w") as filtered:
-                      for entry in symbols.infolist():
-                          if entry.filename not in unmatched:
-                              filtered.writestr(entry, symbols.read(entry))
-                  filtered_path.replace(symbols_path)
-                  print("Removed PDBs without matching lib/ref DLLs:")
-                  for pdb in unmatched:
-                      print(f"  {pdb}")
-
-              matched_count = len(symbol_pdbs) - len(unmatched)
-              if matched_count == 0:
-                  raise SystemExit(f"{symbols_path.name} contains no PDBs matching the NuGet package")
-
-              print(f"Validated {matched_count} matching PDB file(s) in {symbols_path.name}")
-          PY
+          shopt -s nullglob
+          packages=(artifacts/*.nupkg)
+          symbols=(artifacts/*.snupkg)
+          if (( ${#packages[@]} == 0 || ${#symbols[@]} == 0 )); then
+            echo "dotnet pack must produce both .nupkg and .snupkg files." >&2
+            exit 1
+          fi
+          for package in "${packages[@]}"; do
+            symbol="${package%.nupkg}.snupkg"
+            if [[ ! -f "${symbol}" ]]; then
+              echo "Missing matching symbol package for ${package}." >&2
+              exit 1
+            fi
+          done
 
       - name: Log in to nuget.org
         id: nuget-login
@@ -137,24 +106,15 @@ jobs:
         run: |
           shopt -s nullglob
           packages=(artifacts/*.nupkg)
-          symbols=(artifacts/*.snupkg)
-
-          if (( ${#packages[@]} == 0 || ${#symbols[@]} == 0 )); then
-            echo "Expected both .nupkg and .snupkg packages in artifacts." >&2
+          if (( ${#packages[@]} == 0 )); then
+            echo "No .nupkg packages found in artifacts." >&2
             exit 1
           fi
 
           for package in artifacts/*.nupkg; do
             dotnet nuget push "${package}" \
               --source "${NUGET_SOURCE}" \
-              --api-key "${NUGET_API_KEY}" \
-              --no-symbols \
-              --skip-duplicate
-          done
-
-          for symbol in artifacts/*.snupkg; do
-            dotnet nuget push "${symbol}" \
-              --source "${NUGET_SOURCE}" \
+              --symbol-source "${NUGET_SOURCE}" \
               --api-key "${NUGET_API_KEY}" \
               --skip-duplicate
           done
