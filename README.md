@@ -17,10 +17,10 @@ This repository uses AI coding assistants for drafting boilerplate, unit tests, 
 ### Install from NuGet
 
 ```bash
-dotnet add package Material3.Avalonia
+dotnet add package Material3.Avalonia-jwcloverain
 ```
 
-The repository publishes `Material3.Avalonia` to nuget.org when a `vMAJOR.MINOR.PATCH` tag is pushed. A release can also be started from the `Publish NuGet package` workflow with a manually entered version. Publishing uses NuGet Trusted Publishing through GitHub Actions OIDC. Configure a nuget.org trusted publisher for this GitHub repository and workflow, then set the repository variable `NUGET_USER` to the NuGet account username. No long-lived NuGet API key secret is required.
+The repository publishes `Material3.Avalonia-jwcloverain` to nuget.org when a `vMAJOR.MINOR.PATCH` tag is pushed. A release can also be started from the `Publish NuGet package` workflow with a manually entered version. Publishing uses NuGet Trusted Publishing through GitHub Actions OIDC. Configure a nuget.org trusted publisher for this GitHub repository and workflow, then set the repository variable `NUGET_USER` to the NuGet account username. No long-lived NuGet API key secret is required.
 
 ### Use the theme on Android
 

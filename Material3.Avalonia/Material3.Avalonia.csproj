@@ -18,7 +18,7 @@
         <UsedAvaloniaProducts></UsedAvaloniaProducts>
         <Material3EnableSymbolBuild>true</Material3EnableSymbolBuild>
 
-        <PackageId>Material3.Avalonia</PackageId>
+        <PackageId>Material3.Avalonia-jwcloverain</PackageId>
         <Authors>klorman</Authors>
         <Description>A Material Design 3 theme and control library for Avalonia, including desktop and Android applications</Description>
         <PackageTags>avalonia;material;ui;ux;xaml;theme</PackageTags>

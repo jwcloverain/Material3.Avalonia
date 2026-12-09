@@ -76,12 +76,15 @@ jobs:
             -p:PackageVersion="${PACKAGE_VERSION}"
 
       - name: Log in to nuget.org
+        id: nuget-login
         uses: NuGet/login@v1
         with:
           user: ${{ vars.NUGET_USER }}
 
       - name: Publish package to nuget.org
         shell: bash
+        env:
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         run: |
           for package in artifacts/*.nupkg; do
             dotnet nuget push "${package}" \
