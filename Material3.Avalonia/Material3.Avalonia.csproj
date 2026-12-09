@@ -11,6 +11,7 @@
         <IsPackable>true</IsPackable>
         <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);Material3PackBuildTaskRuntimes</TargetsForTfmSpecificContentInPackage>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <DebugType>portable</DebugType>
         <NoWarn>$(NoWarn);CS1591</NoWarn>
         <IncludeSymbols>true</IncludeSymbols>
         <SymbolPackageFormat>snupkg</SymbolPackageFormat>
