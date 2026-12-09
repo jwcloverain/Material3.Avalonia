@@ -76,6 +76,54 @@ jobs:
             -p:Version="${PACKAGE_VERSION}" \
             -p:PackageVersion="${PACKAGE_VERSION}"
 
+      - name: Validate symbol package contents
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          for symbols_path in Path("artifacts").glob("*.snupkg"):
+              package_path = symbols_path.with_suffix(".nupkg")
+              if not package_path.is_file():
+                  raise SystemExit(f"Missing NuGet package for {symbols_path.name}")
+
+              with ZipFile(package_path) as package:
+                  package_dlls = {
+                      entry.filename.casefold()
+                      for entry in package.infolist()
+                      if entry.filename.casefold().startswith(("lib/", "ref/"))
+                      and entry.filename.casefold().endswith(".dll")
+                  }
+              with ZipFile(symbols_path) as symbols:
+                  entries = symbols.infolist()
+                  symbol_pdbs = [
+                      entry.filename
+                      for entry in entries
+                      if entry.filename.casefold().endswith(".pdb")
+                  ]
+
+              unmatched = [
+                  pdb for pdb in symbol_pdbs
+                  if (pdb[:-4] + ".dll").casefold() not in package_dlls
+              ]
+              if unmatched:
+                  filtered_path = symbols_path.with_name(symbols_path.name + ".tmp")
+                  with ZipFile(symbols_path) as symbols, ZipFile(filtered_path, "w") as filtered:
+                      for entry in symbols.infolist():
+                          if entry.filename not in unmatched:
+                              filtered.writestr(entry, symbols.read(entry))
+                  filtered_path.replace(symbols_path)
+                  print("Removed PDBs without matching lib/ref DLLs:")
+                  for pdb in unmatched:
+                      print(f"  {pdb}")
+
+              matched_count = len(symbol_pdbs) - len(unmatched)
+              if matched_count == 0:
+                  raise SystemExit(f"{symbols_path.name} contains no PDBs matching the NuGet package")
+
+              print(f"Validated {matched_count} matching PDB file(s) in {symbols_path.name}")
+          PY
+
       - name: Log in to nuget.org
         id: nuget-login
         uses: NuGet/login@v1
