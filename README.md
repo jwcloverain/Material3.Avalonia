@@ -4,6 +4,9 @@ A Material Design 3 theme and control library for Avalonia desktop and Android a
 > **Status:** Basically complete, but there may be bugs.  
 > Most controls have been covered.
 
+## AI Disclosure
+This repository uses AI coding assistants for drafting boilerplate, unit tests, and documentation. All changes are reviewed, tested, and verified by human maintainers.
+
 ## Requirements
 - **Avalonia:** 12.2.1+
 - **Target frameworks:** `net10.0` and `net10.0-android36.0`
@@ -11,28 +14,13 @@ A Material Design 3 theme and control library for Avalonia desktop and Android a
 
 ## Getting started
 
-### Install from GitHub Packages
-
-GitHub Packages requires authentication even when the package is public. Create a GitHub personal access token with the `read:packages` scope, then register the package source once:
+### Install from NuGet
 
 ```bash
-dotnet nuget add source \
-  --username YOUR_GITHUB_USERNAME \
-  --password YOUR_GITHUB_TOKEN \
-  --store-password-in-clear-text \
-  --name github \
-  https://nuget.pkg.github.com/jwcloverain/index.json
+dotnet add package Material3.Avalonia
 ```
 
-Add the package from the registered source:
-
-```bash
-dotnet add package Material3.Avalonia \
-  --version VERSION \
-  --source github
-```
-
-The repository publishes `Material3.Avalonia` when a `vMAJOR.MINOR.PATCH` tag is pushed. A release can also be started from the `Publish NuGet package` workflow with a manually entered version. The workflow uses `GITHUB_TOKEN` and the repository's `packages: write` permission.
+The repository publishes `Material3.Avalonia` to nuget.org when a `vMAJOR.MINOR.PATCH` tag is pushed. A release can also be started from the `Publish NuGet package` workflow with a manually entered version. Publishing uses NuGet Trusted Publishing through GitHub Actions OIDC. Configure a nuget.org trusted publisher for this GitHub repository and workflow, then set the repository variable `NUGET_USER` to the NuGet account username. No long-lived NuGet API key secret is required.
 
 ### Use the theme on Android
 

@@ -13,13 +13,13 @@ on:
 
 permissions:
   contents: read
-  packages: write
+  id-token: write
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     env:
-      NUGET_SOURCE: https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json
+      NUGET_SOURCE: https://api.nuget.org/v3/index.json
       VERSION_INPUT: ${{ inputs.version }}
 
     steps:
@@ -75,12 +75,17 @@ jobs:
             -p:Version="${PACKAGE_VERSION}" \
             -p:PackageVersion="${PACKAGE_VERSION}"
 
-      - name: Publish package to GitHub Packages
+      - name: Log in to nuget.org
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Publish package to nuget.org
         shell: bash
         run: |
           for package in artifacts/*.nupkg; do
             dotnet nuget push "${package}" \
               --source "${NUGET_SOURCE}" \
-              --api-key "${{ secrets.GITHUB_TOKEN }}" \
+              --api-key "${NUGET_API_KEY}" \
               --skip-duplicate
           done
